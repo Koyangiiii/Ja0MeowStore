@@ -423,10 +423,10 @@
                         <span class="twinkle absolute right-24 top-2.5 text-white text-xs pointer-events-none">✦</span>
                         <span class="twinkle-delay absolute right-8 bottom-3 text-pink-400/75 text-xs pointer-events-none">♡</span>
 
-                        <div class="relative z-10 grid grid-cols-12 gap-3 items-center">
-                            <div class="col-span-5">
-                                <div id="heroPngContainer" class="png-ready-slot relative aspect-square w-full scale-115 sm:scale-125 origin-center flex flex-col items-center justify-center p-0.5 text-center overflow-visible">
-                                    <img id="heroPngImage" src="" alt="JaoMeowStore PNG Artwork" class="hidden w-full h-full object-contain scale-110 drop-shadow-[0_10px_18px_rgba(196,108,148,0.34)] transition-transform duration-200">
+                        <div class="relative z-10 grid grid-cols-12 gap-2.5 items-center">
+                            <div class="col-span-6">
+                                <div id="heroPngContainer" class="png-ready-slot relative w-full min-h-[124px] flex flex-col items-center justify-center p-0.5 text-center overflow-visible">
+                                    <img id="heroPngImage" src="" alt="JaoMeowStore PNG Artwork" class="hidden w-full h-32 sm:h-36 object-contain scale-105 drop-shadow-[0_8px_14px_rgba(196,108,148,0.3)]">
                                     <div id="heroPngPlaceholder" class="flex flex-col items-center justify-center gap-1">
                                         <span class="w-8 h-8 rounded-2xl bg-white/90 border border-pink-200 flex items-center justify-center text-sm shadow-2xs">🐱</span>
                                         <span class="text-[10px] font-bold text-[#A85A7E] leading-tight">พื้นที่วาง PNG</span>
@@ -435,7 +435,7 @@
                                 </div>
                             </div>
 
-                            <div class="col-span-7 flex flex-col items-end text-right pr-0.5 min-w-0 space-y-1.5">
+                            <div class="col-span-6 flex flex-col items-end text-right pr-0.5 min-w-0 space-y-1.5">
                                 <div class="max-w-full inline-flex items-center gap-1 bg-white/95 px-2.5 py-1 rounded-2xl rounded-br-xs border-2 border-white shadow-xs">
                                     <span class="text-[11px] text-[#D97CA6] shrink-0">🐾</span>
                                     <span id="showcaseBrandText" class="font-serif italic font-bold text-sm text-[#E07AA8] leading-none truncate">JaoMeowStore</span>
@@ -756,6 +756,10 @@
             <div class="p-4 pb-3 border-b border-pink-100 flex items-center justify-between bg-gradient-to-r from-[#FFF2F7] to-[#FFF9FB]">
                 <h3 class="font-display text-lg font-bold text-[#7A4961]">📋 เช็กคิวงานปัจจุบัน</h3>
                 <button type="button" onclick="closeAllModals()" class="w-8 h-8 rounded-full bg-white hover:bg-pink-50 text-[#9B637E] border border-pink-200 flex items-center justify-center font-bold cursor-pointer">✕</button>
+            </div>
+            <div id="queueExternalSourceBar" class="hidden px-4 py-2 border-b border-pink-100 bg-[#FFF7FA] flex items-center justify-between gap-2 text-[11px]">
+                <span id="queueExternalStatusText" class="text-[#8E5B74] font-semibold truncate">กำลังโหลดคิวจากเว็บภายนอก...</span>
+                <a id="queueExternalOpenLink" href="#" target="_blank" rel="noopener noreferrer" class="hidden px-2.5 py-1 rounded-full bg-white border border-pink-200 text-[#C85487] font-bold shrink-0 hover:bg-pink-50">เปิดเว็บคิว ↗</a>
             </div>
             <div id="queueListContainer" class="p-4 overflow-y-auto space-y-2.5 text-sm bg-[#FFF9FB]/50"></div>
             <div class="px-4 py-2.5 border-t border-pink-100 bg-white/95 shrink-0">
@@ -1153,6 +1157,29 @@
                 <!-- Tab 3: Store Queue / Pricing / TOS Editor -->
                 <div id="adminPanelTabStore" class="hidden space-y-4">
                     <div class="p-4 rounded-2xl bg-white border border-pink-100 space-y-3">
+                        <div class="p-3 rounded-2xl bg-[#FFF7FA] border border-pink-100 space-y-2">
+                            <div class="flex items-center justify-between gap-2">
+                                <label for="adminQueueSourceUrlInput" class="font-bold text-[#6B4257] text-xs">ลิงก์ดึงคิวจากเว็บอื่น (อนาคต / ไม่บังคับ)</label>
+                                <span class="text-[10px] text-[#A5788E]">รองรับ JSON / ข้อความ / ลิงก์</span>
+                            </div>
+                            <input
+                                id="adminQueueSourceUrlInput"
+                                type="url"
+                                placeholder="https://example.com/queue.json หรือลิงก์หน้าคิว"
+                                class="w-full px-3 py-2 rounded-xl border border-pink-200 bg-white text-xs focus:outline-none focus:border-pink-400"
+                            >
+                            <div class="flex items-center justify-between gap-2">
+                                <span id="adminQueueSourceTestText" class="text-[11px] text-[#9A798B]">หากเว้นว่างไว้ ระบบจะใช้รายการคิวที่กรอกด้านล่าง</span>
+                                <button
+                                    type="button"
+                                    onclick="testExternalQueueSourceFromAdmin()"
+                                    class="px-3 py-1 rounded-xl bg-white hover:bg-[#FFF0F6] text-[#B84D7B] border border-pink-200 text-[11px] font-bold cursor-pointer shrink-0"
+                                >
+                                    ทดสอบดึงคิว
+                                </button>
+                            </div>
+                        </div>
+
                         <div class="font-bold text-[#6B4257]">คิวงานปัจจุบัน (1 บรรทัดต่อ 1 คิว: ชื่อ | รายละเอียด | สถานะ)</div>
                         <textarea id="adminQueueEditorInput" rows="4" class="w-full px-3 py-2 rounded-xl border border-pink-200 bg-[#FFFDFC] text-xs focus:outline-none focus:border-pink-400"></textarea>
 
@@ -1434,6 +1461,7 @@
                 { title: 'คิวที่ 2 — คุณปลายฟ้า', detail: 'งานชีตตัวละคร & ป้ายร้าน', status: 'รอคิวถัดไป', highlight: false },
                 { title: 'คิวว่างเปิดรับเพิ่ม', detail: 'สามารถส่งบรีฟเพื่อจองคิวล่วงหน้าได้', status: 'ว่าง 2 คิว', highlight: false }
             ],
+            defaultQueueSourceUrl: '',
             defaultPricingItems: [
                 { title: 'งานป้าย / ป้ายร้าน / ป้ายประกาศ', detail: 'ไฟล์พร้อมใช้งาน สีชมพูนมคมชัด', price: 'เริ่มต้น 150฿', highlight: true },
                 { title: 'งานชีต / ชิบิ / อีโมต', detail: 'น่ารักสไตล์เจ้าเหมียว ปรับโทนได้', price: 'เริ่มต้น 250฿', highlight: false },
@@ -1744,6 +1772,7 @@
                     badge: String(src.featuredShowcase?.badge || '').trim() || STORE_CONFIG.defaultFeaturedShowcase.badge
                 },
                 queueItems: normalizedQueue,
+                queueSourceUrl: sanitizeHttpUrl(src.queueSourceUrl, STORE_CONFIG.defaultQueueSourceUrl || ''),
                 pricingItems: normalizedPricing,
                 tosItems: normalizedTos
             };
@@ -1759,6 +1788,7 @@
                     profileCard: dataObj.profileCard,
                     featuredShowcase: dataObj.featuredShowcase,
                     queueItems: dataObj.queueItems,
+                    queueSourceUrl: dataObj.queueSourceUrl || '',
                     pricingItems: dataObj.pricingItems,
                     tosItems: dataObj.tosItems
                 };
@@ -1780,7 +1810,7 @@
                     resolve(dataUrl || '');
                     return;
                 }
-                const isTransparentFormat = dataUrl.startsWith('data:image/png') || dataUrl.startsWith('data:image/webp');
+                const isPngOrTransparent = /^data:image\/(png|webp|gif)/i.test(dataUrl);
                 const img = new Image();
                 img.onload = () => {
                     try {
@@ -1805,7 +1835,7 @@
                         }
                         ctx.clearRect(0, 0, canvas.width, canvas.height);
                         ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-                        const out = isTransparentFormat
+                        const out = isPngOrTransparent
                             ? canvas.toDataURL('image/png')
                             : canvas.toDataURL('image/jpeg', quality);
                         resolve(out && out.length < dataUrl.length ? out : dataUrl);
@@ -1833,6 +1863,8 @@
             profileCard: initialNormalized.profileCard,
             featuredShowcase: initialNormalized.featuredShowcase,
             queueItems: initialNormalized.queueItems,
+            queueSourceUrl: initialNormalized.queueSourceUrl,
+            externalQueueItems: null,
             pricingItems: initialNormalized.pricingItems,
             tosItems: initialNormalized.tosItems,
             activeAdminTab: 'artwork',
@@ -1863,6 +1895,7 @@
             state.profileCard = normalized.profileCard;
             state.featuredShowcase = normalized.featuredShowcase;
             state.queueItems = normalized.queueItems;
+            state.queueSourceUrl = normalized.queueSourceUrl || '';
             state.pricingItems = normalized.pricingItems;
             state.tosItems = normalized.tosItems;
         }
@@ -1877,6 +1910,7 @@
                 profileCard: state.profileCard,
                 featuredShowcase: state.featuredShowcase,
                 queueItems: state.queueItems,
+                queueSourceUrl: state.queueSourceUrl || '',
                 pricingItems: state.pricingItems,
                 tosItems: state.tosItems
             };
@@ -2327,13 +2361,134 @@
             showAdminShowcaseNotice('บันทึก FEATURED SHOWCASE เรียบร้อยแล้วครับ');
         }
 
+        function parseExternalQueuePayload(rawText) {
+            const text = String(rawText || '').trim();
+            if (!text) return [];
+
+            try {
+                const parsed = JSON.parse(text);
+                const list = Array.isArray(parsed)
+                    ? parsed
+                    : (Array.isArray(parsed?.queues)
+                        ? parsed.queues
+                        : (Array.isArray(parsed?.queueItems)
+                            ? parsed.queueItems
+                            : (Array.isArray(parsed?.items) ? parsed.items : [])));
+
+                if (list.length > 0) {
+                    return list.map((entry, idx) => {
+                        if (typeof entry === 'string') {
+                            const parts = entry.split('|').map((s) => s.trim());
+                            return {
+                                title: parts[0] || `คิวที่ ${idx + 1}`,
+                                detail: parts[1] || '',
+                                status: parts[2] || 'รอคิว',
+                                highlight: idx === 0
+                            };
+                        }
+                        return {
+                            title: String(entry?.title || entry?.name || entry?.customer || `คิวที่ ${idx + 1}`).trim(),
+                            detail: String(entry?.detail || entry?.work || entry?.type || entry?.note || '').trim(),
+                            status: String(entry?.status || entry?.state || 'รอคิว').trim(),
+                            highlight: Boolean(entry?.highlight ?? idx === 0)
+                        };
+                    });
+                }
+            } catch (_) {}
+
+            const lines = text.split('\n').map((l) => l.trim()).filter(Boolean);
+            return lines.map((line, idx) => {
+                const parts = line.split('|').map((s) => s.trim());
+                return {
+                    title: parts[0] || `คิวที่ ${idx + 1}`,
+                    detail: parts[1] || '',
+                    status: parts[2] || 'รอคิว',
+                    highlight: idx === 0
+                };
+            });
+        }
+
+        async function fetchExternalQueueItems(sourceUrl, force = false) {
+            const safeUrl = sanitizeHttpUrl(sourceUrl, '');
+            const barEl = document.getElementById('queueExternalSourceBar');
+            const statusEl = document.getElementById('queueExternalStatusText');
+            const openLinkEl = document.getElementById('queueExternalOpenLink');
+
+            if (!safeUrl) {
+                state.externalQueueItems = null;
+                if (barEl) barEl.classList.add('hidden');
+                return null;
+            }
+
+            if (barEl) barEl.classList.remove('hidden');
+            if (openLinkEl) {
+                openLinkEl.href = safeUrl;
+                openLinkEl.classList.remove('hidden');
+            }
+            if (statusEl) {
+                statusEl.textContent = 'กำลังดึงคิวจากเว็บภายนอก...';
+            }
+
+            if (!force && Array.isArray(state.externalQueueItems) && state.externalQueueItems.length > 0) {
+                if (statusEl) statusEl.textContent = 'ซิงก์คิวจากเว็บภายนอกแล้ว';
+                return state.externalQueueItems;
+            }
+
+            try {
+                const sep = safeUrl.includes('?') ? '&' : '?';
+                const res = await fetch(`${safeUrl}${sep}_t=${Date.now()}`, {
+                    cache: 'no-store'
+                });
+                if (!res.ok) throw new Error(`HTTP ${res.status}`);
+                const rawText = await res.text();
+                const parsedItems = parseExternalQueuePayload(rawText);
+                if (parsedItems.length > 0) {
+                    state.externalQueueItems = parsedItems;
+                    if (statusEl) statusEl.textContent = `ดึงคิวจากเว็บภายนอกแล้ว (${parsedItems.length} รายการ)`;
+                    renderStoreDetailsModals();
+                    return parsedItems;
+                }
+                throw new Error('Empty queue data');
+            } catch (err) {
+                console.warn('External queue fetch fallback:', err);
+                if (statusEl) {
+                    statusEl.textContent = 'ดึงข้อมูลตรงไม่ได้ — แสดงคิวสำรองในระบบแทน';
+                }
+                return null;
+            }
+        }
+
+        async function testExternalQueueSourceFromAdmin() {
+            const inputEl = document.getElementById('adminQueueSourceUrlInput');
+            const testEl = document.getElementById('adminQueueSourceTestText');
+            const urlVal = sanitizeHttpUrl(inputEl?.value, '');
+
+            if (!urlVal) {
+                if (testEl) testEl.textContent = 'กรุณากรอกลิงก์เว็บคิว (https://...) ก่อนทดสอบครับ';
+                return;
+            }
+
+            if (testEl) testEl.textContent = 'กำลังทดสอบดึงข้อมูลคิว...';
+            const items = await fetchExternalQueueItems(urlVal, true);
+            if (testEl) {
+                testEl.textContent = items && items.length > 0
+                    ? `เชื่อมต่อสำเร็จ! พบข้อมูลคิว ${items.length} รายการ`
+                    : 'ดึงข้อมูลอัตโนมัติไม่ได้ในตอนนี้ — จะแสดงปุ่มเปิดเว็บคิวและใช้คิวสำรองให้อัตโนมัติครับ';
+            }
+        }
+
         function renderStoreDetailsModals() {
             const qContainer = document.getElementById('queueListContainer');
             const pContainer = document.getElementById('pricingListContainer');
             const tContainer = document.getElementById('tosListContainer');
 
+            const hasExternalSource = Boolean(sanitizeHttpUrl(state.queueSourceUrl, ''));
+            const activeQueueList = (hasExternalSource && Array.isArray(state.externalQueueItems) && state.externalQueueItems.length > 0)
+                ? state.externalQueueItems
+                : (state.queueItems || []);
+
             if (qContainer) {
-                qContainer.innerHTML = (state.queueItems || []).map((q) => {
+                qContainer.innerHTML = activeQueueList.map((q) => {
                     const cardClass = q.highlight
                         ? 'p-3.5 rounded-2xl bg-[#FFF0F6] border border-pink-200 flex items-center justify-between gap-2'
                         : 'p-3.5 rounded-2xl bg-white border border-pink-100 flex items-center justify-between gap-2';
@@ -2377,10 +2532,14 @@
         }
 
         function syncAdminStoreDetailsInputs() {
+            const qSourceInput = document.getElementById('adminQueueSourceUrlInput');
             const qInput = document.getElementById('adminQueueEditorInput');
             const pInput = document.getElementById('adminPricingEditorInput');
             const tInput = document.getElementById('adminTosEditorInput');
 
+            if (qSourceInput) {
+                qSourceInput.value = state.queueSourceUrl || '';
+            }
             if (qInput) {
                 qInput.value = (state.queueItems || [])
                     .map((q) => `${q.title} | ${q.detail} | ${q.status}`)
@@ -2397,9 +2556,13 @@
         }
 
         function saveStoreDetailsFromAdmin() {
+            const nextQueueSourceUrl = sanitizeHttpUrl(document.getElementById('adminQueueSourceUrlInput')?.value, '');
             const qRaw = (document.getElementById('adminQueueEditorInput')?.value || '').split('\n').map((l) => l.trim()).filter(Boolean);
             const pRaw = (document.getElementById('adminPricingEditorInput')?.value || '').split('\n').map((l) => l.trim()).filter(Boolean);
             const tRaw = (document.getElementById('adminTosEditorInput')?.value || '').split('\n').map((l) => l.trim()).filter(Boolean);
+
+            state.queueSourceUrl = nextQueueSourceUrl;
+            state.externalQueueItems = null;
 
             if (qRaw.length > 0) {
                 state.queueItems = qRaw.map((line, idx) => {
@@ -2431,6 +2594,9 @@
 
             syncAdminStoreDetailsInputs();
             saveStoreState();
+            if (state.queueSourceUrl) {
+                fetchExternalQueueItems(state.queueSourceUrl, true);
+            }
 
             const fb = document.getElementById('adminStoreDetailsFeedback');
             if (fb) {
@@ -2564,7 +2730,15 @@
             } else if (modalId === 'groupModal') {
                 state.selectedGroupSubcat = 'ทั้งหมด';
                 renderGroupModal();
-            } else if (modalId === 'queueModal' || modalId === 'pricingModal' || modalId === 'tosModal') {
+            } else if (modalId === 'queueModal') {
+                renderStoreDetailsModals();
+                if (state.queueSourceUrl) {
+                    fetchExternalQueueItems(state.queueSourceUrl, true);
+                } else {
+                    const barEl = document.getElementById('queueExternalSourceBar');
+                    if (barEl) barEl.classList.add('hidden');
+                }
+            } else if (modalId === 'pricingModal' || modalId === 'tosModal') {
                 renderStoreDetailsModals();
             } else if (modalId === 'adminPanelModal') {
                 switchAdminTab(state.activeAdminTab || 'artwork');
@@ -3498,6 +3672,7 @@
         window.syncLiveShowcasePreviewFromInputs = syncLiveShowcasePreviewFromInputs;
         window.saveFeaturedShowcaseFromAdmin = saveFeaturedShowcaseFromAdmin;
         window.saveStoreDetailsFromAdmin = saveStoreDetailsFromAdmin;
+        window.testExternalQueueSourceFromAdmin = testExternalQueueSourceFromAdmin;
         window.saveContactLinksFromAdmin = saveContactLinksFromAdmin;
         window.selectExampleSubcat = selectExampleSubcat;
         window.selectExampleLeaf = selectExampleLeaf;
