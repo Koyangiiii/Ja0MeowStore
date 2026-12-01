@@ -963,7 +963,7 @@
                                     <input id="adminTabIconFileInput" type="file" accept="image/*" onchange="handleTabIconFileUpload(event)" class="w-full text-[11px] text-[#5B3E38] file:mr-2 file:py-1.5 file:px-2.5 file:rounded-xl file:border-0 file:text-[11px] font-bold file:bg-[#FFE8F0] file:text-[#B84E78] cursor-pointer">
                                     <button type="button" onclick="resetTabIconToDefault()" class="px-2.5 py-1 rounded-lg bg-[#FFF4EA] border border-[#F2D8C9] text-[10px] font-bold text-[#8B6B63] cursor-pointer shrink-0">ค่าเริ่มต้น</button>
                                 </div>
-                                <p class="text-[10px] text-[#8B6B63]">กดบันทึกแล้วเปิดแท็บใหม่หรือรีเฟรชเพื่อดูผล (บางหน้าต่างเบราว์เซอร์ฝังตัวอาจแสดงตัวอักษรแทนรูป)</p>
+                                <p class="text-[10px] text-[#8B6B63]">หมายเหตุ: รูปไอคอนบนแท็บขึ้นอยู่กับเบราว์เซอร์แต่ละตัว (ใน Chrome/Edge/Safari มือถือหรือคอมพิวเตอร์ให้กดรีเฟรชหลังบันทึก ส่วนเบราว์เซอร์ที่ฝังในแอปมักไม่รองรับการเปลี่ยนรูปไอคอนแท็บ)</p>
                             </div>
                         </div>
                         <div>
@@ -2268,11 +2268,44 @@
             trackEl.innerHTML = repeated.map((txt) => `<span>${escapeHtml(txt)}</span>`).join('');
         }
 
+        let activeFaviconBlobUrl = '';
+
+        function dataUrlToBlobUrl(dataUrl) {
+            try {
+                if (!dataUrl || !dataUrl.startsWith('data:')) return dataUrl || '';
+                const parts = dataUrl.split(',');
+                if (parts.length < 2) return dataUrl;
+                const mimeMatch = parts[0].match(/data:([^;]+)/);
+                const mime = mimeMatch ? mimeMatch[1] : 'image/png';
+                const isBase64 = /;base64/i.test(parts[0]);
+                const rawPayload = isBase64 ? atob(parts[1]) : decodeURIComponent(parts[1]);
+                const len = rawPayload.length;
+                const bytes = new Uint8Array(len);
+                for (let i = 0; i < len; i++) {
+                    bytes[i] = rawPayload.charCodeAt(i);
+                }
+                const blob = new Blob([bytes], { type: mime });
+                return URL.createObjectURL(blob);
+            } catch (_) {
+                return dataUrl;
+            }
+        }
+
         function applyFaviconToHead(iconHref) {
-            const safeHref = iconHref || STORE_CONFIG.defaultTabIdentity.icon;
-            const isSvg = safeHref.startsWith('data:image/svg');
-            const isWebp = safeHref.startsWith('data:image/webp');
-            const isJpeg = safeHref.startsWith('data:image/jpeg');
+            const rawHref = iconHref || STORE_CONFIG.defaultTabIdentity.icon;
+            let resolvedHref = rawHref;
+            if (rawHref.startsWith('data:')) {
+                const nextBlobUrl = dataUrlToBlobUrl(rawHref);
+                if (activeFaviconBlobUrl && activeFaviconBlobUrl !== nextBlobUrl) {
+                    try { URL.revokeObjectURL(activeFaviconBlobUrl); } catch (_) {}
+                }
+                activeFaviconBlobUrl = nextBlobUrl;
+                resolvedHref = nextBlobUrl;
+            }
+
+            const isSvg = rawHref.startsWith('data:image/svg');
+            const isWebp = rawHref.startsWith('data:image/webp');
+            const isJpeg = rawHref.startsWith('data:image/jpeg');
             const mimeType = isSvg
                 ? 'image/svg+xml'
                 : (isWebp ? 'image/webp' : (isJpeg ? 'image/jpeg' : 'image/png'));
@@ -2283,13 +2316,19 @@
             favLink.id = 'siteFaviconLink';
             favLink.rel = 'icon';
             favLink.type = mimeType;
-            favLink.href = safeHref;
+            favLink.href = resolvedHref;
             document.head.appendChild(favLink);
+
+            const shortcutLink = document.createElement('link');
+            shortcutLink.rel = 'shortcut icon';
+            shortcutLink.type = mimeType;
+            shortcutLink.href = resolvedHref;
+            document.head.appendChild(shortcutLink);
 
             const appleLink = document.createElement('link');
             appleLink.id = 'siteAppleTouchIcon';
             appleLink.rel = 'apple-touch-icon';
-            appleLink.href = safeHref;
+            appleLink.href = resolvedHref;
             document.head.appendChild(appleLink);
         }
 
@@ -2414,7 +2453,7 @@
             if (!file) return;
             try {
                 const rawUrl = await readFileAsDataUrl(file);
-                const optIcon = await optimizeImageDataUrl(rawUrl, 96, 0.85);
+                const optIcon = await optimizeImageDataUrl(rawUrl, 64, 0.9);
                 const previewImg = document.getElementById('adminTabIconPreviewImg');
                 if (previewImg) previewImg.src = optIcon;
                 const fb = document.getElementById('adminTabIconFeedback');
