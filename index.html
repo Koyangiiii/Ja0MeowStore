@@ -2274,6 +2274,7 @@
             state.updatedAt = Date.now();
             const payload = buildSyncPayload();
             writeLocalCache(payload, state.storeId);
+            refreshActiveViews();
             if (syncChannel) {
                 try {
                     syncChannel.postMessage({ type: 'store-updated', storeId: state.storeId, payload });
@@ -2427,6 +2428,7 @@
             const showLogo = p.showLogoStructure !== false;
             if (logoStructureEl) {
                 logoStructureEl.classList.toggle('hidden', !showLogo);
+                logoStructureEl.style.display = showLogo ? 'flex' : 'none';
             }
 
             if (logoImgEl && logoDefaultEl) {
@@ -2501,29 +2503,29 @@
 
         function syncAdminProfileInputs() {
             const p = state.profileCard || STORE_CONFIG.defaultProfileCard;
-            const sectionEl = document.getElementById('logoShowcaseSection');
-            const ribbonEl = document.getElementById('profileRibbonText');
-            const logoStructureEl = document.getElementById('logoStructureBox');
-            const logoImgEl = document.getElementById('logoCardCustomImage');
-            const logoDefaultEl = document.getElementById('logoCardDefaultBadge');
-            const logoNameEl = document.getElementById('profileLogoName');
-            const logoSubEl = document.getElementById('profileLogoSub');
-            const logoBadgeEl = document.getElementById('logoCardBadgeText');
-            const storeTitleEl = document.getElementById('profileStoreTitle');
-            const taglineEl = document.getElementById('profileTaglineText');
-            const logoNoteEl = document.getElementById('logoCardNoteText');
-            const footerEl = document.getElementById('storeFooterText');
-            const musicTitleEl = document.getElementById('musicTrackTitleText');
+            const showInput = document.getElementById('adminShowLogoStructureInput');
+            const themeInput = document.getElementById('adminLogoCardThemeInput');
+            const rInput = document.getElementById('adminProfileRibbonInput');
+            const lnInput = document.getElementById('adminProfileLogoNameInput');
+            const lsInput = document.getElementById('adminProfileLogoSubInput');
+            const stInput = document.getElementById('adminProfileStoreTitleInput');
+            const tgInput = document.getElementById('adminProfileTaglineInput');
+            const noteInput = document.getElementById('adminLogoCardNoteInput');
 
-            applyLogoCardThemeClass(sectionEl, p.logoCardTheme || 'strawberry');
+            if (showInput) showInput.checked = p.showLogoStructure !== false;
+            if (themeInput) themeInput.value = p.logoCardTheme || 'strawberry';
+            if (rInput) rInput.value = p.ribbon || '';
+            if (lnInput) lnInput.value = p.logoName || '';
+            if (lsInput) lsInput.value = p.logoSub || '';
+            if (stInput) stInput.value = p.storeTitle || '';
+            if (tgInput) tgInput.value = p.tagline || '';
+            if (noteInput) noteInput.value = p.logoCardNote || '';
+            syncLiveProfilePreviewFromInputs();
+        }
 
-            const showLogo = p.showLogoStructure !== false;
-            if (logoStructureEl) {
-                logoStructureEl.classList.toggle('hidden', !showLogo);
-                logoStructureEl.style.display = showLogo ? 'flex' : 'none';
-            }
-
-            if (logoImgEl && logoDefaultEl) {
+        async function handleLogoCardFileUpload(event) {
+            const file = event.target.files?.[0];
+            const statusEl = document.getElementById('adminLogoCardStatus');
             if (!file) return;
             try {
                 const rawUrl = await readFileAsDataUrl(file);
