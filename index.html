@@ -528,9 +528,12 @@
                                 onclick="restartMusicTrack()"
                                 title="เริ่มเพลงใหม่"
                                 aria-label="เริ่มเพลงใหม่"
-                                class="w-7 h-7 rounded-full bg-[#FFF6EE] hover:bg-[#FFEBF2] border border-[#F2D8C9] text-[#5B3E38] flex items-center justify-center text-[10px] cursor-pointer"
+                                class="w-7 h-7 rounded-full bg-[#FFF6EE] hover:bg-[#FFEBF2] border border-[#F2D8C9] text-[#B84E78] flex items-center justify-center cursor-pointer transition"
                             >
-                                ⏮
+                                <svg class="w-3.5 h-3.5" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M5.5 4.5v11"/>
+                                    <path d="M14.5 5l-6 5 6 5V5z"/>
+                                </svg>
                             </button>
                             <button
                                 type="button"
@@ -553,9 +556,12 @@
                                 onclick="skipMusicForward()"
                                 title="ข้ามไปข้างหน้า 10 วินาที"
                                 aria-label="ข้ามไปข้างหน้า 10 วินาที"
-                                class="w-7 h-7 rounded-full bg-[#FFF6EE] hover:bg-[#FFEBF2] border border-[#F2D8C9] text-[#5B3E38] flex items-center justify-center text-[10px] cursor-pointer"
+                                class="w-7 h-7 rounded-full bg-[#FFF6EE] hover:bg-[#FFEBF2] border border-[#F2D8C9] text-[#B84E78] flex items-center justify-center cursor-pointer transition"
                             >
-                                ⏭
+                                <svg class="w-3.5 h-3.5" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M14.5 4.5v11"/>
+                                    <path d="M5.5 5l6 5-6 5V5z"/>
+                                </svg>
                             </button>
                             <button
                                 type="button"
@@ -563,9 +569,14 @@
                                 onclick="toggleMusicLoop()"
                                 title="เล่นซ้ำเพลง"
                                 aria-label="เล่นซ้ำเพลง"
-                                class="w-7 h-7 rounded-full bg-[#FFF6EE] hover:bg-[#FFEBF2] border border-[#F2D8C9] text-[#8B6B63] flex items-center justify-center text-[10px] cursor-pointer"
+                                class="w-7 h-7 rounded-full bg-[#FFF6EE] hover:bg-[#FFEBF2] border border-[#F2D8C9] text-[#8B6B63] flex items-center justify-center cursor-pointer transition"
                             >
-                                🔁
+                                <svg class="w-3.5 h-3.5" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M14.5 4.5H7.5a3.5 3.5 0 0 0-3.5 3.5v1"/>
+                                    <path d="M12.5 2.5l2 2-2 2"/>
+                                    <path d="M5.5 15.5h7a3.5 3.5 0 0 0 3.5-3.5v-1"/>
+                                    <path d="M7.5 17.5l-2-2 2-2"/>
+                                </svg>
                             </button>
                         </div>
                     </div>
@@ -770,6 +781,36 @@
                 <div class="flex items-center gap-1.5 shrink-0">
                     <button type="button" onclick="handleAdminLogout()" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-rose-50 text-rose-600 border border-rose-200 hover:bg-rose-100 cursor-pointer">ออกจากระบบ</button>
                     <button type="button" onclick="closeAllModals()" class="w-8 h-8 rounded-full bg-white hover:bg-[#FFEBF2] text-[#5B3E38] border border-[#F2D8C9] flex items-center justify-center font-bold cursor-pointer">✕</button>
+                </div>
+            </div>
+
+            <!-- Admin Intro Card Shown After Login -->
+            <div class="px-4 pt-3 bg-[#FFFDF9] shrink-0">
+                <div id="adminIntroCardBox" class="p-3 rounded-2xl bg-white border-2 border-[#F4C7D7] shadow-2xs flex items-center gap-3">
+                    <label for="adminIntroSquareFileInput" title="คลิกเพื่อเลือกรูปสี่เหลี่ยม" class="group relative w-16 h-16 rounded-xl border-2 border-dashed border-[#F0B6CA] bg-[#FFF6EE] hover:bg-[#FFEBF2] flex items-center justify-center overflow-hidden shrink-0 cursor-pointer transition">
+                        <img id="adminIntroSquareImg" src="" alt="Admin Square Photo" class="hidden w-full h-full object-cover">
+                        <span id="adminIntroSquarePlaceholder" class="text-[10px] font-bold text-[#B84E78] text-center leading-tight px-1">
+                            ใส่รูป<br>แอดมิน
+                        </span>
+                    </label>
+                    <div class="min-w-0 flex-1 space-y-1">
+                        <div class="flex items-center justify-between gap-1">
+                            <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#FFEBF2] text-[10px] font-bold text-[#B84E78]">
+                                <span>🧁</span>
+                                <span>บัตรแนะนำตัว</span>
+                            </span>
+                            <button type="button" onclick="clearAdminIntroSquareImage()" class="text-[10px] font-bold text-[#9A776E] hover:text-rose-600 cursor-pointer">
+                                ลบรูป
+                            </button>
+                        </div>
+                        <div id="adminIntroCardName" class="font-bold text-sm text-[#5B3E38] truncate">
+                            ยินดีต้อนรับสู่ครัวเจ้าเหมียว
+                        </div>
+                        <div id="adminIntroCardSub" class="text-[11px] text-[#8B6B63] truncate">
+                            เข้าสู่ระบบแอดมินเรียบร้อยแล้ว
+                        </div>
+                        <input id="adminIntroSquareFileInput" type="file" accept="image/*" onchange="handleAdminIntroSquareUpload(event)" class="hidden">
+                    </div>
                 </div>
             </div>
 
@@ -1363,6 +1404,84 @@
                 errEl.textContent = 'ชื่อแอดมินหรือรหัสผ่านไม่ถูกต้องครับ';
                 errEl.classList.remove('hidden');
             }
+        };
+
+        window.__adminIntroSquareDataUrl = '';
+        window.syncAdminIntroCardPreview = function () {
+            var userEl = document.getElementById('adminUsernameInput');
+            var nameEl = document.getElementById('adminIntroCardName');
+            var subEl = document.getElementById('adminIntroCardSub');
+            var imgEl = document.getElementById('adminIntroSquareImg');
+            var phEl = document.getElementById('adminIntroSquarePlaceholder');
+
+            var rawName = (userEl && userEl.value ? userEl.value : '').trim();
+            if (nameEl) {
+                nameEl.textContent = rawName ? ('เชฟแอดมิน: ' + rawName) : 'เชฟแอดมิน JaoMeowStore';
+            }
+            if (subEl) {
+                subEl.textContent = rawName
+                    ? ('เข้าสู่ระบบในนาม ' + rawName + ' • คลิกกรอบซ้ายเพื่อเปลี่ยนรูป')
+                    : 'เข้าสู่ระบบแอดมินเรียบร้อยแล้ว • คลิกกรอบซ้ายเพื่อเปลี่ยนรูป';
+            }
+
+            var savedImg = window.__adminIntroSquareDataUrl || '';
+            try {
+                if (!savedImg && window.localStorage) {
+                    savedImg = window.localStorage.getItem('jaomeow_admin_intro_square') || '';
+                }
+            } catch (_) {}
+
+            if (imgEl && phEl) {
+                if (savedImg) {
+                    imgEl.src = savedImg;
+                    imgEl.classList.remove('hidden');
+                    phEl.classList.add('hidden');
+                } else {
+                    imgEl.src = '';
+                    imgEl.classList.add('hidden');
+                    phEl.classList.remove('hidden');
+                }
+            }
+        };
+
+        window.handleAdminIntroSquareUpload = function (event) {
+            var file = event && event.target && event.target.files ? event.target.files[0] : null;
+            if (!file) return;
+            var reader = new FileReader();
+            reader.onload = function () {
+                var img = new Image();
+                img.onload = function () {
+                    var canvas = document.createElement('canvas');
+                    var size = 240;
+                    canvas.width = size;
+                    canvas.height = size;
+                    var ctx = canvas.getContext('2d');
+                    if (ctx) {
+                        var side = Math.min(img.naturalWidth || img.width, img.naturalHeight || img.height);
+                        var sx = ((img.naturalWidth || img.width) - side) / 2;
+                        var sy = ((img.naturalHeight || img.height) - side) / 2;
+                        ctx.drawImage(img, sx, sy, side, side, 0, 0, size, size);
+                        var outUrl = canvas.toDataURL('image/png');
+                        window.__adminIntroSquareDataUrl = outUrl;
+                        try {
+                            window.localStorage.setItem('jaomeow_admin_intro_square', outUrl);
+                        } catch (_) {}
+                    }
+                    window.syncAdminIntroCardPreview();
+                };
+                img.src = String(reader.result || '');
+            };
+            reader.readAsDataURL(file);
+        };
+
+        window.clearAdminIntroSquareImage = function () {
+            window.__adminIntroSquareDataUrl = '';
+            try {
+                window.localStorage.removeItem('jaomeow_admin_intro_square');
+            } catch (_) {}
+            var fileEl = document.getElementById('adminIntroSquareFileInput');
+            if (fileEl) fileEl.value = '';
+            window.syncAdminIntroCardPreview();
         };
     </script>
 
@@ -2149,53 +2268,52 @@
                     }
                 };
             }
-        }
+        function applyFaviconToHead(iconHref) {
+            const safeHref = iconHref || STORE_CONFIG.defaultTabIdentity.icon;
+            const isSvg = safeHref.startsWith('data:image/svg');
+            const mimeType = isSvg ? 'image/svg+xml' : (safeHref.startsWith('data:image/jpeg') || safeHref.startsWith('data:image/jpg') ? 'image/jpeg' : 'image/png');
 
-        function saveStoreState() {
-            state.updatedAt = Date.now();
-            writeLocalCache(buildSyncPayload(), state.storeId);
-            refreshActiveViews();
-            setStatusBadge('กำลังบันทึกข้อมูลอัตโนมัติ...');
-            pushStoreToCloud(state.storeId);
-        }
-
-        function switchAdminTab(tabName) {
-            state.activeAdminTab = tabName || 'artwork';
-            const tabs = [
-                { key: 'artwork', btnId: 'adminTabArtworkBtn', panelId: 'adminPanelTabArtwork' },
-                { key: 'profile', btnId: 'adminTabProfileBtn', panelId: 'adminPanelTabProfile' },
-                { key: 'store', btnId: 'adminTabStoreBtn', panelId: 'adminPanelTabStore' },
-                { key: 'contact', btnId: 'adminTabContactBtn', panelId: 'adminPanelTabContact' }
-            ];
-
-            for (const t of tabs) {
-                const isActive = t.key === state.activeAdminTab;
-                const btn = document.getElementById(t.btnId);
-                const panel = document.getElementById(t.panelId);
-                if (btn) {
-                    btn.className = isActive
-                        ? 'px-3 py-1.5 rounded-xl text-xs font-bold bg-[#E4769E] text-white cursor-pointer'
-                        : 'px-3 py-1.5 rounded-xl text-xs font-bold bg-[#FFF4EA] text-[#5B3E38] hover:bg-[#FFEBF2] cursor-pointer';
+            document.querySelectorAll('link[rel="icon"], link[rel="shortcut icon"], link[rel="apple-touch-icon"]').forEach((el) => {
+                if (el.id !== 'siteFaviconLink' && el.id !== 'siteAppleTouchIcon') {
+                    el.remove();
                 }
-                if (panel) {
-                    panel.classList.toggle('hidden', !isActive);
-                }
+            });
+
+            let favLink = document.getElementById('siteFaviconLink');
+            if (!favLink) {
+                favLink = document.createElement('link');
+                favLink.id = 'siteFaviconLink';
+                favLink.rel = 'icon';
+                document.head.appendChild(favLink);
             }
+            favLink.type = mimeType;
+            favLink.rel = 'icon';
+            favLink.href = safeHref;
+
+            let shortcutLink = document.getElementById('siteShortcutIconLink');
+            if (!shortcutLink) {
+                shortcutLink = document.createElement('link');
+                shortcutLink.id = 'siteShortcutIconLink';
+                shortcutLink.rel = 'shortcut icon';
+                document.head.appendChild(shortcutLink);
+            }
+            shortcutLink.type = mimeType;
+            shortcutLink.href = safeHref;
+
+            let appleLink = document.getElementById('siteAppleTouchIcon');
+            if (!appleLink) {
+                appleLink = document.createElement('link');
+                appleLink.id = 'siteAppleTouchIcon';
+                appleLink.rel = 'apple-touch-icon';
+                document.head.appendChild(appleLink);
+            }
+            appleLink.href = safeHref;
         }
 
         function renderTabIdentity() {
             const tab = state.tabIdentity || STORE_CONFIG.defaultTabIdentity;
             document.title = tab.title || STORE_CONFIG.defaultTabIdentity.title;
-            const iconHref = tab.icon || STORE_CONFIG.defaultTabIdentity.icon;
-            const favLink = document.getElementById('siteFaviconLink');
-            const appleLink = document.getElementById('siteAppleTouchIcon');
-            if (favLink) {
-                favLink.type = iconHref.startsWith('data:image/svg') ? 'image/svg+xml' : 'image/png';
-                favLink.href = iconHref;
-            }
-            if (appleLink) {
-                appleLink.href = iconHref;
-            }
+            applyFaviconToHead(tab.icon || STORE_CONFIG.defaultTabIdentity.icon);
         }
 
         function syncAdminTabIdentityInputs() {
@@ -2211,11 +2329,12 @@
             if (!file) return;
             try {
                 const rawUrl = await readFileAsDataUrl(file);
-                const optIcon = await optimizeImageDataUrl(rawUrl, 128, 0.85);
+                const optIcon = await optimizeImageDataUrl(rawUrl, 128, 0.9);
                 state.tabIdentity = {
                     ...(state.tabIdentity || STORE_CONFIG.defaultTabIdentity),
                     icon: optIcon
                 };
+                renderTabIdentity();
                 syncAdminTabIdentityInputs();
                 saveStoreState();
                 const fb = document.getElementById('adminTabIconFeedback');
@@ -2916,6 +3035,9 @@
                 renderStoreDetailsModals();
             } else if (modalId === 'adminPanelModal') {
                 switchAdminTab(state.activeAdminTab || 'artwork');
+                if (typeof window.syncAdminIntroCardPreview === 'function') {
+                    window.syncAdminIntroCardPreview();
+                }
                 ['adminTabIconFeedback', 'adminContactFeedback', 'adminProfileFeedback', 'adminShowcaseFeedback', 'adminStoreDetailsFeedback'].forEach((id) => {
                     const el = document.getElementById(id);
                     if (el) el.classList.add('hidden');
