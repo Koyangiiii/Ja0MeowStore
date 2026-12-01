@@ -816,7 +816,7 @@
                             class="kitchen-input w-full px-2.5 py-1 rounded-lg text-xs font-bold"
                         >
                         <div id="adminIntroCardSub" class="text-[10px] text-[#8B6B63] truncate">
-                            คลิกกรอบซ้ายเพื่อเปลี่ยนรูป • กด "บันทึกบัตร" เพื่อซิงก์
+                            คลิกกรอบซ้ายเพื่อเปลี่ยนรูป • กด "บันทึกบัตร" เพื่อบันทึก
                         </div>
                         <input id="adminIntroSquareFileInput" type="file" accept="image/*" onchange="handleAdminIntroSquareUpload(event)" class="hidden">
                     </div>
@@ -963,6 +963,7 @@
                                     <input id="adminTabIconFileInput" type="file" accept="image/*" onchange="handleTabIconFileUpload(event)" class="w-full text-[11px] text-[#5B3E38] file:mr-2 file:py-1.5 file:px-2.5 file:rounded-xl file:border-0 file:text-[11px] font-bold file:bg-[#FFE8F0] file:text-[#B84E78] cursor-pointer">
                                     <button type="button" onclick="resetTabIconToDefault()" class="px-2.5 py-1 rounded-lg bg-[#FFF4EA] border border-[#F2D8C9] text-[10px] font-bold text-[#8B6B63] cursor-pointer shrink-0">ค่าเริ่มต้น</button>
                                 </div>
+                                <p class="text-[10px] text-[#8B6B63]">หมายเหตุ: บางแอป/เบราว์เซอร์ฝังตัวอาจแสดงตัวอักษรแรกแทนรูปบนแถบด้านบน กดบันทึกแล้วเปิดแท็บใหม่หรือรีเฟรชเพื่อดูผลครับ</p>
                             </div>
                         </div>
                         <div>
@@ -2114,7 +2115,7 @@
             } else if (anySuccess) {
                 setStatusBadge('อัปเดตข้อมูลออนไลน์เรียบร้อยแล้ว');
             } else {
-                setStatusBadge('บันทึกในเครื่องแล้ว (โปรดเปิด Rules ใน Firebase Firestore)');
+                setStatusBadge('บันทึกข้อมูลในเครื่องเรียบร้อยแล้ว');
             }
             return anySuccess;
         }
@@ -2237,7 +2238,7 @@
             state.updatedAt = Date.now();
             const payload = buildSyncPayload();
             writeLocalCache(payload, state.storeId);
-            refreshActiveViews();
+            refreshActiveViews({ preserveAdminInputs: true });
             if (syncChannel) {
                 try {
                     syncChannel.postMessage({ type: 'store-updated', storeId: state.storeId, payload });
@@ -2264,9 +2265,6 @@
             const mimeType = isSvg
                 ? 'image/svg+xml'
                 : (isWebp ? 'image/webp' : (isJpeg ? 'image/jpeg' : 'image/png'));
-            const cacheBustedHref = safeHref.startsWith('data:')
-                ? `${safeHref}#icon=${Date.now()}`
-                : `${safeHref}${safeHref.includes('?') ? '&' : '?'}_v=${Date.now()}`;
 
             document.querySelectorAll('link[rel*="icon"]').forEach((el) => el.remove());
 
@@ -2274,16 +2272,14 @@
             favLink.id = 'siteFaviconLink';
             favLink.rel = 'icon';
             favLink.type = mimeType;
-            favLink.sizes = '32x32';
-            favLink.href = cacheBustedHref;
+            favLink.href = safeHref;
             document.head.appendChild(favLink);
 
-            const shortcutLink = document.createElement('link');
-            shortcutLink.id = 'siteShortcutIconLink';
-            shortcutLink.rel = 'shortcut icon';
-            shortcutLink.type = mimeType;
-            shortcutLink.href = cacheBustedHref;
-            document.head.appendChild(shortcutLink);
+            const appleLink = document.createElement('link');
+            appleLink.id = 'siteAppleTouchIcon';
+            appleLink.rel = 'apple-touch-icon';
+            appleLink.href = safeHref;
+            document.head.appendChild(appleLink);
         }
 
         function renderTabIdentity() {
@@ -2407,24 +2403,7 @@
             if (!file) return;
             try {
                 const rawUrl = await readFileAsDataUrl(file);
-                const optIcon = await new Promise((resolve) => {
-                    const img = new Image();
-                    img.onload = () => {
-                        const canvas = document.createElement('canvas');
-                        canvas.width = 32;
-                        canvas.height = 32;
-                        const ctx = canvas.getContext('2d');
-                        if (!ctx) {
-                            resolve(rawUrl);
-                            return;
-                        }
-                        ctx.clearRect(0, 0, 32, 32);
-                        ctx.drawImage(img, 0, 0, 32, 32);
-                        resolve(canvas.toDataURL('image/png'));
-                    };
-                    img.onerror = () => resolve(rawUrl);
-                    img.src = rawUrl;
-                });
+                const optIcon = await optimizeImageDataUrl(rawUrl, 96, 0.85);
                 const previewImg = document.getElementById('adminTabIconPreviewImg');
                 if (previewImg) previewImg.src = optIcon;
                 const fb = document.getElementById('adminTabIconFeedback');
@@ -2557,8 +2536,9 @@
                 pBox.style.display = showLogo ? 'flex' : 'none';
             }
             if (pImg && pDef) {
-                if (p.logoCardImage) {
-                    pImg.src = p.logoCardImage;
+                const currentSrc = pImg.getAttribute('src') || p.logoCardImage || '';
+                if (currentSrc) {
+                    pImg.src = currentSrc;
                     pImg.classList.remove('hidden');
                     pDef.classList.add('hidden');
                 } else {
@@ -2586,6 +2566,8 @@
             const stInput = document.getElementById('adminProfileStoreTitleInput');
             const tgInput = document.getElementById('adminProfileTaglineInput');
             const noteInput = document.getElementById('adminLogoCardNoteInput');
+            const pImg = document.getElementById('livePreviewLogoImage');
+            const pDef = document.getElementById('livePreviewLogoDefault');
 
             if (marqueeInput) marqueeInput.value = state.marqueeText || STORE_CONFIG.defaultMarqueeText;
             if (showInput) showInput.checked = p.showLogoStructure !== false;
@@ -2596,6 +2578,18 @@
             if (stInput) stInput.value = p.storeTitle || '';
             if (tgInput) tgInput.value = p.tagline || '';
             if (noteInput) noteInput.value = p.logoCardNote || '';
+
+            if (pImg && pDef) {
+                if (p.logoCardImage) {
+                    pImg.src = p.logoCardImage;
+                    pImg.classList.remove('hidden');
+                    pDef.classList.add('hidden');
+                } else {
+                    pImg.src = '';
+                    pImg.classList.add('hidden');
+                    pDef.classList.remove('hidden');
+                }
+            }
             syncLiveProfilePreviewFromInputs();
         }
 
@@ -2672,7 +2666,6 @@
                 logoCardNote
             };
 
-            syncAdminProfileInputs();
             saveStoreState();
             showAdminProfileNotice('บันทึกการ์ดโชว์โลโก้และข้อความเลื่อนด้านบนเรียบร้อยแล้วครับ');
         }
@@ -2753,7 +2746,6 @@
                 badge
             };
 
-            syncAdminShowcaseInputs();
             saveStoreState();
             showAdminShowcaseNotice('บันทึกแบนเนอร์โชว์เคสเรียบร้อยแล้วครับ');
         }
@@ -2987,7 +2979,6 @@
                 state.tosItems = tRaw;
             }
 
-            syncAdminStoreDetailsInputs();
             saveStoreState();
             if (state.queueSourceUrl) {
                 fetchExternalQueueItems(state.queueSourceUrl, true);
@@ -3032,7 +3023,6 @@
                 ig: igVal
             };
 
-            syncAdminContactInputs();
             saveStoreState();
 
             const fb = document.getElementById('adminContactFeedback');
@@ -3170,11 +3160,9 @@
             state.storeId = cleanStoreId;
             state.isAdminLoggedIn = true;
             window.__jaomeowAdminLoggedIn = true;
-            syncStoreFromCloud().finally(() => {
-                if (typeof window.openModal === 'function') {
-                    window.openModal('adminPanelModal');
-                }
-            });
+            if (typeof window.openModal === 'function') {
+                window.openModal('adminPanelModal');
+            }
         };
 
         function handleAdminLogin(event) {
@@ -3190,6 +3178,9 @@
             const validPasswords = (STORE_CONFIG.adminPasswords || []).map((p) => String(p).trim());
 
             if (validUsers.includes(normalizedUser) && validPasswords.includes(passInput)) {
+                if (userInput) {
+                    setAdminIntroLoginName(userInput);
+                }
                 if (errEl) {
                     errEl.textContent = '';
                     errEl.classList.add('hidden');
@@ -3465,9 +3456,8 @@
 
             if (inputEl) inputEl.value = '';
             renderAdminCategoryControls();
-            refreshActiveViews();
-            showAdminCategoryNotice(`เพิ่มหมวดย่อย "${newName}" เรียบร้อยแล้วครับ`);
             saveStoreState();
+            showAdminCategoryNotice(`เพิ่มหมวดย่อย "${newName}" เรียบร้อยแล้วครับ`);
         }
 
         function deleteCustomCategory(mainCat, subCat, catName) {
@@ -3490,9 +3480,8 @@
             }
 
             renderAdminCategoryControls();
-            refreshActiveViews();
-            showAdminCategoryNotice(`ลบหมวดย่อย "${catName}" เรียบร้อยแล้วครับ`);
             saveStoreState();
+            showAdminCategoryNotice(`ลบหมวดย่อย "${catName}" เรียบร้อยแล้วครับ`);
         }
 
         function readFileAsDataUrl(file) {
@@ -3684,9 +3673,6 @@
             if (urlInputEl) urlInputEl.value = '';
 
             onAdminMainCatChange();
-
-            renderAdminArtworkList();
-            refreshActiveViews();
             saveStoreState();
 
             if (okEl) {
@@ -3699,8 +3685,6 @@
 
         function deleteArtwork(id) {
             state.artworks = state.artworks.filter((item) => item.id !== id);
-            renderAdminArtworkList();
-            refreshActiveViews();
             saveStoreState();
         }
 
