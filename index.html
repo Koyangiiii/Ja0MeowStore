@@ -1938,8 +1938,53 @@
             selectedGroupSubcat: 'ทั้งหมด',
             isAdminLoggedIn: false,
             previewImageData: '',
-            selectedBatchImages: []
+            selectedBatchImages: [],
+            adminDraftLocks: {}
         };
+
+        let isApplyingDraftToDom = false;
+
+        function markAdminFieldDrafted(el) {
+            if (isApplyingDraftToDom) return;
+            if (!el || !el.id) return;
+            if (!state.adminDraftLocks || typeof state.adminDraftLocks !== 'object') {
+                state.adminDraftLocks = {};
+            }
+            state.adminDraftLocks[el.id] = el.value;
+        }
+
+        function clearAdminDraftLocks(fieldIds = null) {
+            if (!state.adminDraftLocks || typeof state.adminDraftLocks !== 'object') {
+                state.adminDraftLocks = {};
+                return;
+            }
+            if (!Array.isArray(fieldIds)) {
+                state.adminDraftLocks = {};
+                return;
+            }
+            for (const id of fieldIds) {
+                if (id) delete state.adminDraftLocks[id];
+            }
+        }
+
+        function bindAdminDraftTracking() {
+            const adminModal = document.getElementById('adminPanelModal');
+            if (!adminModal || adminModal.dataset.draftBound === '1') return;
+            adminModal.dataset.draftBound = '1';
+
+            const onDraftInput = (event) => {
+                const target = event.target;
+                if (!target || !target.id) return;
+                const tag = (target.tagName || '').toUpperCase();
+                if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') {
+                    if (target.type === 'file' || target.type === 'checkbox') return;
+                    markAdminFieldDrafted(target);
+                }
+            };
+
+            adminModal.addEventListener('input', onDraftInput, true);
+            adminModal.addEventListener('change', onDraftInput, true);
+        }
 
         const syncChannel = typeof BroadcastChannel !== 'undefined'
             ? new BroadcastChannel(`${STORE_CONFIG.storeKey}_sync_channel`)
@@ -2355,8 +2400,13 @@
             const imgEl = document.getElementById('adminIntroSquareImg');
             const phEl = document.getElementById('adminIntroSquarePlaceholder');
 
-            if (nameInput && document.activeElement !== nameInput) {
-                nameInput.value = intro.adminName || STORE_CONFIG.defaultAdminIntroCard.adminName;
+            if (nameInput && document.activeElement !== nameInput && !Object.prototype.hasOwnProperty.call(state.adminDraftLocks, 'adminIntroCardNameInput')) {
+                isApplyingDraftToDom = true;
+                try {
+                    nameInput.value = intro.adminName || STORE_CONFIG.defaultAdminIntroCard.adminName;
+                } finally {
+                    isApplyingDraftToDom = false;
+                }
             }
             if (subEl) {
                 subEl.textContent = `เชฟแอดมิน: ${intro.adminName || STORE_CONFIG.defaultAdminIntroCard.adminName} • กด "บันทึกบัตร" เพื่อบันทึก`;
@@ -2404,6 +2454,7 @@
                 adminName: nameVal,
                 squareImage: currentImg
             };
+            clearAdminDraftLocks(['adminIntroCardNameInput']);
             renderAdminIntroCard();
             saveStoreState();
             const subEl = document.getElementById('adminIntroCardSub');
@@ -2454,9 +2505,7 @@
             const tab = state.tabIdentity || STORE_CONFIG.defaultTabIdentity;
             const titleInput = document.getElementById('adminBrowserTabTitleInput');
             const previewImg = document.getElementById('adminTabIconPreviewImg');
-            if (titleInput && document.activeElement !== titleInput) {
-                titleInput.value = tab.title || STORE_CONFIG.defaultTabIdentity.title;
-            }
+            setInputValueIfNotFocused(titleInput, tab.title || STORE_CONFIG.defaultTabIdentity.title);
             if (previewImg) previewImg.src = tab.icon || STORE_CONFIG.defaultTabIdentity.icon;
         }
 
@@ -2502,6 +2551,7 @@
                 title: titleVal,
                 icon: iconVal
             };
+            clearAdminDraftLocks(['adminBrowserTabTitleInput']);
             syncAdminTabIdentityInputs();
             saveStoreState();
             const fb = document.getElementById('adminTabIconFeedback');
@@ -2619,8 +2669,18 @@
 
         function setInputValueIfNotFocused(el, nextVal) {
             if (!el) return;
+            const fieldId = el.id || '';
+            if (fieldId && state.adminDraftLocks && Object.prototype.hasOwnProperty.call(state.adminDraftLocks, fieldId)) {
+                return;
+            }
             if (document.activeElement === el) return;
-            el.value = nextVal;
+            if (el.value === nextVal) return;
+            isApplyingDraftToDom = true;
+            try {
+                el.value = nextVal;
+            } finally {
+                isApplyingDraftToDom = false;
+            }
         }
 
         function syncAdminProfileInputs() {
@@ -2639,7 +2699,14 @@
 
             setInputValueIfNotFocused(marqueeInput, state.marqueeText || STORE_CONFIG.defaultMarqueeText);
             if (showInput && document.activeElement !== showInput) showInput.checked = p.showLogoStructure !== false;
-            if (themeInput && document.activeElement !== themeInput) themeInput.value = p.logoCardTheme || 'strawberry';
+            if (themeInput && document.activeElement !== themeInput && !Object.prototype.hasOwnProperty.call(state.adminDraftLocks, 'adminLogoCardThemeInput')) {
+                isApplyingDraftToDom = true;
+                try {
+                    themeInput.value = p.logoCardTheme || 'strawberry';
+                } finally {
+                    isApplyingDraftToDom = false;
+                }
+            }
             setInputValueIfNotFocused(rInput, p.ribbon || '');
             setInputValueIfNotFocused(lnInput, p.logoName || '');
             setInputValueIfNotFocused(lsInput, p.logoSub || '');
@@ -2734,6 +2801,17 @@
                 logoCardNote
             };
 
+            clearAdminDraftLocks([
+                'adminMarqueeTextInput',
+                'adminLogoCardThemeInput',
+                'adminProfileRibbonInput',
+                'adminProfileLogoNameInput',
+                'adminProfileLogoSubInput',
+                'adminProfileStoreTitleInput',
+                'adminProfileTaglineInput',
+                'adminLogoCardNoteInput'
+            ]);
+
             saveStoreState();
             showAdminProfileNotice('บันทึกการ์ดโชว์โลโก้และข้อความเลื่อนด้านบนเรียบร้อยแล้วครับ');
         }
@@ -2813,6 +2891,14 @@
                 badgeIcon,
                 badge
             };
+
+            clearAdminDraftLocks([
+                'adminShowcaseBrandInput',
+                'adminShowcaseLine1Input',
+                'adminShowcaseLine2Input',
+                'adminShowcaseBadgeIconInput',
+                'adminShowcaseBadgeInput'
+            ]);
 
             saveStoreState();
             showAdminShowcaseNotice('บันทึกแบนเนอร์โชว์เคสเรียบร้อยแล้วครับ');
@@ -3044,6 +3130,13 @@
                 state.tosItems = tRaw;
             }
 
+            clearAdminDraftLocks([
+                'adminQueueSourceUrlInput',
+                'adminQueueEditorInput',
+                'adminPricingEditorInput',
+                'adminTosEditorInput'
+            ]);
+
             saveStoreState();
             if (state.queueSourceUrl) {
                 fetchExternalQueueItems(state.queueSourceUrl, true);
@@ -3087,6 +3180,12 @@
                 line: lineVal,
                 ig: igVal
             };
+
+            clearAdminDraftLocks([
+                'adminContactFacebookInput',
+                'adminContactLineInput',
+                'adminContactIgInput'
+            ]);
 
             saveStoreState();
 
@@ -3262,6 +3361,7 @@
         function handleAdminLogout() {
             state.isAdminLoggedIn = false;
             window.__jaomeowAdminLoggedIn = false;
+            clearAdminDraftLocks();
             const form = document.getElementById('adminLoginForm');
             if (form) form.reset();
             window.closeAllModals();
@@ -3521,7 +3621,10 @@
                 }
             }
 
-            if (inputEl) inputEl.value = '';
+            if (inputEl) {
+                inputEl.value = '';
+                clearAdminDraftLocks(['newSubCategoryInput']);
+            }
             renderAdminCategoryControls();
             saveStoreState();
             showAdminCategoryNotice(`เพิ่มหมวดย่อย "${newName}" เรียบร้อยแล้วครับ`);
@@ -3738,6 +3841,14 @@
             if (priceInputEl) priceInputEl.value = '';
             if (fileInputEl) fileInputEl.value = '';
             if (urlInputEl) urlInputEl.value = '';
+
+            clearAdminDraftLocks([
+                'artworkTitleInput',
+                'artworkLinkInput',
+                'artworkExtraLinkInput',
+                'artworkPriceInput',
+                'artworkImageUrlInput'
+            ]);
 
             onAdminMainCatChange();
             saveStoreState();
@@ -4096,6 +4207,7 @@
         }
 
         function initStorefront() {
+            bindAdminDraftTracking();
             refreshActiveViews();
             syncStoreFromCloud();
             startAutoSyncEngine();
