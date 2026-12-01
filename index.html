@@ -2333,91 +2333,6 @@
             showAdminProfileNotice('บันทึกการ์ดโชว์โลโก้เรียบร้อยแล้วครับ');
         }
 
-        function renderProfileCard() {
-            const p = state.profileCard || STORE_CONFIG.defaultProfileCard;
-            const ribbonEl = document.getElementById('profileRibbonText');
-            const logoNameEl = document.getElementById('profileLogoName');
-            const logoSubEl = document.getElementById('profileLogoSub');
-            const storeTitleEl = document.getElementById('profileStoreTitle');
-            const taglineEl = document.getElementById('profileTaglineText');
-            const footerEl = document.getElementById('storeFooterText');
-            const musicTitleEl = document.getElementById('musicTrackTitleText');
-
-            if (ribbonEl) ribbonEl.textContent = p.ribbon || STORE_CONFIG.defaultProfileCard.ribbon;
-            if (logoNameEl) logoNameEl.textContent = p.logoName || STORE_CONFIG.defaultProfileCard.logoName;
-            if (logoSubEl) logoSubEl.textContent = p.logoSub || STORE_CONFIG.defaultProfileCard.logoSub;
-            if (storeTitleEl) storeTitleEl.textContent = p.storeTitle || STORE_CONFIG.defaultProfileCard.storeTitle;
-            if (taglineEl) taglineEl.textContent = p.tagline || STORE_CONFIG.defaultProfileCard.tagline;
-            if (footerEl) footerEl.textContent = `© 2026 ${p.storeTitle || STORE_CONFIG.defaultProfileCard.storeTitle} Nocturne Studio All Rights Reserved ✦`;
-            if (musicTitleEl) musicTitleEl.textContent = STORE_CONFIG.musicTrackTitle;
-        }
-
-        function syncLiveProfilePreviewFromInputs() {
-            const ribbon = (document.getElementById('adminProfileRibbonInput')?.value || '').trim() || STORE_CONFIG.defaultProfileCard.ribbon;
-            const logoName = (document.getElementById('adminProfileLogoNameInput')?.value || '').trim() || STORE_CONFIG.defaultProfileCard.logoName;
-            const logoSub = (document.getElementById('adminProfileLogoSubInput')?.value || '').trim() || STORE_CONFIG.defaultProfileCard.logoSub;
-            const storeTitle = (document.getElementById('adminProfileStoreTitleInput')?.value || '').trim() || STORE_CONFIG.defaultProfileCard.storeTitle;
-            const tagline = (document.getElementById('adminProfileTaglineInput')?.value || '').trim() || STORE_CONFIG.defaultProfileCard.tagline;
-
-            const pRibbon = document.getElementById('livePreviewRibbon');
-            const pLogoName = document.getElementById('livePreviewLogoName');
-            const pLogoSub = document.getElementById('livePreviewLogoSub');
-            const pStoreTitle = document.getElementById('livePreviewStoreTitle');
-            const pTagline = document.getElementById('livePreviewTagline');
-
-            if (pRibbon) pRibbon.textContent = ribbon;
-            if (pLogoName) pLogoName.textContent = logoName;
-            if (pLogoSub) pLogoSub.textContent = logoSub;
-            if (pStoreTitle) pStoreTitle.textContent = storeTitle;
-            if (pTagline) pTagline.textContent = tagline;
-        }
-
-        function syncAdminProfileInputs() {
-            const p = state.profileCard || STORE_CONFIG.defaultProfileCard;
-            const rInput = document.getElementById('adminProfileRibbonInput');
-            const nInput = document.getElementById('adminProfileLogoNameInput');
-            const sInput = document.getElementById('adminProfileLogoSubInput');
-            const tInput = document.getElementById('adminProfileStoreTitleInput');
-            const gInput = document.getElementById('adminProfileTaglineInput');
-
-            if (rInput) rInput.value = p.ribbon || '';
-            if (nInput) nInput.value = p.logoName || '';
-            if (sInput) sInput.value = p.logoSub || '';
-            if (tInput) tInput.value = p.storeTitle || '';
-            if (gInput) gInput.value = p.tagline || '';
-            syncLiveProfilePreviewFromInputs();
-        }
-
-        function showAdminProfileNotice(msg, isError = false) {
-            const el = document.getElementById('adminProfileFeedback');
-            if (!el) return;
-            el.textContent = msg;
-            el.className = isError
-                ? 'text-xs font-semibold px-3 py-2 rounded-xl bg-rose-950/60 text-rose-300 border border-rose-500/30'
-                : 'text-xs font-semibold px-3 py-2 rounded-xl bg-[#F2B5CE]/15 text-[#F9D6E6] border border-[#F2B5CE]/30';
-            el.classList.remove('hidden');
-        }
-
-        function saveProfileCardFromAdmin() {
-            const ribbon = (document.getElementById('adminProfileRibbonInput')?.value || '').trim() || STORE_CONFIG.defaultProfileCard.ribbon;
-            const logoName = (document.getElementById('adminProfileLogoNameInput')?.value || '').trim() || STORE_CONFIG.defaultProfileCard.logoName;
-            const logoSub = (document.getElementById('adminProfileLogoSubInput')?.value || '').trim() || STORE_CONFIG.defaultProfileCard.logoSub;
-            const storeTitle = (document.getElementById('adminProfileStoreTitleInput')?.value || '').trim() || STORE_CONFIG.defaultProfileCard.storeTitle;
-            const tagline = (document.getElementById('adminProfileTaglineInput')?.value || '').trim() || STORE_CONFIG.defaultProfileCard.tagline;
-
-            state.profileCard = {
-                ribbon,
-                logoName,
-                logoSub,
-                storeTitle,
-                tagline
-            };
-
-            syncAdminProfileInputs();
-            saveStoreState();
-            showAdminProfileNotice('บันทึกการ์ดโปรไฟล์เรียบร้อยแล้วครับ');
-        }
-
         function renderFeaturedShowcase() {
             const s = state.featuredShowcase || STORE_CONFIG.defaultFeaturedShowcase;
             const brandEl = document.getElementById('showcaseBrandText');
@@ -2737,7 +2652,7 @@
             const fb = document.getElementById('adminStoreDetailsFeedback');
             if (fb) {
                 fb.textContent = 'บันทึกคิว / ราคา / กฎร้านเรียบร้อยแล้วครับ';
-                fb.className = 'text-xs font-semibold px-3 py-2 rounded-xl bg-[#F2B5CE]/15 text-[#F9D6E6] border border-[#F2B5CE]/30';
+                fb.className = 'text-xs font-semibold px-3 py-2 rounded-xl bg-[#FFEBF2] text-[#9E476C] border border-[#F2B8CC]';
                 fb.classList.remove('hidden');
             }
         }
@@ -2779,7 +2694,7 @@
             const fb = document.getElementById('adminContactFeedback');
             if (fb) {
                 fb.textContent = 'บันทึกลิงก์ช่องทางติดต่อเรียบร้อยแล้วครับ';
-                fb.className = 'text-xs font-semibold px-3 py-2 rounded-xl bg-[#F2B5CE]/15 text-[#F9D6E6] border border-[#F2B5CE]/30';
+                fb.className = 'text-xs font-semibold px-3 py-2 rounded-xl bg-[#FFEBF2] text-[#9E476C] border border-[#F2B8CC]';
                 fb.classList.remove('hidden');
             }
         }
