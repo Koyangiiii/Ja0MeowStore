@@ -2268,6 +2268,20 @@
                     }
                 };
             }
+        }
+
+        function saveStoreState() {
+            state.updatedAt = Date.now();
+            const payload = buildSyncPayload();
+            writeLocalCache(payload, state.storeId);
+            if (syncChannel) {
+                try {
+                    syncChannel.postMessage({ type: 'store-updated', storeId: state.storeId, payload });
+                } catch (_) {}
+            }
+            pushStoreToCloud(state.storeId);
+        }
+
         function applyFaviconToHead(iconHref) {
             const safeHref = iconHref || STORE_CONFIG.defaultTabIdentity.icon;
             const isSvg = safeHref.startsWith('data:image/svg');
@@ -2462,7 +2476,10 @@
             const pTagline = document.getElementById('livePreviewTagline');
             const pNote = document.getElementById('livePreviewLogoNote');
 
-            if (pBox) pBox.classList.toggle('hidden', !showLogo);
+            if (pBox) {
+                pBox.classList.toggle('hidden', !showLogo);
+                pBox.style.display = showLogo ? 'flex' : 'none';
+            }
             if (pImg && pDef) {
                 if (p.logoCardImage) {
                     pImg.src = p.logoCardImage;
@@ -2484,29 +2501,29 @@
 
         function syncAdminProfileInputs() {
             const p = state.profileCard || STORE_CONFIG.defaultProfileCard;
-            const showChk = document.getElementById('adminShowLogoStructureInput');
-            const themeInput = document.getElementById('adminLogoCardThemeInput');
-            const rInput = document.getElementById('adminProfileRibbonInput');
-            const nInput = document.getElementById('adminProfileLogoNameInput');
-            const sInput = document.getElementById('adminProfileLogoSubInput');
-            const tInput = document.getElementById('adminProfileStoreTitleInput');
-            const gInput = document.getElementById('adminProfileTaglineInput');
-            const noteInput = document.getElementById('adminLogoCardNoteInput');
+            const sectionEl = document.getElementById('logoShowcaseSection');
+            const ribbonEl = document.getElementById('profileRibbonText');
+            const logoStructureEl = document.getElementById('logoStructureBox');
+            const logoImgEl = document.getElementById('logoCardCustomImage');
+            const logoDefaultEl = document.getElementById('logoCardDefaultBadge');
+            const logoNameEl = document.getElementById('profileLogoName');
+            const logoSubEl = document.getElementById('profileLogoSub');
+            const logoBadgeEl = document.getElementById('logoCardBadgeText');
+            const storeTitleEl = document.getElementById('profileStoreTitle');
+            const taglineEl = document.getElementById('profileTaglineText');
+            const logoNoteEl = document.getElementById('logoCardNoteText');
+            const footerEl = document.getElementById('storeFooterText');
+            const musicTitleEl = document.getElementById('musicTrackTitleText');
 
-            if (showChk) showChk.checked = p.showLogoStructure !== false;
-            if (themeInput) themeInput.value = p.logoCardTheme || 'strawberry';
-            if (rInput) rInput.value = p.ribbon || '';
-            if (nInput) nInput.value = p.logoName || '';
-            if (sInput) sInput.value = p.logoSub || '';
-            if (tInput) tInput.value = p.storeTitle || '';
-            if (gInput) gInput.value = p.tagline || '';
-            if (noteInput) noteInput.value = p.logoCardNote || '';
-            syncLiveProfilePreviewFromInputs();
-        }
+            applyLogoCardThemeClass(sectionEl, p.logoCardTheme || 'strawberry');
 
-        async function handleLogoCardFileUpload(event) {
-            const file = event.target.files?.[0];
-            const statusEl = document.getElementById('adminLogoCardStatus');
+            const showLogo = p.showLogoStructure !== false;
+            if (logoStructureEl) {
+                logoStructureEl.classList.toggle('hidden', !showLogo);
+                logoStructureEl.style.display = showLogo ? 'flex' : 'none';
+            }
+
+            if (logoImgEl && logoDefaultEl) {
             if (!file) return;
             try {
                 const rawUrl = await readFileAsDataUrl(file);
