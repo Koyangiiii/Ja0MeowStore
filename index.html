@@ -1957,6 +1957,10 @@
 
         function isUserTypingInsideAdminForm() {
             if (isAdminPanelActive()) return true;
+            const loginModal = document.getElementById('adminLoginModal');
+            if (loginModal && !loginModal.classList.contains('hidden') && loginModal.style.display !== 'none') {
+                return true;
+            }
             const active = document.activeElement;
             if (!active) return false;
             const tag = (active.tagName || '').toUpperCase();
@@ -2254,7 +2258,7 @@
             writeLocalCache(payload, state.storeId);
             refreshActiveViews({
                 preserveAdminInputs: true,
-                skipHeavyModals: isAdminPanelActive()
+                skipHeavyModals: true
             });
             if (syncChannel) {
                 try {
@@ -3167,7 +3171,7 @@
 
             const isAdminModalOpen = isAdminPanelActive();
 
-            if (state.isAdminLoggedIn && !preserveAdminInputs && !isAdminModalOpen) {
+            if (state.isAdminLoggedIn && !preserveAdminInputs && !isAdminModalOpen && !isUserTypingInsideAdminForm()) {
                 renderAdminIntroCard();
                 syncAdminTabIdentityInputs();
                 syncAdminProfileInputs();
