@@ -776,7 +776,7 @@
             <div class="p-4 pb-3 border-b border-[#F3D8C8] flex items-center justify-between gap-2 bg-[#FFF8F0]">
                 <div class="space-y-0.5 min-w-0">
                     <h3 class="font-bold text-base text-[#5B3E38] truncate">⚙️ Admin Manager</h3>
-                    <p id="adminSyncStatusText" class="text-xs text-[#8B6B63] truncate">อัปเดตข้อมูลอัตโนมัติทุกเครื่อง</p>
+                    <p id="adminSyncStatusText" class="text-xs text-[#8B6B63] truncate">บันทึกเฉพาะตอนกดปุ่มบันทึกเท่านั้น</p>
                 </div>
                 <div class="flex items-center gap-1.5 shrink-0">
                     <button type="button" onclick="handleAdminLogout()" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-rose-50 text-rose-600 border border-rose-200 hover:bg-rose-100 cursor-pointer">ออกจากระบบ</button>
@@ -963,7 +963,7 @@
                                     <input id="adminTabIconFileInput" type="file" accept="image/*" onchange="handleTabIconFileUpload(event)" class="w-full text-[11px] text-[#5B3E38] file:mr-2 file:py-1.5 file:px-2.5 file:rounded-xl file:border-0 file:text-[11px] font-bold file:bg-[#FFE8F0] file:text-[#B84E78] cursor-pointer">
                                     <button type="button" onclick="resetTabIconToDefault()" class="px-2.5 py-1 rounded-lg bg-[#FFF4EA] border border-[#F2D8C9] text-[10px] font-bold text-[#8B6B63] cursor-pointer shrink-0">ค่าเริ่มต้น</button>
                                 </div>
-                                <p class="text-[10px] text-[#8B6B63]">หมายเหตุ: บางแอป/เบราว์เซอร์ฝังตัวอาจแสดงตัวอักษรแรกแทนรูปบนแถบด้านบน กดบันทึกแล้วเปิดแท็บใหม่หรือรีเฟรชเพื่อดูผลครับ</p>
+                                <p class="text-[10px] text-[#8B6B63]">กดบันทึกแล้วเปิดแท็บใหม่หรือรีเฟรชเพื่อดูผล (บางหน้าต่างเบราว์เซอร์ฝังตัวอาจแสดงตัวอักษรแทนรูป)</p>
                             </div>
                         </div>
                         <div>
@@ -1950,6 +1950,15 @@
             if (adminSub) adminSub.textContent = text;
         }
 
+        function isUserTypingInsideAdminForm() {
+            const panel = document.getElementById('adminPanelModal');
+            if (!panel || panel.classList.contains('hidden')) return false;
+            const active = document.activeElement;
+            if (!active || !panel.contains(active)) return false;
+            const tag = (active.tagName || '').toUpperCase();
+            return tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || active.isContentEditable;
+        }
+
         function applyNormalizedDataToState(normalized, storeId = state.storeId) {
             state.storeId = storeId;
             state.updatedAt = Number(normalized.updatedAt || Date.now());
@@ -2047,16 +2056,16 @@
                             if (remoteTs > localTs || (remoteSig && remoteSig !== currentSig && remoteTs >= localTs) || localTs === 0) {
                                 applyNormalizedDataToState(normalized, storeId);
                                 writeLocalCache(buildSyncPayload(), storeId);
-                                refreshActiveViews();
+                                if (!isUserTypingInsideAdminForm()) {
+                                    refreshActiveViews({ preserveAdminInputs: true });
+                                }
                             }
-                            setStatusBadge('อัปเดตเรียลไทม์ผ่าน Firestore แล้ว');
                         } catch (parseErr) {
                             console.error('Firestore snapshot parse error:', parseErr);
                         }
                     },
                     (err) => {
                         console.warn('Firestore onSnapshot error:', err);
-                        setStatusBadge('อัปเดตอัตโนมัติผ่านคลาวด์');
                     }
                 );
             } catch (err) {
@@ -2111,11 +2120,11 @@
             }
 
             if (fsOk) {
-                setStatusBadge('บันทึกขึ้น Firebase เรียบร้อยแล้ว');
+                setStatusBadge('บันทึกลงระบบและ Firebase แล้ว');
             } else if (anySuccess) {
-                setStatusBadge('อัปเดตข้อมูลออนไลน์เรียบร้อยแล้ว');
+                setStatusBadge('บันทึกลงระบบออนไลน์แล้ว');
             } else {
-                setStatusBadge('บันทึกข้อมูลในเครื่องเรียบร้อยแล้ว');
+                setStatusBadge('บันทึกลงเครื่องเรียบร้อยแล้ว');
             }
             return anySuccess;
         }
@@ -2158,13 +2167,14 @@
 
         async function syncStoreFromCloud() {
             if (isSyncInFlight) return false;
+            if (isUserTypingInsideAdminForm()) return false;
             isSyncInFlight = true;
             const sid = getActiveStoreId();
             setActiveStoreId();
             state.storeId = sid;
 
             const newestRemote = await fetchLatestRemotePayload(sid);
-            if (newestRemote) {
+            if (newestRemote && !isUserTypingInsideAdminForm()) {
                 const remoteTime = Number(newestRemote.updatedAt || 0);
                 const localTime = Number(state.updatedAt || 0);
                 const remoteSig = computeDataSignature(newestRemote);
@@ -2172,15 +2182,12 @@
                 if (remoteTime > localTime || (remoteSig && remoteSig !== currentSig && remoteTime >= localTime) || localTime === 0) {
                     applyNormalizedDataToState(newestRemote, sid);
                     writeLocalCache(buildSyncPayload(), sid);
-                    refreshActiveViews();
+                    refreshActiveViews({ preserveAdminInputs: true });
                 }
-                setStatusBadge('อัปเดตเรียลไทม์ผ่าน Firestore แล้ว');
                 isSyncInFlight = false;
                 return true;
             }
 
-            refreshActiveViews();
-            setStatusBadge('อัปเดตข้อมูลอัตโนมัติทุกเครื่อง');
             isSyncInFlight = false;
             return false;
         }
@@ -2191,30 +2198,33 @@
                 clearInterval(autoSyncTimer);
             }
             autoSyncTimer = setInterval(() => {
-                if (document.visibilityState === 'visible') {
+                if (document.visibilityState === 'visible' && !isUserTypingInsideAdminForm()) {
                     syncStoreFromCloud();
                 }
-            }, 6000);
+            }, 15000);
 
             document.addEventListener('visibilitychange', () => {
-                if (document.visibilityState === 'visible') {
+                if (document.visibilityState === 'visible' && !isUserTypingInsideAdminForm()) {
                     subscribeFirestoreRealtime(state.storeId);
                     syncStoreFromCloud();
                 }
             });
 
             window.addEventListener('focus', () => {
-                syncStoreFromCloud();
+                if (!isUserTypingInsideAdminForm()) {
+                    syncStoreFromCloud();
+                }
             });
 
             window.addEventListener('storage', (event) => {
+                if (isUserTypingInsideAdminForm()) return;
                 if (event.key === getLocalCacheKey(state.storeId) && event.newValue) {
                     try {
                         const parsed = JSON.parse(event.newValue);
                         const normalized = normalizeStoreData(parsed);
                         if (Number(normalized.updatedAt || 0) >= Number(state.updatedAt || 0)) {
                             applyNormalizedDataToState(normalized, state.storeId);
-                            refreshActiveViews();
+                            refreshActiveViews({ preserveAdminInputs: true });
                         }
                     } catch (_) {}
                 }
@@ -2222,12 +2232,13 @@
 
             if (syncChannel) {
                 syncChannel.onmessage = (event) => {
+                    if (isUserTypingInsideAdminForm()) return;
                     if (event?.data?.type === 'store-updated' && event?.data?.payload) {
                         const normalized = normalizeStoreData(event.data.payload);
                         if (Number(normalized.updatedAt || 0) >= Number(state.updatedAt || 0)) {
                             applyNormalizedDataToState(normalized, state.storeId);
                             writeLocalCache(buildSyncPayload(), state.storeId);
-                            refreshActiveViews();
+                            refreshActiveViews({ preserveAdminInputs: true });
                         }
                     }
                 };
@@ -3121,7 +3132,6 @@
         }
 
         window.__onModalWillOpen = function (modalId) {
-            syncStoreFromCloud();
             if (modalId === 'exampleModal') {
                 renderExampleModal();
             } else if (modalId === 'groupModal') {
