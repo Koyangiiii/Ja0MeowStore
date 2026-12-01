@@ -2042,6 +2042,7 @@
                     docRef,
                     (snap) => {
                         if (!snap.exists()) return;
+                        if (isUserTypingInsideAdminForm()) return;
                         const data = snap.data() || {};
                         const rawJson = data.payloadJson || data.dataJson;
                         if (!rawJson) return;
@@ -2053,12 +2054,10 @@
                             const remoteSig = computeDataSignature(normalized);
                             const currentSig = computeDataSignature(state);
 
-                            if (remoteTs > localTs || (remoteSig && remoteSig !== currentSig && remoteTs >= localTs) || localTs === 0) {
+                            if (remoteTs > localTs && remoteSig !== currentSig) {
                                 applyNormalizedDataToState(normalized, storeId);
                                 writeLocalCache(buildSyncPayload(), storeId);
-                                if (!isUserTypingInsideAdminForm()) {
-                                    refreshActiveViews({ preserveAdminInputs: true });
-                                }
+                                refreshActiveViews({ preserveAdminInputs: true });
                             }
                         } catch (parseErr) {
                             console.error('Firestore snapshot parse error:', parseErr);
@@ -2179,7 +2178,7 @@
                 const localTime = Number(state.updatedAt || 0);
                 const remoteSig = computeDataSignature(newestRemote);
                 const currentSig = computeDataSignature(state);
-                if (remoteTime > localTime || (remoteSig && remoteSig !== currentSig && remoteTime >= localTime) || localTime === 0) {
+                if (remoteTime > localTime && remoteSig !== currentSig) {
                     applyNormalizedDataToState(newestRemote, sid);
                     writeLocalCache(buildSyncPayload(), sid);
                     refreshActiveViews({ preserveAdminInputs: true });
@@ -2201,7 +2200,7 @@
                 if (document.visibilityState === 'visible' && !isUserTypingInsideAdminForm()) {
                     syncStoreFromCloud();
                 }
-            }, 15000);
+            }, 20000);
 
             document.addEventListener('visibilitychange', () => {
                 if (document.visibilityState === 'visible' && !isUserTypingInsideAdminForm()) {
@@ -2222,7 +2221,7 @@
                     try {
                         const parsed = JSON.parse(event.newValue);
                         const normalized = normalizeStoreData(parsed);
-                        if (Number(normalized.updatedAt || 0) >= Number(state.updatedAt || 0)) {
+                        if (Number(normalized.updatedAt || 0) > Number(state.updatedAt || 0)) {
                             applyNormalizedDataToState(normalized, state.storeId);
                             refreshActiveViews({ preserveAdminInputs: true });
                         }
@@ -2235,7 +2234,7 @@
                     if (isUserTypingInsideAdminForm()) return;
                     if (event?.data?.type === 'store-updated' && event?.data?.payload) {
                         const normalized = normalizeStoreData(event.data.payload);
-                        if (Number(normalized.updatedAt || 0) >= Number(state.updatedAt || 0)) {
+                        if (Number(normalized.updatedAt || 0) > Number(state.updatedAt || 0)) {
                             applyNormalizedDataToState(normalized, state.storeId);
                             writeLocalCache(buildSyncPayload(), state.storeId);
                             refreshActiveViews({ preserveAdminInputs: true });
@@ -2444,7 +2443,9 @@
             const tab = state.tabIdentity || STORE_CONFIG.defaultTabIdentity;
             const titleInput = document.getElementById('adminBrowserTabTitleInput');
             const previewImg = document.getElementById('adminTabIconPreviewImg');
-            if (titleInput) titleInput.value = tab.title || STORE_CONFIG.defaultTabIdentity.title;
+            if (titleInput && document.activeElement !== titleInput) {
+                titleInput.value = tab.title || STORE_CONFIG.defaultTabIdentity.title;
+            }
             if (previewImg) previewImg.src = tab.icon || STORE_CONFIG.defaultTabIdentity.icon;
         }
 
@@ -2605,6 +2606,12 @@
             if (pNote) pNote.textContent = logoNote;
         }
 
+        function setInputValueIfNotFocused(el, nextVal) {
+            if (!el) return;
+            if (document.activeElement === el) return;
+            el.value = nextVal;
+        }
+
         function syncAdminProfileInputs() {
             const p = state.profileCard || STORE_CONFIG.defaultProfileCard;
             const marqueeInput = document.getElementById('adminMarqueeTextInput');
@@ -2619,15 +2626,15 @@
             const pImg = document.getElementById('livePreviewLogoImage');
             const pDef = document.getElementById('livePreviewLogoDefault');
 
-            if (marqueeInput) marqueeInput.value = state.marqueeText || STORE_CONFIG.defaultMarqueeText;
-            if (showInput) showInput.checked = p.showLogoStructure !== false;
-            if (themeInput) themeInput.value = p.logoCardTheme || 'strawberry';
-            if (rInput) rInput.value = p.ribbon || '';
-            if (lnInput) lnInput.value = p.logoName || '';
-            if (lsInput) lsInput.value = p.logoSub || '';
-            if (stInput) stInput.value = p.storeTitle || '';
-            if (tgInput) tgInput.value = p.tagline || '';
-            if (noteInput) noteInput.value = p.logoCardNote || '';
+            setInputValueIfNotFocused(marqueeInput, state.marqueeText || STORE_CONFIG.defaultMarqueeText);
+            if (showInput && document.activeElement !== showInput) showInput.checked = p.showLogoStructure !== false;
+            if (themeInput && document.activeElement !== themeInput) themeInput.value = p.logoCardTheme || 'strawberry';
+            setInputValueIfNotFocused(rInput, p.ribbon || '');
+            setInputValueIfNotFocused(lnInput, p.logoName || '');
+            setInputValueIfNotFocused(lsInput, p.logoSub || '');
+            setInputValueIfNotFocused(stInput, p.storeTitle || '');
+            setInputValueIfNotFocused(tgInput, p.tagline || '');
+            setInputValueIfNotFocused(noteInput, p.logoCardNote || '');
 
             if (pImg && pDef) {
                 if (p.logoCardImage) {
@@ -2763,11 +2770,11 @@
             const biInput = document.getElementById('adminShowcaseBadgeIconInput');
             const bgInput = document.getElementById('adminShowcaseBadgeInput');
 
-            if (bInput) bInput.value = s.brand || '';
-            if (l1Input) l1Input.value = s.line1 || '';
-            if (l2Input) l2Input.value = s.line2 || '';
-            if (biInput) biInput.value = s.badgeIcon || STORE_CONFIG.defaultFeaturedShowcase.badgeIcon;
-            if (bgInput) bgInput.value = s.badge || '';
+            setInputValueIfNotFocused(bInput, s.brand || '');
+            setInputValueIfNotFocused(l1Input, s.line1 || '');
+            setInputValueIfNotFocused(l2Input, s.line2 || '');
+            setInputValueIfNotFocused(biInput, s.badgeIcon || STORE_CONFIG.defaultFeaturedShowcase.badgeIcon);
+            setInputValueIfNotFocused(bgInput, s.badge || '');
             syncLiveShowcasePreviewFromInputs();
         }
 
@@ -2974,22 +2981,19 @@
             const pInput = document.getElementById('adminPricingEditorInput');
             const tInput = document.getElementById('adminTosEditorInput');
 
-            if (qSourceInput) {
-                qSourceInput.value = state.queueSourceUrl || '';
-            }
-            if (qInput) {
-                qInput.value = (state.queueItems || [])
-                    .map((q) => `${q.title} | ${q.detail} | ${q.status}`)
-                    .join('\n');
-            }
-            if (pInput) {
-                pInput.value = (state.pricingItems || [])
-                    .map((p) => `${p.title} | ${p.detail} | ${p.price}`)
-                    .join('\n');
-            }
-            if (tInput) {
-                tInput.value = (state.tosItems || []).join('\n');
-            }
+            setInputValueIfNotFocused(qSourceInput, state.queueSourceUrl || '');
+            setInputValueIfNotFocused(
+                qInput,
+                (state.queueItems || []).map((q) => `${q.title} | ${q.detail} | ${q.status}`).join('\n')
+            );
+            setInputValueIfNotFocused(
+                pInput,
+                (state.pricingItems || []).map((p) => `${p.title} | ${p.detail} | ${p.price}`).join('\n')
+            );
+            setInputValueIfNotFocused(
+                tInput,
+                (state.tosItems || []).join('\n')
+            );
         }
 
         function saveStoreDetailsFromAdmin() {
@@ -3057,9 +3061,9 @@
             const lineInput = document.getElementById('adminContactLineInput');
             const igInput = document.getElementById('adminContactIgInput');
 
-            if (fbInput) fbInput.value = state.contactLinks?.facebook || STORE_CONFIG.defaultContactLinks.facebook;
-            if (lineInput) lineInput.value = state.contactLinks?.line || STORE_CONFIG.defaultContactLinks.line;
-            if (igInput) igInput.value = state.contactLinks?.ig || STORE_CONFIG.defaultContactLinks.ig;
+            setInputValueIfNotFocused(fbInput, state.contactLinks?.facebook || STORE_CONFIG.defaultContactLinks.facebook);
+            setInputValueIfNotFocused(lineInput, state.contactLinks?.line || STORE_CONFIG.defaultContactLinks.line);
+            setInputValueIfNotFocused(igInput, state.contactLinks?.ig || STORE_CONFIG.defaultContactLinks.ig);
         }
 
         function saveContactLinksFromAdmin() {
@@ -3165,6 +3169,7 @@
                 renderAdminCategoryControls();
                 renderAdminArtworkList();
             } else if (state.isAdminLoggedIn && isAdminModalOpen) {
+                renderAdminIntroCard();
                 renderHeroCardBanner();
                 renderAdminArtworkList();
             }
