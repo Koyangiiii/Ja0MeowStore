@@ -1950,11 +1950,15 @@
             if (adminSub) adminSub.textContent = text;
         }
 
-        function isUserTypingInsideAdminForm() {
+        function isAdminPanelActive() {
             const panel = document.getElementById('adminPanelModal');
-            if (!panel || panel.classList.contains('hidden')) return false;
+            return Boolean(panel && !panel.classList.contains('hidden') && panel.style.display !== 'none');
+        }
+
+        function isUserTypingInsideAdminForm() {
+            if (isAdminPanelActive()) return true;
             const active = document.activeElement;
-            if (!active || !panel.contains(active)) return false;
+            if (!active) return false;
             const tag = (active.tagName || '').toUpperCase();
             return tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || active.isContentEditable;
         }
@@ -2054,7 +2058,7 @@
                             const remoteSig = computeDataSignature(normalized);
                             const currentSig = computeDataSignature(state);
 
-                            if (remoteTs > localTs && remoteSig !== currentSig) {
+                            if (remoteTs > localTs && remoteSig !== currentSig && !isUserTypingInsideAdminForm()) {
                                 applyNormalizedDataToState(normalized, storeId);
                                 writeLocalCache(buildSyncPayload(), storeId);
                                 refreshActiveViews({ preserveAdminInputs: true });
@@ -2248,7 +2252,10 @@
             state.updatedAt = Date.now();
             const payload = buildSyncPayload();
             writeLocalCache(payload, state.storeId);
-            refreshActiveViews({ preserveAdminInputs: true });
+            refreshActiveViews({
+                preserveAdminInputs: true,
+                skipHeavyModals: isAdminPanelActive()
+            });
             if (syncChannel) {
                 try {
                     syncChannel.postMessage({ type: 'store-updated', storeId: state.storeId, payload });
@@ -3145,18 +3152,20 @@
 
         function refreshActiveViews(options = {}) {
             const preserveAdminInputs = Boolean(options.preserveAdminInputs);
+            const skipHeavyModals = Boolean(options.skipHeavyModals);
             renderTopMarquee();
             renderTabIdentity();
             renderProfileCard();
             renderFeaturedShowcase();
             renderContactLinks();
             renderHeroCardBanner();
-            renderStoreDetailsModals();
-            renderExampleModal();
-            renderGroupModal();
+            if (!skipHeavyModals && !isUserTypingInsideAdminForm()) {
+                renderStoreDetailsModals();
+                renderExampleModal();
+                renderGroupModal();
+            }
 
-            const adminModalEl = document.getElementById('adminPanelModal');
-            const isAdminModalOpen = adminModalEl && !adminModalEl.classList.contains('hidden');
+            const isAdminModalOpen = isAdminPanelActive();
 
             if (state.isAdminLoggedIn && !preserveAdminInputs && !isAdminModalOpen) {
                 renderAdminIntroCard();
@@ -3168,7 +3177,7 @@
                 renderHeroCardBanner();
                 renderAdminCategoryControls();
                 renderAdminArtworkList();
-            } else if (state.isAdminLoggedIn && isAdminModalOpen) {
+            } else if (state.isAdminLoggedIn && isAdminModalOpen && !isUserTypingInsideAdminForm()) {
                 renderAdminIntroCard();
                 renderHeroCardBanner();
                 renderAdminArtworkList();
