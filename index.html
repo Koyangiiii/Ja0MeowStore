@@ -296,7 +296,7 @@
             <div class="px-4 pt-4 pb-8 flex flex-col gap-3.5 flex-1">
                 <!-- Cute Kitchen Marquee Strip -->
                 <div class="overflow-hidden rounded-full bg-white/90 border border-[#F3D8C8] py-1 px-2 text-[10px] font-bold text-[#9E476C]">
-                    <div class="ticker-track gap-6">
+                    <div id="topMarqueeTrack" class="ticker-track gap-6">
                         <span>🍰 OPEN FOR COMMISSION</span>
                         <span>✦ ป้ายร้าน / ชีตตัวละคร / เว็บไซต์น่ารัก</span>
                         <span>🍓 งานเนี๊ยบ ส่งตรงเวลา</span>
@@ -977,7 +977,7 @@
 
                     <div class="p-4 rounded-2xl bg-white border border-[#F3D8C8] space-y-3.5">
                         <div class="flex items-center justify-between gap-2">
-                            <div class="font-bold text-[#5B3E38]">1. การ์ดโชว์โลโก้ &amp; โครงสร้างโลโก้</div>
+                            <div class="font-bold text-[#5B3E38]">1. การ์ดโชว์โลโก้ &amp; ข้อความเลื่อนด้านบน</div>
                             <label class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#FFF4EA] border border-[#F2D8C9] text-xs font-bold text-[#5B3E38] cursor-pointer">
                                 <input id="adminShowLogoStructureInput" type="checkbox" checked onchange="syncLiveProfilePreviewFromInputs()" class="accent-[#E4769E]">
                                 <span>แสดงโครงสร้างโลโก้</span>
@@ -1005,6 +1005,10 @@
 
                             <div class="md:col-span-7 space-y-2.5">
                                 <div class="p-3 rounded-xl bg-[#FFFDF9] border border-[#F3D8C8] space-y-2">
+                                    <div>
+                                        <label class="block text-xs font-semibold text-[#5B3E38] mb-1">ข้อความเลื่อนด้านบน (คั่นด้วย | ได้)</label>
+                                        <input id="adminMarqueeTextInput" type="text" placeholder="🍰 OPEN FOR COMMISSION | ✦ ป้ายร้าน / ชีตตัวละคร / เว็บไซต์น่ารัก | 🍓 งานเนี๊ยบ ส่งตรงเวลา" class="kitchen-input w-full px-3 py-1.5 rounded-xl">
+                                    </div>
                                     <div>
                                         <label class="block text-xs font-semibold text-[#5B3E38] mb-1">ธีมสีการ์ดโชว์โลโก้</label>
                                         <select id="adminLogoCardThemeInput" onchange="syncLiveProfilePreviewFromInputs()" class="kitchen-input w-full px-3 py-1.5 rounded-xl font-semibold">
@@ -1052,7 +1056,7 @@
                         </div>
 
                         <button type="button" onclick="saveProfileCardFromAdmin()" class="kitchen-cta w-full py-2.5 rounded-xl font-bold cursor-pointer">
-                            บันทึกการ์ดโชว์โลโก้
+                            บันทึกการ์ดโชว์โลโก้ &amp; ข้อความเลื่อน
                         </button>
                         <div id="adminProfileFeedback" class="hidden text-xs font-semibold px-3 py-2 rounded-xl"></div>
                     </div>
@@ -1444,6 +1448,7 @@
             musicVideoId: 'aoUX55g5iK0',
             musicTrackTitle: 'Cute Bear Iced Latte & Cozy Pink Desk Lofi — lupi.',
             footerText: '© 2026 JaoMeowStore Kitchen Studio All Rights Reserved 🧁',
+            defaultMarqueeText: '🍰 OPEN FOR COMMISSION | ✦ ป้ายร้าน / ชีตตัวละคร / เว็บไซต์น่ารัก | 🍓 งานเนี๊ยบ ส่งตรงเวลา | 🧁 กดดูตัวอย่างงานหรือส่งบรีฟได้เลย',
             defaultTabIdentity: {
                 title: 'JaoMeowStore — Cozy Kitty Kitchen & Commission',
                 icon: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23FFE8F1' stroke='%23E4769E' stroke-width='4'/%3E%3Ctext x='32' y='43' font-size='32' text-anchor='middle'%3E%F0%9F%90%B1%3C/text%3E%3C/svg%3E"
@@ -1775,6 +1780,7 @@
 
             return {
                 updatedAt: Number(src.updatedAt || 0),
+                marqueeText: String(src.marqueeText || '').trim() || STORE_CONFIG.defaultMarqueeText,
                 tabIdentity: {
                     title: String(src.tabIdentity?.title || '').trim() || STORE_CONFIG.defaultTabIdentity.title,
                     icon: typeof src.tabIdentity?.icon === 'string' && src.tabIdentity.icon.trim()
@@ -1827,6 +1833,7 @@
         function computeDataSignature(dataObj) {
             try {
                 const clone = {
+                    marqueeText: dataObj.marqueeText || '',
                     tabIdentity: dataObj.tabIdentity,
                     adminIntroCard: dataObj.adminIntroCard,
                     categories: dataObj.categories,
@@ -1840,6 +1847,12 @@
                     pricingItems: dataObj.pricingItems,
                     tosItems: dataObj.tosItems
                 };
+                return JSON.stringify(clone);
+            } catch (_) {
+                return '';
+            }
+        }
+
         function optimizeImageDataUrl(dataUrl, maxDim = 420, quality = 0.72) {
             return new Promise((resolve) => {
                 if (!dataUrl || typeof dataUrl !== 'string' || !dataUrl.startsWith('data:image/')) {
@@ -1904,6 +1917,7 @@
         let state = {
             storeId: currentStoreIdAtBoot,
             updatedAt: Number(initialNormalized.updatedAt || 0),
+            marqueeText: initialNormalized.marqueeText,
             tabIdentity: initialNormalized.tabIdentity,
             adminIntroCard: initialNormalized.adminIntroCard,
             categories: initialNormalized.categories,
@@ -1938,6 +1952,7 @@
         function applyNormalizedDataToState(normalized, storeId = state.storeId) {
             state.storeId = storeId;
             state.updatedAt = Number(normalized.updatedAt || Date.now());
+            state.marqueeText = normalized.marqueeText || STORE_CONFIG.defaultMarqueeText;
             state.tabIdentity = normalized.tabIdentity;
             state.adminIntroCard = normalized.adminIntroCard;
             state.categories = normalized.categories;
@@ -1955,6 +1970,7 @@
         function buildSyncPayload() {
             return {
                 updatedAt: state.updatedAt || Date.now(),
+                marqueeText: state.marqueeText || STORE_CONFIG.defaultMarqueeText,
                 tabIdentity: state.tabIdentity,
                 adminIntroCard: state.adminIntroCard,
                 categories: state.categories,
@@ -2230,6 +2246,16 @@
             pushStoreToCloud(state.storeId);
         }
 
+        function renderTopMarquee() {
+            const trackEl = document.getElementById('topMarqueeTrack');
+            if (!trackEl) return;
+            const rawText = String(state.marqueeText || STORE_CONFIG.defaultMarqueeText);
+            const parts = rawText.split('|').map((s) => s.trim()).filter(Boolean);
+            const items = parts.length > 0 ? parts : [rawText];
+            const repeated = [...items, ...items];
+            trackEl.innerHTML = repeated.map((txt) => `<span>${escapeHtml(txt)}</span>`).join('');
+        }
+
         function applyFaviconToHead(iconHref) {
             const safeHref = iconHref || STORE_CONFIG.defaultTabIdentity.icon;
             const isSvg = safeHref.startsWith('data:image/svg');
@@ -2238,6 +2264,9 @@
             const mimeType = isSvg
                 ? 'image/svg+xml'
                 : (isWebp ? 'image/webp' : (isJpeg ? 'image/jpeg' : 'image/png'));
+            const cacheBustedHref = safeHref.startsWith('data:')
+                ? `${safeHref}#icon=${Date.now()}`
+                : `${safeHref}${safeHref.includes('?') ? '&' : '?'}_v=${Date.now()}`;
 
             document.querySelectorAll('link[rel*="icon"]').forEach((el) => el.remove());
 
@@ -2245,22 +2274,16 @@
             favLink.id = 'siteFaviconLink';
             favLink.rel = 'icon';
             favLink.type = mimeType;
-            favLink.sizes = '48x48';
-            favLink.href = safeHref;
+            favLink.sizes = '32x32';
+            favLink.href = cacheBustedHref;
             document.head.appendChild(favLink);
 
             const shortcutLink = document.createElement('link');
             shortcutLink.id = 'siteShortcutIconLink';
             shortcutLink.rel = 'shortcut icon';
             shortcutLink.type = mimeType;
-            shortcutLink.href = safeHref;
+            shortcutLink.href = cacheBustedHref;
             document.head.appendChild(shortcutLink);
-
-            const appleLink = document.createElement('link');
-            appleLink.id = 'siteAppleTouchIcon';
-            appleLink.rel = 'apple-touch-icon';
-            appleLink.href = safeHref;
-            document.head.appendChild(appleLink);
         }
 
         function renderTabIdentity() {
@@ -2280,7 +2303,7 @@
                 nameInput.value = intro.adminName || STORE_CONFIG.defaultAdminIntroCard.adminName;
             }
             if (subEl) {
-                subEl.textContent = `เชฟแอดมิน: ${intro.adminName || STORE_CONFIG.defaultAdminIntroCard.adminName} • บันทึกอัตโนมัติ`;
+                subEl.textContent = `เชฟแอดมิน: ${intro.adminName || STORE_CONFIG.defaultAdminIntroCard.adminName} • กด "บันทึกบัตร" เพื่อบันทึก`;
             }
             if (imgEl && phEl) {
                 if (intro.squareImage) {
@@ -2303,7 +2326,6 @@
                 adminName: cleanName
             };
             renderAdminIntroCard();
-            saveStoreState();
         }
 
         function onAdminIntroNameTyping() {
@@ -2319,9 +2341,12 @@
         function saveAdminIntroCardFromPanel() {
             const nameVal = (document.getElementById('adminIntroCardNameInput')?.value || '').trim()
                 || STORE_CONFIG.defaultAdminIntroCard.adminName;
+            const currentImg = document.getElementById('adminIntroSquareImg')?.getAttribute('src')
+                || state.adminIntroCard?.squareImage
+                || '';
             state.adminIntroCard = {
-                ...(state.adminIntroCard || STORE_CONFIG.defaultAdminIntroCard),
-                adminName: nameVal
+                adminName: nameVal,
+                squareImage: currentImg
             };
             renderAdminIntroCard();
             saveStoreState();
@@ -2337,15 +2362,17 @@
             try {
                 const rawUrl = await readFileAsDataUrl(file);
                 const optSquare = await optimizeImageDataUrl(rawUrl, 240, 0.8);
-                const currentName = (document.getElementById('adminIntroCardNameInput')?.value || '').trim()
-                    || state.adminIntroCard?.adminName
-                    || STORE_CONFIG.defaultAdminIntroCard.adminName;
-                state.adminIntroCard = {
-                    adminName: currentName,
-                    squareImage: optSquare
-                };
-                renderAdminIntroCard();
-                saveStoreState();
+                const imgEl = document.getElementById('adminIntroSquareImg');
+                const phEl = document.getElementById('adminIntroSquarePlaceholder');
+                if (imgEl && phEl) {
+                    imgEl.src = optSquare;
+                    imgEl.classList.remove('hidden');
+                    phEl.classList.add('hidden');
+                }
+                const subEl = document.getElementById('adminIntroCardSub');
+                if (subEl) {
+                    subEl.textContent = 'เลือกรูปแล้ว • กด "บันทึกบัตร" เพื่อบันทึกข้อมูล';
+                }
             } catch (err) {
                 console.error('Admin intro square upload error:', err);
             }
@@ -2354,12 +2381,17 @@
         function clearAdminIntroSquareImage() {
             const fileEl = document.getElementById('adminIntroSquareFileInput');
             if (fileEl) fileEl.value = '';
-            state.adminIntroCard = {
-                ...(state.adminIntroCard || STORE_CONFIG.defaultAdminIntroCard),
-                squareImage: ''
-            };
-            renderAdminIntroCard();
-            saveStoreState();
+            const imgEl = document.getElementById('adminIntroSquareImg');
+            const phEl = document.getElementById('adminIntroSquarePlaceholder');
+            if (imgEl && phEl) {
+                imgEl.src = '';
+                imgEl.classList.add('hidden');
+                phEl.classList.remove('hidden');
+            }
+            const subEl = document.getElementById('adminIntroCardSub');
+            if (subEl) {
+                subEl.textContent = 'ล้างรูปแล้ว • กด "บันทึกบัตร" เพื่อยืนยันการบันทึก';
+            }
         }
 
         function syncAdminTabIdentityInputs() {
@@ -2379,30 +2411,25 @@
                     const img = new Image();
                     img.onload = () => {
                         const canvas = document.createElement('canvas');
-                        canvas.width = 48;
-                        canvas.height = 48;
+                        canvas.width = 32;
+                        canvas.height = 32;
                         const ctx = canvas.getContext('2d');
                         if (!ctx) {
                             resolve(rawUrl);
                             return;
                         }
-                        ctx.clearRect(0, 0, 48, 48);
-                        ctx.drawImage(img, 0, 0, 48, 48);
+                        ctx.clearRect(0, 0, 32, 32);
+                        ctx.drawImage(img, 0, 0, 32, 32);
                         resolve(canvas.toDataURL('image/png'));
                     };
                     img.onerror = () => resolve(rawUrl);
                     img.src = rawUrl;
                 });
-                state.tabIdentity = {
-                    ...(state.tabIdentity || STORE_CONFIG.defaultTabIdentity),
-                    icon: optIcon
-                };
-                renderTabIdentity();
-                syncAdminTabIdentityInputs();
-                saveStoreState();
+                const previewImg = document.getElementById('adminTabIconPreviewImg');
+                if (previewImg) previewImg.src = optIcon;
                 const fb = document.getElementById('adminTabIconFeedback');
                 if (fb) {
-                    fb.textContent = 'อัปเดตรูปไอคอนตรงชื่อแท็บแล้วครับ (หากแท็บยังไม่เปลี่ยนให้ลองรีเฟรชหน้า 1 ครั้ง)';
+                    fb.textContent = 'เลือกรูปไอคอนแท็บแล้ว • กด "บันทึกไอคอนและชื่อแท็บเว็บ" เพื่อบันทึกครับ';
                     fb.className = 'text-xs font-semibold px-3 py-2 rounded-xl bg-[#FFEBF2] text-[#9E476C] border border-[#F2B8CC]';
                     fb.classList.remove('hidden');
                 }
@@ -2414,15 +2441,11 @@
         function resetTabIconToDefault() {
             const fileInput = document.getElementById('adminTabIconFileInput');
             if (fileInput) fileInput.value = '';
-            state.tabIdentity = {
-                ...(state.tabIdentity || STORE_CONFIG.defaultTabIdentity),
-                icon: STORE_CONFIG.defaultTabIdentity.icon
-            };
-            syncAdminTabIdentityInputs();
-            saveStoreState();
+            const previewImg = document.getElementById('adminTabIconPreviewImg');
+            if (previewImg) previewImg.src = STORE_CONFIG.defaultTabIdentity.icon;
             const fb = document.getElementById('adminTabIconFeedback');
             if (fb) {
-                fb.textContent = 'รีเซ็ตไอคอนแท็บเป็นรูปเริ่มต้นแล้วครับ';
+                fb.textContent = 'ตั้งค่ากลับเป็นไอคอนเริ่มต้นแล้ว • กด "บันทึกไอคอนและชื่อแท็บเว็บ" เพื่อยืนยันครับ';
                 fb.className = 'text-xs font-semibold px-3 py-2 rounded-xl bg-[#FFEBF2] text-[#9E476C] border border-[#F2B8CC]';
                 fb.classList.remove('hidden');
             }
@@ -2431,15 +2454,18 @@
         function saveTabIdentityFromAdmin() {
             const titleVal = (document.getElementById('adminBrowserTabTitleInput')?.value || '').trim()
                 || STORE_CONFIG.defaultTabIdentity.title;
+            const iconVal = document.getElementById('adminTabIconPreviewImg')?.getAttribute('src')
+                || state.tabIdentity?.icon
+                || STORE_CONFIG.defaultTabIdentity.icon;
             state.tabIdentity = {
-                ...(state.tabIdentity || STORE_CONFIG.defaultTabIdentity),
-                title: titleVal
+                title: titleVal,
+                icon: iconVal
             };
             syncAdminTabIdentityInputs();
             saveStoreState();
             const fb = document.getElementById('adminTabIconFeedback');
             if (fb) {
-                fb.textContent = 'บันทึกไอคอนและชื่อแท็บเบราว์เซอร์แล้วครับ';
+                fb.textContent = 'บันทึกไอคอนและชื่อแท็บเว็บแล้วครับ';
                 fb.className = 'text-xs font-semibold px-3 py-2 rounded-xl bg-[#FFEBF2] text-[#9E476C] border border-[#F2B8CC]';
                 fb.classList.remove('hidden');
             }
@@ -2551,6 +2577,7 @@
 
         function syncAdminProfileInputs() {
             const p = state.profileCard || STORE_CONFIG.defaultProfileCard;
+            const marqueeInput = document.getElementById('adminMarqueeTextInput');
             const showInput = document.getElementById('adminShowLogoStructureInput');
             const themeInput = document.getElementById('adminLogoCardThemeInput');
             const rInput = document.getElementById('adminProfileRibbonInput');
@@ -2560,6 +2587,7 @@
             const tgInput = document.getElementById('adminProfileTaglineInput');
             const noteInput = document.getElementById('adminLogoCardNoteInput');
 
+            if (marqueeInput) marqueeInput.value = state.marqueeText || STORE_CONFIG.defaultMarqueeText;
             if (showInput) showInput.checked = p.showLogoStructure !== false;
             if (themeInput) themeInput.value = p.logoCardTheme || 'strawberry';
             if (rInput) rInput.value = p.ribbon || '';
@@ -2578,13 +2606,15 @@
             try {
                 const rawUrl = await readFileAsDataUrl(file);
                 const optUrl = await optimizeImageDataUrl(rawUrl, 360, 0.7);
-                state.profileCard = {
-                    ...(state.profileCard || STORE_CONFIG.defaultProfileCard),
-                    logoCardImage: optUrl
-                };
-                saveStoreState();
+                const pImg = document.getElementById('livePreviewLogoImage');
+                const pDef = document.getElementById('livePreviewLogoDefault');
+                if (pImg && pDef) {
+                    pImg.src = optUrl;
+                    pImg.classList.remove('hidden');
+                    pDef.classList.add('hidden');
+                }
                 if (statusEl) {
-                    statusEl.textContent = 'อัปเดตรูปในการ์ดโชว์โลโก้แล้วครับ';
+                    statusEl.textContent = 'เลือกรูปแล้ว • กด "บันทึกการ์ดโชว์โลโก้ & ข้อความเลื่อน" เพื่อบันทึกครับ';
                     statusEl.classList.remove('hidden');
                 }
             } catch (err) {
@@ -2595,12 +2625,14 @@
         function clearLogoCardImage() {
             const fileInput = document.getElementById('adminLogoCardFileInput');
             if (fileInput) fileInput.value = '';
-            state.profileCard = {
-                ...(state.profileCard || STORE_CONFIG.defaultProfileCard),
-                logoCardImage: ''
-            };
-            saveStoreState();
-            showAdminProfileNotice('ลบรูปในการ์ดโชว์โลโก้แล้วครับ');
+            const pImg = document.getElementById('livePreviewLogoImage');
+            const pDef = document.getElementById('livePreviewLogoDefault');
+            if (pImg && pDef) {
+                pImg.src = '';
+                pImg.classList.add('hidden');
+                pDef.classList.remove('hidden');
+            }
+            showAdminProfileNotice('ล้างรูปในการ์ดโชว์โลโก้แล้ว • กด "บันทึกการ์ดโชว์โลโก้ & ข้อความเลื่อน" เพื่อบันทึกครับ');
         }
 
         function showAdminProfileNotice(msg, isError = false) {
@@ -2614,6 +2646,7 @@
         }
 
         function saveProfileCardFromAdmin() {
+            const marqueeVal = (document.getElementById('adminMarqueeTextInput')?.value || '').trim() || STORE_CONFIG.defaultMarqueeText;
             const showLogoStructure = document.getElementById('adminShowLogoStructureInput')?.checked ?? true;
             const logoCardTheme = document.getElementById('adminLogoCardThemeInput')?.value || 'strawberry';
             const ribbon = (document.getElementById('adminProfileRibbonInput')?.value || '').trim() || STORE_CONFIG.defaultProfileCard.ribbon;
@@ -2622,11 +2655,15 @@
             const storeTitle = (document.getElementById('adminProfileStoreTitleInput')?.value || '').trim() || STORE_CONFIG.defaultProfileCard.storeTitle;
             const tagline = (document.getElementById('adminProfileTaglineInput')?.value || '').trim() || STORE_CONFIG.defaultProfileCard.tagline;
             const logoCardNote = (document.getElementById('adminLogoCardNoteInput')?.value || '').trim() || STORE_CONFIG.defaultProfileCard.logoCardNote;
+            const pImg = document.getElementById('livePreviewLogoImage');
+            const logoCardImage = pImg && !pImg.classList.contains('hidden') ? (pImg.getAttribute('src') || '') : '';
 
+            state.marqueeText = marqueeVal;
             state.profileCard = {
                 ...(state.profileCard || STORE_CONFIG.defaultProfileCard),
                 showLogoStructure,
                 logoCardTheme,
+                logoCardImage,
                 ribbon,
                 logoName,
                 logoSub,
@@ -2637,7 +2674,7 @@
 
             syncAdminProfileInputs();
             saveStoreState();
-            showAdminProfileNotice('บันทึกการ์ดโชว์โลโก้เรียบร้อยแล้วครับ');
+            showAdminProfileNotice('บันทึกการ์ดโชว์โลโก้และข้อความเลื่อนด้านบนเรียบร้อยแล้วครับ');
         }
 
         function renderFeaturedShowcase() {
@@ -3055,8 +3092,16 @@
         function showAdminCategoryNotice(msg, isError = false) {
             const el = document.getElementById('adminCategoryFeedback');
             if (!el) return;
+            el.textContent = msg;
+            el.className = isError
+                ? 'text-xs font-semibold px-3 py-2 rounded-xl bg-rose-50 text-rose-600 border border-rose-200'
+                : 'text-xs font-semibold px-3 py-2 rounded-xl bg-[#FFEBF2] text-[#9E476C] border border-[#F2B8CC]';
+            el.classList.remove('hidden');
+        }
+
         function refreshActiveViews(options = {}) {
             const preserveAdminInputs = Boolean(options.preserveAdminInputs);
+            renderTopMarquee();
             renderTabIdentity();
             renderProfileCard();
             renderFeaturedShowcase();
