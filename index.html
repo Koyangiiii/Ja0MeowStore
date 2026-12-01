@@ -4,6 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>JaoMeowStore — Cozy Kitty Kitchen &amp; Commission</title>
+    <link id="siteFaviconLink" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23FFE8F1' stroke='%23E4769E' stroke-width='4'/%3E%3Ctext x='32' y='43' font-size='32' text-anchor='middle'%3E%F0%9F%90%B1%3C/text%3E%3C/svg%3E">
+    <link id="siteAppleTouchIcon" rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23FFE8F1' stroke='%23E4769E' stroke-width='4'/%3E%3Ctext x='32' y='43' font-size='32' text-anchor='middle'%3E%F0%9F%90%B1%3C/text%3E%3C/svg%3E">
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -271,7 +273,7 @@
         <span class="kitchen-float absolute bottom-20 right-[9%] text-2xl opacity-75" style="animation-delay: 1.6s;">🥞</span>
     </div>
 
-    <!-- Cute Kitchen Layout (เค้าโครงสไตล์ครัวน่ารัก โลโก้เปิด/ปิดได้ & การ์ดโชว์โลโก้ปรับเปลี่ยนได้) -->
+    <!-- Cute Kitchen Layout -->
     <div class="relative z-10 w-full min-h-screen sm:py-5 flex justify-center">
         <main class="kitchen-shell w-full max-w-[430px] min-h-screen sm:min-h-[calc(100vh-2.5rem)] sm:rounded-[34px] overflow-hidden flex flex-col">
 
@@ -306,9 +308,8 @@
                     </div>
                 </div>
 
-                <!-- 2. Signature Cat-Ear Kitchen Dome & Circular Plate Logo (ไม่ใช้การ์ดสี่เหลี่ยม & เปิด/ปิดโลโก้ได้) -->
+                <!-- 2. Signature Cat-Ear Kitchen Dome & Circular Plate Logo -->
                 <header id="logoShowcaseSection" class="kitchen-oven-dome pt-5 pb-4 px-4 relative overflow-visible mt-2 text-center">
-                    <!-- หูแมวเชฟด้านบนซุ้มครัว -->
                     <svg class="absolute -top-4 left-1/2 -translate-x-1/2 w-32 h-8 text-[#FFE4EE] drop-shadow-xs pointer-events-none" viewBox="0 0 140 36" fill="currentColor" aria-hidden="true">
                         <path d="M12 34 L22 4 L48 24 Q70 20 92 24 L118 4 L128 34 Z" stroke="#FFFFFF" stroke-width="3" stroke-linejoin="round"/>
                     </svg>
@@ -320,7 +321,6 @@
                             <span>✦</span>
                         </div>
 
-                        <!-- โลโก้ทรงกลมจานขนมหวาน (เปิด/ปิดได้จากแอดมิน) -->
                         <div id="logoStructureBox" class="cat-plate-logo w-24 h-24 mb-2.5 flex flex-col items-center justify-center text-center p-2 select-none overflow-hidden relative">
                             <img id="logoCardCustomImage" src="" alt="Logo Showcase" class="hidden w-full h-full object-contain rounded-full">
                             <div id="logoCardDefaultBadge" class="w-full h-full rounded-full border border-dashed border-[#F3B3C8] flex flex-col items-center justify-center leading-tight px-1">
@@ -348,7 +348,7 @@
                     </div>
                 </header>
 
-                <!-- 3. Arched Kitchen Counter Showcase (ซุ้มเคาน์เตอร์โชว์เคสหลัก) -->
+                <!-- 3. Arched Kitchen Counter Showcase -->
                 <section class="kitchen-counter-arch p-3.5 space-y-2.5">
                     <div class="flex items-center justify-between text-[10px] font-bold uppercase tracking-wider text-[#9A776E] px-1">
                         <span class="text-[#C25984]">🥞 Special Kitchen Counter</span>
@@ -387,7 +387,7 @@
                     </div>
                 </section>
 
-                <!-- 4. Twin Recipe Cloche Cards: ตัวอย่างงาน & ตัวอย่างกลุ่ม (ทรงโดมฝาชีขนม) -->
+                <!-- 4. Twin Recipe Cloche Cards -->
                 <section class="grid grid-cols-2 gap-3">
                     <button
                         type="button"
@@ -416,7 +416,7 @@
                     </button>
                 </section>
 
-                <!-- 5. Kitchen Order Board: เช็กคิว / ราคางาน / กฎการจ้างงาน / ส่งบรีฟงาน -->
+                <!-- 5. Kitchen Order Board -->
                 <section class="recipe-card rounded-[24px] p-2.5 divide-y divide-[#F5E2D5]">
                     <button
                         type="button"
@@ -782,7 +782,7 @@
             </div>
 
             <div class="p-4 overflow-y-auto space-y-4 text-sm">
-                <!-- Tab 1: Unified Add Artwork (Example & Group) + Subcategory Manager + Published Artworks -->
+                <!-- Tab 1: Unified Add Artwork -->
                 <div id="adminPanelTabArtwork" class="space-y-4">
                     <div class="p-4 rounded-2xl bg-white border border-[#F3D8C8] space-y-3">
                         <div class="flex items-center justify-between gap-2">
@@ -896,8 +896,35 @@
                     </div>
                 </div>
 
-                <!-- Tab 2: Customizable Logo Card & Show/Hide Logo Structure + Banner -->
+                <!-- Tab 2: Browser Tab Icon & Title + Logo Card + Banner -->
                 <div id="adminPanelTabProfile" class="hidden space-y-4">
+                    <div class="p-4 rounded-2xl bg-white border border-[#F3D8C8] space-y-3">
+                        <div class="flex items-center justify-between gap-2">
+                            <div class="font-bold text-[#5B3E38]">0. รูปไอคอน &amp; ชื่อแท็บเบราว์เซอร์ (Tab Favicon)</div>
+                            <span class="text-[10px] px-2.5 py-0.5 rounded-full bg-[#FFF4EA] text-[#B84E78] font-bold border border-[#F2D8C9]">รูปตรงแท็บเว็บ</span>
+                        </div>
+                        <div class="flex items-center gap-3 p-3 rounded-xl bg-[#FFFDF9] border border-[#F3D8C8]">
+                            <div class="w-12 h-12 rounded-xl border-2 border-[#F2D8C9] bg-white flex items-center justify-center overflow-hidden shrink-0">
+                                <img id="adminTabIconPreviewImg" src="" alt="Tab Favicon" class="w-8 h-8 object-contain">
+                            </div>
+                            <div class="flex-1 min-w-0 space-y-1.5">
+                                <label class="block text-xs font-semibold text-[#5B3E38]">อัปโหลดรูปไอคอนตรงแท็บเว็บ (PNG / JPG / ICO)</label>
+                                <div class="flex items-center gap-2">
+                                    <input id="adminTabIconFileInput" type="file" accept="image/*" onchange="handleTabIconFileUpload(event)" class="w-full text-[11px] text-[#5B3E38] file:mr-2 file:py-1.5 file:px-2.5 file:rounded-xl file:border-0 file:text-[11px] font-bold file:bg-[#FFE8F0] file:text-[#B84E78] cursor-pointer">
+                                    <button type="button" onclick="resetTabIconToDefault()" class="px-2.5 py-1 rounded-lg bg-[#FFF4EA] border border-[#F2D8C9] text-[10px] font-bold text-[#8B6B63] cursor-pointer shrink-0">ค่าเริ่มต้น</button>
+                                </div>
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-[#5B3E38] mb-1">ข้อความชื่อแท็บเบราว์เซอร์</label>
+                            <input id="adminBrowserTabTitleInput" type="text" placeholder="JaoMeowStore — Cozy Kitty Kitchen & Commission" class="kitchen-input w-full px-3 py-1.5 rounded-xl">
+                        </div>
+                        <button type="button" onclick="saveTabIdentityFromAdmin()" class="kitchen-cta w-full py-2 rounded-xl font-bold cursor-pointer">
+                            บันทึกไอคอนและชื่อแท็บเว็บ
+                        </button>
+                        <div id="adminTabIconFeedback" class="hidden text-xs font-semibold px-3 py-2 rounded-xl"></div>
+                    </div>
+
                     <div class="p-4 rounded-2xl bg-white border border-[#F3D8C8] space-y-3.5">
                         <div class="flex items-center justify-between gap-2">
                             <div class="font-bold text-[#5B3E38]">1. การ์ดโชว์โลโก้ &amp; โครงสร้างโลโก้</div>
@@ -1138,7 +1165,7 @@
         </div>
     </div>
 
-    <!-- Immediate Global Modal Handlers (iPhone & Touch Safe) -->
+    <!-- Immediate Global Modal Handlers -->
     <script>
         window.__jaomeowAdminLoggedIn = false;
 
@@ -1363,6 +1390,10 @@
             musicVideoId: 'aoUX55g5iK0',
             musicTrackTitle: 'Cute Bear Iced Latte & Cozy Pink Desk Lofi — lupi.',
             footerText: '© 2026 JaoMeowStore Kitchen Studio All Rights Reserved 🧁',
+            defaultTabIdentity: {
+                title: 'JaoMeowStore — Cozy Kitty Kitchen & Commission',
+                icon: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23FFE8F1' stroke='%23E4769E' stroke-width='4'/%3E%3Ctext x='32' y='43' font-size='32' text-anchor='middle'%3E%F0%9F%90%B1%3C/text%3E%3C/svg%3E"
+            },
             defaultProfileCard: {
                 ribbon: 'WELCOME TO OUR STORE',
                 logoName: 'JaoMeow',
@@ -1372,7 +1403,7 @@
                 showLogoStructure: true,
                 logoCardTheme: 'strawberry',
                 logoCardImage: '',
-                logoCardBadge: 'LOGO CARD',
+                logoCardBadge: 'SIGNATURE BAKERY ATELIER',
                 logoCardNote: 'โต๊ะทำคอมมิชชันสไตล์ครัวน่ารัก'
             },
             defaultFeaturedShowcase: {
@@ -1686,6 +1717,12 @@
 
             return {
                 updatedAt: Number(src.updatedAt || 0),
+                tabIdentity: {
+                    title: String(src.tabIdentity?.title || '').trim() || STORE_CONFIG.defaultTabIdentity.title,
+                    icon: typeof src.tabIdentity?.icon === 'string' && src.tabIdentity.icon.trim()
+                        ? src.tabIdentity.icon.trim()
+                        : STORE_CONFIG.defaultTabIdentity.icon
+                },
                 categories: {
                     example: normalizedExample,
                     group: normalizedGroup
@@ -1728,6 +1765,7 @@
         function computeDataSignature(dataObj) {
             try {
                 const clone = {
+                    tabIdentity: dataObj.tabIdentity,
                     categories: dataObj.categories,
                     artworks: dataObj.artworks,
                     heroCardImage: dataObj.heroCardImage || '',
@@ -1803,6 +1841,7 @@
         let state = {
             storeId: currentStoreIdAtBoot,
             updatedAt: Number(initialNormalized.updatedAt || 0),
+            tabIdentity: initialNormalized.tabIdentity,
             categories: initialNormalized.categories,
             artworks: initialNormalized.artworks,
             heroCardImage: initialNormalized.heroCardImage,
@@ -1835,6 +1874,7 @@
         function applyNormalizedDataToState(normalized, storeId = state.storeId) {
             state.storeId = storeId;
             state.updatedAt = Number(normalized.updatedAt || Date.now());
+            state.tabIdentity = normalized.tabIdentity;
             state.categories = normalized.categories;
             state.artworks = normalized.artworks;
             state.heroCardImage = normalized.heroCardImage;
@@ -1850,6 +1890,7 @@
         function buildSyncPayload() {
             return {
                 updatedAt: state.updatedAt || Date.now(),
+                tabIdentity: state.tabIdentity,
                 categories: state.categories,
                 artworks: state.artworks,
                 heroCardImage: state.heroCardImage || '',
@@ -2142,6 +2183,86 @@
             }
         }
 
+        function renderTabIdentity() {
+            const tab = state.tabIdentity || STORE_CONFIG.defaultTabIdentity;
+            document.title = tab.title || STORE_CONFIG.defaultTabIdentity.title;
+            const iconHref = tab.icon || STORE_CONFIG.defaultTabIdentity.icon;
+            const favLink = document.getElementById('siteFaviconLink');
+            const appleLink = document.getElementById('siteAppleTouchIcon');
+            if (favLink) {
+                favLink.type = iconHref.startsWith('data:image/svg') ? 'image/svg+xml' : 'image/png';
+                favLink.href = iconHref;
+            }
+            if (appleLink) {
+                appleLink.href = iconHref;
+            }
+        }
+
+        function syncAdminTabIdentityInputs() {
+            const tab = state.tabIdentity || STORE_CONFIG.defaultTabIdentity;
+            const titleInput = document.getElementById('adminBrowserTabTitleInput');
+            const previewImg = document.getElementById('adminTabIconPreviewImg');
+            if (titleInput) titleInput.value = tab.title || STORE_CONFIG.defaultTabIdentity.title;
+            if (previewImg) previewImg.src = tab.icon || STORE_CONFIG.defaultTabIdentity.icon;
+        }
+
+        async function handleTabIconFileUpload(event) {
+            const file = event.target.files?.[0];
+            if (!file) return;
+            try {
+                const rawUrl = await readFileAsDataUrl(file);
+                const optIcon = await optimizeImageDataUrl(rawUrl, 128, 0.85);
+                state.tabIdentity = {
+                    ...(state.tabIdentity || STORE_CONFIG.defaultTabIdentity),
+                    icon: optIcon
+                };
+                syncAdminTabIdentityInputs();
+                saveStoreState();
+                const fb = document.getElementById('adminTabIconFeedback');
+                if (fb) {
+                    fb.textContent = 'อัปเดตรูปไอคอนตรงชื่อแท็บแล้วครับ';
+                    fb.className = 'text-xs font-semibold px-3 py-2 rounded-xl bg-[#FFEBF2] text-[#9E476C] border border-[#F2B8CC]';
+                    fb.classList.remove('hidden');
+                }
+            } catch (err) {
+                console.error('Favicon upload error:', err);
+            }
+        }
+
+        function resetTabIconToDefault() {
+            const fileInput = document.getElementById('adminTabIconFileInput');
+            if (fileInput) fileInput.value = '';
+            state.tabIdentity = {
+                ...(state.tabIdentity || STORE_CONFIG.defaultTabIdentity),
+                icon: STORE_CONFIG.defaultTabIdentity.icon
+            };
+            syncAdminTabIdentityInputs();
+            saveStoreState();
+            const fb = document.getElementById('adminTabIconFeedback');
+            if (fb) {
+                fb.textContent = 'รีเซ็ตไอคอนแท็บเป็นรูปเริ่มต้นแล้วครับ';
+                fb.className = 'text-xs font-semibold px-3 py-2 rounded-xl bg-[#FFEBF2] text-[#9E476C] border border-[#F2B8CC]';
+                fb.classList.remove('hidden');
+            }
+        }
+
+        function saveTabIdentityFromAdmin() {
+            const titleVal = (document.getElementById('adminBrowserTabTitleInput')?.value || '').trim()
+                || STORE_CONFIG.defaultTabIdentity.title;
+            state.tabIdentity = {
+                ...(state.tabIdentity || STORE_CONFIG.defaultTabIdentity),
+                title: titleVal
+            };
+            syncAdminTabIdentityInputs();
+            saveStoreState();
+            const fb = document.getElementById('adminTabIconFeedback');
+            if (fb) {
+                fb.textContent = 'บันทึกไอคอนและชื่อแท็บเบราว์เซอร์แล้วครับ';
+                fb.className = 'text-xs font-semibold px-3 py-2 rounded-xl bg-[#FFEBF2] text-[#9E476C] border border-[#F2B8CC]';
+                fb.classList.remove('hidden');
+            }
+        }
+
         function applyLogoCardThemeClass(el, themeName) {
             if (!el) return;
             el.classList.remove('theme-matcha', 'theme-butter');
@@ -2389,8 +2510,8 @@
             if (!el) return;
             el.textContent = msg;
             el.className = isError
-                ? 'text-xs font-semibold px-3 py-2 rounded-xl bg-rose-950/60 text-rose-300 border border-rose-500/30'
-                : 'text-xs font-semibold px-3 py-2 rounded-xl bg-[#F2B5CE]/15 text-[#F9D6E6] border border-[#F2B5CE]/30';
+                ? 'text-xs font-semibold px-3 py-2 rounded-xl bg-rose-50 text-rose-600 border border-rose-200'
+                : 'text-xs font-semibold px-3 py-2 rounded-xl bg-[#FFEBF2] text-[#9E476C] border border-[#F2B8CC]';
             el.classList.remove('hidden');
         }
 
@@ -2411,7 +2532,7 @@
 
             syncAdminShowcaseInputs();
             saveStoreState();
-            showAdminShowcaseNotice('บันทึก SPOTLIGHT SHOWCASE เรียบร้อยแล้วครับ');
+            showAdminShowcaseNotice('บันทึกแบนเนอร์โชว์เคสเรียบร้อยแล้วครับ');
         }
 
         function parseExternalQueuePayload(rawText) {
@@ -2750,12 +2871,13 @@
             if (!el) return;
             el.textContent = msg;
             el.className = isError
-                ? 'text-xs font-semibold px-3 py-2 rounded-xl bg-rose-950/60 text-rose-300 border border-rose-500/30'
-                : 'text-xs font-semibold px-3 py-2 rounded-xl bg-[#F2B5CE]/15 text-[#F9D6E6] border border-[#F2B5CE]/30';
+                ? 'text-xs font-semibold px-3 py-2 rounded-xl bg-rose-50 text-rose-600 border border-rose-200'
+                : 'text-xs font-semibold px-3 py-2 rounded-xl bg-[#FFEBF2] text-[#9E476C] border border-[#F2B8CC]';
             el.classList.remove('hidden');
         }
 
         function refreshActiveViews() {
+            renderTabIdentity();
             renderProfileCard();
             renderFeaturedShowcase();
             renderContactLinks();
@@ -2764,6 +2886,7 @@
             renderExampleModal();
             renderGroupModal();
             if (state.isAdminLoggedIn) {
+                syncAdminTabIdentityInputs();
                 syncAdminProfileInputs();
                 syncAdminShowcaseInputs();
                 syncAdminStoreDetailsInputs();
@@ -2793,10 +2916,11 @@
                 renderStoreDetailsModals();
             } else if (modalId === 'adminPanelModal') {
                 switchAdminTab(state.activeAdminTab || 'artwork');
-                ['adminContactFeedback', 'adminProfileFeedback', 'adminShowcaseFeedback', 'adminStoreDetailsFeedback'].forEach((id) => {
+                ['adminTabIconFeedback', 'adminContactFeedback', 'adminProfileFeedback', 'adminShowcaseFeedback', 'adminStoreDetailsFeedback'].forEach((id) => {
                     const el = document.getElementById(id);
                     if (el) el.classList.add('hidden');
                 });
+                syncAdminTabIdentityInputs();
                 syncAdminProfileInputs();
                 syncAdminShowcaseInputs();
                 syncAdminStoreDetailsInputs();
@@ -3051,18 +3175,18 @@
 
             customListEl.innerHTML = availableCats.length > 0
                 ? availableCats.map((catName) => (
-                    `<span class="inline-flex items-center gap-1.5 pl-2.5 pr-1.5 py-1 rounded-full bg-[#16111B] border border-[#F2B5CE]/25 text-xs font-semibold text-[#F8F3F6]">
+                    `<span class="inline-flex items-center gap-1.5 pl-2.5 pr-1.5 py-1 rounded-full bg-[#FFF6EE] border border-[#F2D8C9] text-xs font-semibold text-[#5B3E38]">
                         <span>${escapeHtml(catName)}</span>
                         <button
                             type="button"
                             onclick="deleteCustomCategory('${escapeHtml(mainCat)}', '${escapeHtml(activeSub)}', '${escapeHtml(catName)}')"
                             title="ลบหมวดย่อยนี้"
                             aria-label="ลบหมวดย่อย ${escapeHtml(catName)}"
-                            class="w-4 h-4 rounded-full bg-rose-950/70 hover:bg-rose-900 text-rose-200 inline-flex items-center justify-center text-[10px] font-bold leading-none cursor-pointer"
+                            class="w-4 h-4 rounded-full bg-rose-100 hover:bg-rose-200 text-rose-600 inline-flex items-center justify-center text-[10px] font-bold leading-none cursor-pointer"
                         >×</button>
                     </span>`
                 )).join('')
-                : `<span class="text-xs text-[#A896A4]">ยังไม่มีหมวดย่อยในหมวดนี้ครับ</span>`;
+                : `<span class="text-xs text-[#8B6B63]">ยังไม่มีหมวดย่อยในหมวดนี้ครับ</span>`;
 
             const validPreviousChecks = previouslyChecked.filter((c) => availableCats.includes(c));
             const shouldCheckDefaultFirst = validPreviousChecks.length === 0 && availableCats.length > 0;
@@ -3070,12 +3194,12 @@
             checkboxesEl.innerHTML = availableCats.length > 0
                 ? availableCats.map((catName, idx) => {
                     const isChecked = validPreviousChecks.includes(catName) || (shouldCheckDefaultFirst && idx === 0);
-                    return `<label class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-[#16111B] border border-white/10 text-xs text-[#E5D8E2] cursor-pointer">
-                        <input type="checkbox" name="adminArtCat" value="${escapeHtml(catName)}" ${isChecked ? 'checked' : ''} class="rounded accent-[#E68BB4]">
+                    return `<label class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-[#FFFDF9] border border-[#F2D8C9] text-xs text-[#5B3E38] cursor-pointer">
+                        <input type="checkbox" name="adminArtCat" value="${escapeHtml(catName)}" ${isChecked ? 'checked' : ''} class="rounded accent-[#E4769E]">
                         <span>${escapeHtml(catName)}</span>
                     </label>`;
                 }).join('')
-                : `<span class="text-xs text-[#A896A4]">ยังไม่มีหมวดย่อย กรุณาเพิ่มหมวดด้านบน</span>`;
+                : `<span class="text-xs text-[#8B6B63]">ยังไม่มีหมวดย่อย กรุณาเพิ่มหมวดด้านบน</span>`;
         }
 
         function addCustomCategory() {
@@ -3186,7 +3310,7 @@
             infoEl.classList.remove('hidden');
 
             stripEl.innerHTML = batch.map((imgItem) => (
-                `<img src="${imgItem.dataUrl}" alt="${escapeHtml(imgItem.name)}" class="w-10 h-10 rounded-lg object-cover border border-white/15 bg-[#16111B]">`
+                `<img src="${imgItem.dataUrl}" alt="${escapeHtml(imgItem.name)}" class="w-10 h-10 rounded-lg object-cover border border-[#F2D8C9] bg-[#FFF8F0]">`
             )).join('');
             stripEl.classList.remove('hidden');
         }
@@ -3354,7 +3478,7 @@
             if (countEl) countEl.textContent = String(state.artworks.length);
 
             if (state.artworks.length === 0) {
-                listEl.innerHTML = `<div class="text-xs text-[#A896A4] py-4 text-center">ยังไม่มีรายการที่เผยแพร่</div>`;
+                listEl.innerHTML = `<div class="text-xs text-[#8B6B63] py-4 text-center">ยังไม่มีรายการที่เผยแพร่</div>`;
                 return;
             }
 
@@ -3362,21 +3486,21 @@
                 const scopeLabel = item.mainCat === 'example'
                     ? `ตัวอย่างงาน / ${escapeHtml(item.subCat || '')}`
                     : 'ตัวอย่างกลุ่ม';
-                const safeImg = item.image || 'https://placehold.co/100x100/2A2034/F4C2D7?text=Art';
+                const safeImg = item.image || 'https://placehold.co/100x100/FFEBF2/B84E78?text=Art';
                 const hasTitle = Boolean((item.title || '').trim());
                 const displayTitle = hasTitle ? escapeHtml(item.title.trim()) : '';
                 const priceBadge = item.price ? ` · ${escapeHtml(item.price)}` : '';
 
                 return `
-                    <div class="flex items-center justify-between gap-2.5 p-2 rounded-2xl bg-[#16111B] border border-white/10">
+                    <div class="flex items-center justify-between gap-2.5 p-2 rounded-2xl bg-[#FFFDF9] border border-[#F3D8C8]">
                         <div class="flex items-center gap-2.5 min-w-0">
-                            <img src="${safeImg}" alt="${displayTitle || 'รูปภาพ'}" onerror="this.src='https://placehold.co/100x100/2A2034/F4C2D7?text=Art'" class="w-11 h-11 rounded-xl object-cover bg-[#241B2D] shrink-0">
+                            <img src="${safeImg}" alt="${displayTitle || 'รูปภาพ'}" onerror="this.src='https://placehold.co/100x100/FFEBF2/B84E78?text=Art'" class="w-11 h-11 rounded-xl object-cover bg-[#FFF8F0] shrink-0">
                             <div class="min-w-0 space-y-0.5">
-                                ${displayTitle ? `<div class="font-bold text-xs text-white truncate">${displayTitle}</div>` : ''}
-                                <div class="text-[10px] text-[#A896A4] truncate">${scopeLabel}${priceBadge}${item.categories?.length ? ' · ' + escapeHtml(item.categories.join(', ')) : ''}</div>
+                                ${displayTitle ? `<div class="font-bold text-xs text-[#5B3E38] truncate">${displayTitle}</div>` : ''}
+                                <div class="text-[10px] text-[#8B6B63] truncate">${scopeLabel}${priceBadge}${item.categories?.length ? ' · ' + escapeHtml(item.categories.join(', ')) : ''}</div>
                             </div>
                         </div>
-                        <button type="button" onclick="deleteArtwork('${escapeHtml(item.id)}')" class="px-2.5 py-1 rounded-xl bg-rose-950/70 hover:bg-rose-900 text-rose-200 text-[11px] font-bold shrink-0 cursor-pointer">ลบ</button>
+                        <button type="button" onclick="deleteArtwork('${escapeHtml(item.id)}')" class="px-2.5 py-1 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-600 border border-rose-200 text-[11px] font-bold shrink-0 cursor-pointer">ลบ</button>
                     </div>
                 `;
             }).join('');
@@ -3454,9 +3578,9 @@
         function syncLoopButtonUi() {
             const btn = document.getElementById('musicLoopBtn');
             if (btn) {
-                btn.classList.toggle('text-[#F4C2D7]', isMusicLooping);
-                btn.classList.toggle('bg-[#F2B5CE]/15', isMusicLooping);
-                btn.classList.toggle('text-[#B6A5B2]', !isMusicLooping);
+                btn.classList.toggle('text-[#B84E78]', isMusicLooping);
+                btn.classList.toggle('bg-[#FFE8F0]', isMusicLooping);
+                btn.classList.toggle('text-[#8B6B63]', !isMusicLooping);
             }
         }
 
@@ -3718,6 +3842,9 @@
         window.handleAdminLogout = handleAdminLogout;
         window.syncStoreFromCloud = syncStoreFromCloud;
         window.switchAdminTab = switchAdminTab;
+        window.handleTabIconFileUpload = handleTabIconFileUpload;
+        window.resetTabIconToDefault = resetTabIconToDefault;
+        window.saveTabIdentityFromAdmin = saveTabIdentityFromAdmin;
         window.syncLiveProfilePreviewFromInputs = syncLiveProfilePreviewFromInputs;
         window.saveProfileCardFromAdmin = saveProfileCardFromAdmin;
         window.handleLogoCardFileUpload = handleLogoCardFileUpload;
