@@ -96,7 +96,7 @@
             border-radius: 140px 140px 34px 34px / 96px 96px 34px 34px;
             background:
                 radial-gradient(circle at 50% 18%, rgba(255, 255, 255, 0.98) 0%, transparent 56%),
-                linear-gradient(175deg, #FFE8F1 0%, #FFF7EE 55%, #E7F6ED 100%);
+                linear-gradient(175deg, #FFE6F0 0%, #FFF7EE 55%, #FFDCE9 100%);
             border: 3px solid #FFFFFF;
             box-shadow:
                 0 6px 0 #F4C8D8,
@@ -352,10 +352,10 @@
                 <section class="kitchen-counter-arch p-3.5 space-y-2.5">
                     <div class="flex items-center justify-between text-[10px] font-bold uppercase tracking-wider text-[#9A776E] px-1">
                         <span class="text-[#C25984]">🥞 Special Kitchen Counter</span>
-                        <span class="px-2.5 py-0.5 rounded-full bg-[#E8F7EE] text-[#457D60] border border-[#C3E5D1]">OPEN</span>
+                        <span class="px-2.5 py-0.5 rounded-full bg-[#FFEAF2] text-[#B84E78] border border-[#F5C6D7]">OPEN</span>
                     </div>
 
-                    <div class="rounded-[28px_28px_18px_18px] bg-gradient-to-r from-[#FFF0F5] via-[#FFF8EE] to-[#ECF8F1] border border-[#F5DEC9] p-3 grid grid-cols-12 gap-3 items-center relative overflow-hidden">
+                    <div class="rounded-[28px_28px_18px_18px] bg-gradient-to-r from-[#FFF0F5] via-[#FFF8EE] to-[#FFEAF2] border border-[#F5DEC9] p-3 grid grid-cols-12 gap-3 items-center relative overflow-hidden">
                         <div class="col-span-5">
                             <div id="heroPngContainer" class="relative w-full h-24 flex items-center justify-center overflow-visible">
                                 <img id="heroPngImage" src="" alt="JaoMeowStore PNG Artwork" class="hidden w-full h-full object-contain scale-110 kitchen-float drop-shadow-[0_8px_14px_rgba(166,102,118,0.28)]">
@@ -407,7 +407,7 @@
                         onclick="openModal('groupModal')"
                         class="recipe-card rounded-[42px_42px_20px_20px] pt-4 pb-3.5 px-3 text-center cursor-pointer flex flex-col items-center justify-between min-h-[126px]"
                     >
-                        <span class="w-10 h-10 rounded-full bg-[#E8F7EE] border-2 border-white shadow-2xs flex items-center justify-center text-base">🫖</span>
+                        <span class="w-10 h-10 rounded-full bg-[#FFF0E2] border-2 border-white shadow-2xs flex items-center justify-center text-base">🫖</span>
                         <div class="space-y-0.5 mt-1.5">
                             <div class="font-bold text-sm text-[#5B3E38]">ตัวอย่างกลุ่ม</div>
                             <div class="text-[11px] text-[#8B6B63] leading-snug">เซ็ตกลุ่มและผลงานรวม</div>
@@ -1840,19 +1840,7 @@
                     pricingItems: dataObj.pricingItems,
                     tosItems: dataObj.tosItems
                 };
-                const str = JSON.stringify(clone);
-                let hash = 2166136261;
-                for (let i = 0; i < str.length; i++) {
-                    hash ^= str.charCodeAt(i);
-                    hash = Math.imul(hash, 16777619);
-                }
-                return `${str.length}:${(hash >>> 0).toString(16)}`;
-            } catch (_) {
-                return '';
-            }
-        }
-
-        function optimizeImageDataUrl(dataUrl, maxDim = 520, quality = 0.65) {
+        function optimizeImageDataUrl(dataUrl, maxDim = 420, quality = 0.72) {
             return new Promise((resolve) => {
                 if (!dataUrl || typeof dataUrl !== 'string' || !dataUrl.startsWith('data:image/')) {
                     resolve(dataUrl || '');
@@ -1883,10 +1871,22 @@
                         }
                         ctx.clearRect(0, 0, canvas.width, canvas.height);
                         ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-                        const out = isPngOrTransparent
-                            ? canvas.toDataURL('image/png')
-                            : canvas.toDataURL('image/jpeg', quality);
-                        resolve(out && out.length < dataUrl.length ? out : dataUrl);
+
+                        if (isPngOrTransparent) {
+                            const webpOut = canvas.toDataURL('image/webp', quality);
+                            if (webpOut && webpOut.startsWith('data:image/webp') && webpOut.length < 180000) {
+                                resolve(webpOut);
+                                return;
+                            }
+                            const pngOut = canvas.toDataURL('image/png');
+                            if (pngOut && pngOut.length < 180000) {
+                                resolve(pngOut);
+                                return;
+                            }
+                        }
+
+                        const jpegOut = canvas.toDataURL('image/jpeg', quality);
+                        resolve(jpegOut || dataUrl);
                     } catch (_) {
                         resolve(dataUrl);
                     }
@@ -2094,11 +2094,11 @@
             }
 
             if (fsOk) {
-                setStatusBadge('อัปเดตเรียลไทม์ผ่าน Firestore แล้ว');
+                setStatusBadge('บันทึกขึ้น Firebase เรียบร้อยแล้ว');
             } else if (anySuccess) {
                 setStatusBadge('อัปเดตข้อมูลออนไลน์เรียบร้อยแล้ว');
             } else {
-                setStatusBadge('บันทึกในเครื่อง — ตรวจ Firestore Rules / เครือข่าย');
+                setStatusBadge('บันทึกในเครื่องแล้ว (โปรดเปิด Rules ใน Firebase Firestore)');
             }
             return anySuccess;
         }
@@ -2233,7 +2233,11 @@
         function applyFaviconToHead(iconHref) {
             const safeHref = iconHref || STORE_CONFIG.defaultTabIdentity.icon;
             const isSvg = safeHref.startsWith('data:image/svg');
-            const mimeType = isSvg ? 'image/svg+xml' : 'image/png';
+            const isWebp = safeHref.startsWith('data:image/webp');
+            const isJpeg = safeHref.startsWith('data:image/jpeg');
+            const mimeType = isSvg
+                ? 'image/svg+xml'
+                : (isWebp ? 'image/webp' : (isJpeg ? 'image/jpeg' : 'image/png'));
 
             document.querySelectorAll('link[rel*="icon"]').forEach((el) => el.remove());
 
@@ -2241,6 +2245,7 @@
             favLink.id = 'siteFaviconLink';
             favLink.rel = 'icon';
             favLink.type = mimeType;
+            favLink.sizes = '48x48';
             favLink.href = safeHref;
             document.head.appendChild(favLink);
 
@@ -2370,7 +2375,24 @@
             if (!file) return;
             try {
                 const rawUrl = await readFileAsDataUrl(file);
-                const optIcon = await optimizeImageDataUrl(rawUrl, 64, 0.92);
+                const optIcon = await new Promise((resolve) => {
+                    const img = new Image();
+                    img.onload = () => {
+                        const canvas = document.createElement('canvas');
+                        canvas.width = 48;
+                        canvas.height = 48;
+                        const ctx = canvas.getContext('2d');
+                        if (!ctx) {
+                            resolve(rawUrl);
+                            return;
+                        }
+                        ctx.clearRect(0, 0, 48, 48);
+                        ctx.drawImage(img, 0, 0, 48, 48);
+                        resolve(canvas.toDataURL('image/png'));
+                    };
+                    img.onerror = () => resolve(rawUrl);
+                    img.src = rawUrl;
+                });
                 state.tabIdentity = {
                     ...(state.tabIdentity || STORE_CONFIG.defaultTabIdentity),
                     icon: optIcon
@@ -2380,7 +2402,7 @@
                 saveStoreState();
                 const fb = document.getElementById('adminTabIconFeedback');
                 if (fb) {
-                    fb.textContent = 'อัปเดตรูปไอคอนตรงชื่อแท็บแล้วครับ';
+                    fb.textContent = 'อัปเดตรูปไอคอนตรงชื่อแท็บแล้วครับ (หากแท็บยังไม่เปลี่ยนให้ลองรีเฟรชหน้า 1 ครั้ง)';
                     fb.className = 'text-xs font-semibold px-3 py-2 rounded-xl bg-[#FFEBF2] text-[#9E476C] border border-[#F2B8CC]';
                     fb.classList.remove('hidden');
                 }
@@ -3033,16 +3055,9 @@
         function showAdminCategoryNotice(msg, isError = false) {
             const el = document.getElementById('adminCategoryFeedback');
             if (!el) return;
-            el.textContent = msg;
-            el.className = isError
-                ? 'text-xs font-semibold px-3 py-2 rounded-xl bg-rose-50 text-rose-600 border border-rose-200'
-                : 'text-xs font-semibold px-3 py-2 rounded-xl bg-[#FFEBF2] text-[#9E476C] border border-[#F2B8CC]';
-            el.classList.remove('hidden');
-        }
-
-        function refreshActiveViews() {
+        function refreshActiveViews(options = {}) {
+            const preserveAdminInputs = Boolean(options.preserveAdminInputs);
             renderTabIdentity();
-            renderAdminIntroCard();
             renderProfileCard();
             renderFeaturedShowcase();
             renderContactLinks();
@@ -3050,7 +3065,11 @@
             renderStoreDetailsModals();
             renderExampleModal();
             renderGroupModal();
-            if (state.isAdminLoggedIn) {
+
+            const adminModalEl = document.getElementById('adminPanelModal');
+            const isAdminModalOpen = adminModalEl && !adminModalEl.classList.contains('hidden');
+
+            if (state.isAdminLoggedIn && !preserveAdminInputs && !isAdminModalOpen) {
                 renderAdminIntroCard();
                 syncAdminTabIdentityInputs();
                 syncAdminProfileInputs();
@@ -3059,6 +3078,9 @@
                 syncAdminContactInputs();
                 renderHeroCardBanner();
                 renderAdminCategoryControls();
+                renderAdminArtworkList();
+            } else if (state.isAdminLoggedIn && isAdminModalOpen) {
+                renderHeroCardBanner();
                 renderAdminArtworkList();
             }
         }
