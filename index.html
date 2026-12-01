@@ -793,21 +793,30 @@
                             ใส่รูป<br>แอดมิน
                         </span>
                     </label>
-                    <div class="min-w-0 flex-1 space-y-1">
+                    <div class="min-w-0 flex-1 space-y-1.5">
                         <div class="flex items-center justify-between gap-1">
                             <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#FFEBF2] text-[10px] font-bold text-[#B84E78]">
                                 <span>🧁</span>
                                 <span>บัตรแนะนำตัว</span>
                             </span>
-                            <button type="button" onclick="clearAdminIntroSquareImage()" class="text-[10px] font-bold text-[#9A776E] hover:text-rose-600 cursor-pointer">
-                                ลบรูป
-                            </button>
+                            <div class="flex items-center gap-2">
+                                <button type="button" onclick="saveAdminIntroCardFromPanel()" class="px-2 py-0.5 rounded-full bg-[#E4769E] text-white text-[10px] font-bold cursor-pointer">
+                                    บันทึกบัตร
+                                </button>
+                                <button type="button" onclick="clearAdminIntroSquareImage()" class="text-[10px] font-bold text-[#9A776E] hover:text-rose-600 cursor-pointer">
+                                    ลบรูป
+                                </button>
+                            </div>
                         </div>
-                        <div id="adminIntroCardName" class="font-bold text-sm text-[#5B3E38] truncate">
-                            ยินดีต้อนรับสู่ครัวเจ้าเหมียว
-                        </div>
-                        <div id="adminIntroCardSub" class="text-[11px] text-[#8B6B63] truncate">
-                            เข้าสู่ระบบแอดมินเรียบร้อยแล้ว
+                        <input
+                            id="adminIntroCardNameInput"
+                            type="text"
+                            oninput="onAdminIntroNameTyping()"
+                            placeholder="พิมพ์ชื่อแอดมินบนบัตรแนะนำตัว..."
+                            class="kitchen-input w-full px-2.5 py-1 rounded-lg text-xs font-bold"
+                        >
+                        <div id="adminIntroCardSub" class="text-[10px] text-[#8B6B63] truncate">
+                            คลิกกรอบซ้ายเพื่อเปลี่ยนรูป • กด "บันทึกบัตร" เพื่อซิงก์
                         </div>
                         <input id="adminIntroSquareFileInput" type="file" accept="image/*" onchange="handleAdminIntroSquareUpload(event)" class="hidden">
                     </div>
@@ -1391,6 +1400,10 @@
             if (okUser && okPass) {
                 window.__jaomeowStoreId = storeId;
                 window.__jaomeowAdminLoggedIn = true;
+                var typedLoginName = (userEl && userEl.value ? userEl.value : '').trim();
+                if (typedLoginName && typeof window.setAdminIntroLoginName === 'function') {
+                    window.setAdminIntroLoginName(typedLoginName);
+                }
                 if (errEl) {
                     errEl.textContent = '';
                     errEl.classList.add('hidden');
@@ -1404,84 +1417,6 @@
                 errEl.textContent = 'ชื่อแอดมินหรือรหัสผ่านไม่ถูกต้องครับ';
                 errEl.classList.remove('hidden');
             }
-        };
-
-        window.__adminIntroSquareDataUrl = '';
-        window.syncAdminIntroCardPreview = function () {
-            var userEl = document.getElementById('adminUsernameInput');
-            var nameEl = document.getElementById('adminIntroCardName');
-            var subEl = document.getElementById('adminIntroCardSub');
-            var imgEl = document.getElementById('adminIntroSquareImg');
-            var phEl = document.getElementById('adminIntroSquarePlaceholder');
-
-            var rawName = (userEl && userEl.value ? userEl.value : '').trim();
-            if (nameEl) {
-                nameEl.textContent = rawName ? ('เชฟแอดมิน: ' + rawName) : 'เชฟแอดมิน JaoMeowStore';
-            }
-            if (subEl) {
-                subEl.textContent = rawName
-                    ? ('เข้าสู่ระบบในนาม ' + rawName + ' • คลิกกรอบซ้ายเพื่อเปลี่ยนรูป')
-                    : 'เข้าสู่ระบบแอดมินเรียบร้อยแล้ว • คลิกกรอบซ้ายเพื่อเปลี่ยนรูป';
-            }
-
-            var savedImg = window.__adminIntroSquareDataUrl || '';
-            try {
-                if (!savedImg && window.localStorage) {
-                    savedImg = window.localStorage.getItem('jaomeow_admin_intro_square') || '';
-                }
-            } catch (_) {}
-
-            if (imgEl && phEl) {
-                if (savedImg) {
-                    imgEl.src = savedImg;
-                    imgEl.classList.remove('hidden');
-                    phEl.classList.add('hidden');
-                } else {
-                    imgEl.src = '';
-                    imgEl.classList.add('hidden');
-                    phEl.classList.remove('hidden');
-                }
-            }
-        };
-
-        window.handleAdminIntroSquareUpload = function (event) {
-            var file = event && event.target && event.target.files ? event.target.files[0] : null;
-            if (!file) return;
-            var reader = new FileReader();
-            reader.onload = function () {
-                var img = new Image();
-                img.onload = function () {
-                    var canvas = document.createElement('canvas');
-                    var size = 240;
-                    canvas.width = size;
-                    canvas.height = size;
-                    var ctx = canvas.getContext('2d');
-                    if (ctx) {
-                        var side = Math.min(img.naturalWidth || img.width, img.naturalHeight || img.height);
-                        var sx = ((img.naturalWidth || img.width) - side) / 2;
-                        var sy = ((img.naturalHeight || img.height) - side) / 2;
-                        ctx.drawImage(img, sx, sy, side, side, 0, 0, size, size);
-                        var outUrl = canvas.toDataURL('image/png');
-                        window.__adminIntroSquareDataUrl = outUrl;
-                        try {
-                            window.localStorage.setItem('jaomeow_admin_intro_square', outUrl);
-                        } catch (_) {}
-                    }
-                    window.syncAdminIntroCardPreview();
-                };
-                img.src = String(reader.result || '');
-            };
-            reader.readAsDataURL(file);
-        };
-
-        window.clearAdminIntroSquareImage = function () {
-            window.__adminIntroSquareDataUrl = '';
-            try {
-                window.localStorage.removeItem('jaomeow_admin_intro_square');
-            } catch (_) {}
-            var fileEl = document.getElementById('adminIntroSquareFileInput');
-            if (fileEl) fileEl.value = '';
-            window.syncAdminIntroCardPreview();
         };
     </script>
 
@@ -1512,6 +1447,10 @@
             defaultTabIdentity: {
                 title: 'JaoMeowStore — Cozy Kitty Kitchen & Commission',
                 icon: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23FFE8F1' stroke='%23E4769E' stroke-width='4'/%3E%3Ctext x='32' y='43' font-size='32' text-anchor='middle'%3E%F0%9F%90%B1%3C/text%3E%3C/svg%3E"
+            },
+            defaultAdminIntroCard: {
+                adminName: 'เชฟเจ้าเหมียว',
+                squareImage: ''
             },
             defaultProfileCard: {
                 ribbon: 'WELCOME TO OUR STORE',
@@ -1842,6 +1781,10 @@
                         ? src.tabIdentity.icon.trim()
                         : STORE_CONFIG.defaultTabIdentity.icon
                 },
+                adminIntroCard: {
+                    adminName: String(src.adminIntroCard?.adminName || '').trim() || STORE_CONFIG.defaultAdminIntroCard.adminName,
+                    squareImage: typeof src.adminIntroCard?.squareImage === 'string' ? src.adminIntroCard.squareImage : ''
+                },
                 categories: {
                     example: normalizedExample,
                     group: normalizedGroup
@@ -1885,6 +1828,7 @@
             try {
                 const clone = {
                     tabIdentity: dataObj.tabIdentity,
+                    adminIntroCard: dataObj.adminIntroCard,
                     categories: dataObj.categories,
                     artworks: dataObj.artworks,
                     heroCardImage: dataObj.heroCardImage || '',
@@ -1961,6 +1905,7 @@
             storeId: currentStoreIdAtBoot,
             updatedAt: Number(initialNormalized.updatedAt || 0),
             tabIdentity: initialNormalized.tabIdentity,
+            adminIntroCard: initialNormalized.adminIntroCard,
             categories: initialNormalized.categories,
             artworks: initialNormalized.artworks,
             heroCardImage: initialNormalized.heroCardImage,
@@ -1994,6 +1939,7 @@
             state.storeId = storeId;
             state.updatedAt = Number(normalized.updatedAt || Date.now());
             state.tabIdentity = normalized.tabIdentity;
+            state.adminIntroCard = normalized.adminIntroCard;
             state.categories = normalized.categories;
             state.artworks = normalized.artworks;
             state.heroCardImage = normalized.heroCardImage;
@@ -2010,6 +1956,7 @@
             return {
                 updatedAt: state.updatedAt || Date.now(),
                 tabIdentity: state.tabIdentity,
+                adminIntroCard: state.adminIntroCard,
                 categories: state.categories,
                 artworks: state.artworks,
                 heroCardImage: state.heroCardImage || '',
@@ -2286,49 +2233,128 @@
         function applyFaviconToHead(iconHref) {
             const safeHref = iconHref || STORE_CONFIG.defaultTabIdentity.icon;
             const isSvg = safeHref.startsWith('data:image/svg');
-            const mimeType = isSvg ? 'image/svg+xml' : (safeHref.startsWith('data:image/jpeg') || safeHref.startsWith('data:image/jpg') ? 'image/jpeg' : 'image/png');
+            const mimeType = isSvg ? 'image/svg+xml' : 'image/png';
 
-            document.querySelectorAll('link[rel="icon"], link[rel="shortcut icon"], link[rel="apple-touch-icon"]').forEach((el) => {
-                if (el.id !== 'siteFaviconLink' && el.id !== 'siteAppleTouchIcon') {
-                    el.remove();
-                }
-            });
+            document.querySelectorAll('link[rel*="icon"]').forEach((el) => el.remove());
 
-            let favLink = document.getElementById('siteFaviconLink');
-            if (!favLink) {
-                favLink = document.createElement('link');
-                favLink.id = 'siteFaviconLink';
-                favLink.rel = 'icon';
-                document.head.appendChild(favLink);
-            }
-            favLink.type = mimeType;
+            const favLink = document.createElement('link');
+            favLink.id = 'siteFaviconLink';
             favLink.rel = 'icon';
+            favLink.type = mimeType;
             favLink.href = safeHref;
+            document.head.appendChild(favLink);
 
-            let shortcutLink = document.getElementById('siteShortcutIconLink');
-            if (!shortcutLink) {
-                shortcutLink = document.createElement('link');
-                shortcutLink.id = 'siteShortcutIconLink';
-                shortcutLink.rel = 'shortcut icon';
-                document.head.appendChild(shortcutLink);
-            }
+            const shortcutLink = document.createElement('link');
+            shortcutLink.id = 'siteShortcutIconLink';
+            shortcutLink.rel = 'shortcut icon';
             shortcutLink.type = mimeType;
             shortcutLink.href = safeHref;
+            document.head.appendChild(shortcutLink);
 
-            let appleLink = document.getElementById('siteAppleTouchIcon');
-            if (!appleLink) {
-                appleLink = document.createElement('link');
-                appleLink.id = 'siteAppleTouchIcon';
-                appleLink.rel = 'apple-touch-icon';
-                document.head.appendChild(appleLink);
-            }
+            const appleLink = document.createElement('link');
+            appleLink.id = 'siteAppleTouchIcon';
+            appleLink.rel = 'apple-touch-icon';
             appleLink.href = safeHref;
+            document.head.appendChild(appleLink);
         }
 
         function renderTabIdentity() {
             const tab = state.tabIdentity || STORE_CONFIG.defaultTabIdentity;
             document.title = tab.title || STORE_CONFIG.defaultTabIdentity.title;
             applyFaviconToHead(tab.icon || STORE_CONFIG.defaultTabIdentity.icon);
+        }
+
+        function renderAdminIntroCard() {
+            const intro = state.adminIntroCard || STORE_CONFIG.defaultAdminIntroCard;
+            const nameInput = document.getElementById('adminIntroCardNameInput');
+            const subEl = document.getElementById('adminIntroCardSub');
+            const imgEl = document.getElementById('adminIntroSquareImg');
+            const phEl = document.getElementById('adminIntroSquarePlaceholder');
+
+            if (nameInput && document.activeElement !== nameInput) {
+                nameInput.value = intro.adminName || STORE_CONFIG.defaultAdminIntroCard.adminName;
+            }
+            if (subEl) {
+                subEl.textContent = `เชฟแอดมิน: ${intro.adminName || STORE_CONFIG.defaultAdminIntroCard.adminName} • บันทึกอัตโนมัติ`;
+            }
+            if (imgEl && phEl) {
+                if (intro.squareImage) {
+                    imgEl.src = intro.squareImage;
+                    imgEl.classList.remove('hidden');
+                    phEl.classList.add('hidden');
+                } else {
+                    imgEl.src = '';
+                    imgEl.classList.add('hidden');
+                    phEl.classList.remove('hidden');
+                }
+            }
+        }
+
+        function setAdminIntroLoginName(loginName) {
+            const cleanName = String(loginName || '').trim();
+            if (!cleanName) return;
+            state.adminIntroCard = {
+                ...(state.adminIntroCard || STORE_CONFIG.defaultAdminIntroCard),
+                adminName: cleanName
+            };
+            renderAdminIntroCard();
+            saveStoreState();
+        }
+
+        function onAdminIntroNameTyping() {
+            const nameVal = (document.getElementById('adminIntroCardNameInput')?.value || '').trim();
+            const subEl = document.getElementById('adminIntroCardSub');
+            if (subEl) {
+                subEl.textContent = nameVal
+                    ? `เชฟแอดมิน: ${nameVal} • กด "บันทึกบัตร" เพื่อยืนยัน`
+                    : 'พิมพ์ชื่อแอดมินแล้วกด "บันทึกบัตร"';
+            }
+        }
+
+        function saveAdminIntroCardFromPanel() {
+            const nameVal = (document.getElementById('adminIntroCardNameInput')?.value || '').trim()
+                || STORE_CONFIG.defaultAdminIntroCard.adminName;
+            state.adminIntroCard = {
+                ...(state.adminIntroCard || STORE_CONFIG.defaultAdminIntroCard),
+                adminName: nameVal
+            };
+            renderAdminIntroCard();
+            saveStoreState();
+            const subEl = document.getElementById('adminIntroCardSub');
+            if (subEl) {
+                subEl.textContent = `บันทึกบัตรแอดมิน "${nameVal}" เรียบร้อยแล้วครับ`;
+            }
+        }
+
+        async function handleAdminIntroSquareUpload(event) {
+            const file = event.target.files?.[0];
+            if (!file) return;
+            try {
+                const rawUrl = await readFileAsDataUrl(file);
+                const optSquare = await optimizeImageDataUrl(rawUrl, 240, 0.8);
+                const currentName = (document.getElementById('adminIntroCardNameInput')?.value || '').trim()
+                    || state.adminIntroCard?.adminName
+                    || STORE_CONFIG.defaultAdminIntroCard.adminName;
+                state.adminIntroCard = {
+                    adminName: currentName,
+                    squareImage: optSquare
+                };
+                renderAdminIntroCard();
+                saveStoreState();
+            } catch (err) {
+                console.error('Admin intro square upload error:', err);
+            }
+        }
+
+        function clearAdminIntroSquareImage() {
+            const fileEl = document.getElementById('adminIntroSquareFileInput');
+            if (fileEl) fileEl.value = '';
+            state.adminIntroCard = {
+                ...(state.adminIntroCard || STORE_CONFIG.defaultAdminIntroCard),
+                squareImage: ''
+            };
+            renderAdminIntroCard();
+            saveStoreState();
         }
 
         function syncAdminTabIdentityInputs() {
@@ -2344,7 +2370,7 @@
             if (!file) return;
             try {
                 const rawUrl = await readFileAsDataUrl(file);
-                const optIcon = await optimizeImageDataUrl(rawUrl, 128, 0.9);
+                const optIcon = await optimizeImageDataUrl(rawUrl, 64, 0.92);
                 state.tabIdentity = {
                     ...(state.tabIdentity || STORE_CONFIG.defaultTabIdentity),
                     icon: optIcon
@@ -3016,6 +3042,7 @@
 
         function refreshActiveViews() {
             renderTabIdentity();
+            renderAdminIntroCard();
             renderProfileCard();
             renderFeaturedShowcase();
             renderContactLinks();
@@ -3024,6 +3051,7 @@
             renderExampleModal();
             renderGroupModal();
             if (state.isAdminLoggedIn) {
+                renderAdminIntroCard();
                 syncAdminTabIdentityInputs();
                 syncAdminProfileInputs();
                 syncAdminShowcaseInputs();
@@ -3054,9 +3082,7 @@
                 renderStoreDetailsModals();
             } else if (modalId === 'adminPanelModal') {
                 switchAdminTab(state.activeAdminTab || 'artwork');
-                if (typeof window.syncAdminIntroCardPreview === 'function') {
-                    window.syncAdminIntroCardPreview();
-                }
+                renderAdminIntroCard();
                 ['adminTabIconFeedback', 'adminContactFeedback', 'adminProfileFeedback', 'adminShowcaseFeedback', 'adminStoreDetailsFeedback'].forEach((id) => {
                     const el = document.getElementById(id);
                     if (el) el.classList.add('hidden');
@@ -3986,6 +4012,11 @@
         window.handleTabIconFileUpload = handleTabIconFileUpload;
         window.resetTabIconToDefault = resetTabIconToDefault;
         window.saveTabIdentityFromAdmin = saveTabIdentityFromAdmin;
+        window.setAdminIntroLoginName = setAdminIntroLoginName;
+        window.onAdminIntroNameTyping = onAdminIntroNameTyping;
+        window.saveAdminIntroCardFromPanel = saveAdminIntroCardFromPanel;
+        window.handleAdminIntroSquareUpload = handleAdminIntroSquareUpload;
+        window.clearAdminIntroSquareImage = clearAdminIntroSquareImage;
         window.syncLiveProfilePreviewFromInputs = syncLiveProfilePreviewFromInputs;
         window.saveProfileCardFromAdmin = saveProfileCardFromAdmin;
         window.handleLogoCardFileUpload = handleLogoCardFileUpload;
