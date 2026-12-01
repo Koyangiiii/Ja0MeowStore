@@ -3,290 +3,245 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>JaoMeowStore — งานป้าย / sheet / website Commission</title>
+    <title>JaoMeowStore — Cozy Kitty Kitchen &amp; Commission</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Noto+Sans+Thai:wght@400;500;600;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
     <style>
         :root {
-            --milk-cream: #FFFDFB;
-            --milk-blush: #FFF5F8;
-            --pink-soft: #FFE6EF;
-            --pink-mid: #FFB7D1;
-            --pink-deep: #E86F9E;
-            --ink-main: #593E4D;
-            --ink-muted: #9A798B;
+            --kitchen-butter: #FFF8EC;
+            --kitchen-check: #FDE7D6;
+            --kitchen-strawberry: #F6A6C1;
+            --kitchen-mint: #CBEAD8;
+            --kitchen-cocoa: #5B3E38;
+            --kitchen-muted: #9A776E;
         }
 
         body {
             font-family: 'Noto Sans Thai', 'Nunito', sans-serif;
-            color: var(--ink-main);
-            background-color: #FFF2F7;
+            color: var(--kitchen-cocoa);
+            background-color: #FFF5EB;
             background-image:
-                radial-gradient(circle at 15% 10%, rgba(255, 255, 255, 0.95) 0%, transparent 40%),
-                radial-gradient(circle at 86% 22%, rgba(255, 198, 222, 0.65) 0%, transparent 42%),
-                radial-gradient(circle at 12% 58%, rgba(255, 210, 228, 0.58) 0%, transparent 44%),
-                radial-gradient(circle at 88% 76%, rgba(255, 255, 255, 0.85) 0%, transparent 42%),
-                linear-gradient(180deg, #FFEBF3 0%, #FDE0EC 48%, #F6C1D7 100%);
+                linear-gradient(45deg, rgba(250, 214, 194, 0.45) 25%, transparent 25%),
+                linear-gradient(-45deg, rgba(250, 214, 194, 0.45) 25%, transparent 25%),
+                linear-gradient(45deg, transparent 75%, rgba(250, 214, 194, 0.45) 75%),
+                linear-gradient(-45deg, transparent 75%, rgba(250, 214, 194, 0.45) 75%);
+            background-size: 28px 28px;
+            background-position: 0 0, 0 14px, 14px -14px, -14px 0;
             min-height: 100vh;
             overflow-x: hidden;
             -webkit-tap-highlight-color: transparent;
         }
 
-        .font-display {
+        .font-editorial {
             font-family: 'Fredoka', 'Nunito', 'Noto Sans Thai', sans-serif;
         }
 
-        .hero-milk-sky {
-            background:
-                radial-gradient(circle at 22% 24%, rgba(255, 255, 255, 0.9) 0%, transparent 50%),
-                radial-gradient(circle at 82% 76%, rgba(255, 194, 220, 0.55) 0%, transparent 50%),
-                linear-gradient(135deg, #F8C4DB 0%, #FDE3EE 55%, #FFF9FB 100%);
-        }
-
-        .hero-ticket-card {
-            background: linear-gradient(180deg, #FFFDFD 0%, #FFF5F9 100%);
+        .kitchen-shell {
+            background: linear-gradient(180deg, #FFFDF9 0%, #FFF7EE 60%, #FDEEE2 100%);
             border: 3px solid #FFFFFF;
             box-shadow:
-                0 16px 32px -12px rgba(206, 118, 158, 0.28),
-                0 6px 16px -4px rgba(255, 174, 208, 0.28),
-                inset 0 0 0 1.5px #FFE2EE;
-            transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.28s ease;
+                0 22px 48px -14px rgba(145, 96, 82, 0.24),
+                0 6px 18px -6px rgba(246, 166, 193, 0.28),
+                inset 0 1px 0 rgba(255, 255, 255, 0.95);
         }
 
-        .hero-ticket-card:hover {
-            transform: translateY(-2px);
-            box-shadow:
-                0 20px 38px -12px rgba(202, 108, 150, 0.42),
-                0 8px 20px -4px rgba(255, 162, 202, 0.45),
-                inset 0 0 0 1.5px #FFD4E6;
+        .kitchen-awning {
+            background: repeating-linear-gradient(
+                90deg,
+                #FAD0DF 0px,
+                #FAD0DF 24px,
+                #FFF9F3 24px,
+                #FFF9F3 48px
+            );
+            border-bottom: 2px solid #F7DFD2;
+            position: relative;
         }
 
-        .png-ready-slot {
-            background: transparent;
-            border: none;
+        .kitchen-awning::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: -9px;
+            height: 9px;
+            background: radial-gradient(circle at 12px 0, #FAD0DF 10px, transparent 11px),
+                        radial-gradient(circle at 36px 0, #FFF9F3 10px, transparent 11px);
+            background-size: 48px 18px;
+            pointer-events: none;
         }
 
-        .cute-panel {
-            background: linear-gradient(180deg, #FFFDFC 0%, #FFF6F9 72%, #FFEBF2 100%);
-            border: 3px solid #FFFFFF;
-            box-shadow:
-                0 12px 26px -10px rgba(212, 126, 162, 0.22),
-                0 4px 12px -4px rgba(255, 178, 210, 0.26),
-                inset 0 1px 0 rgba(255, 255, 255, 0.9);
-            transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s ease, border-color 0.25s ease;
+        .recipe-card {
+            background: linear-gradient(180deg, #FFFFFF 0%, #FFF9F3 100%);
+            border: 2.5px solid #F7E2D4;
+            box-shadow: 0 5px 0 #F3D6C6, 0 12px 22px -12px rgba(122, 82, 72, 0.24);
+            transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), border-color 0.22s ease, box-shadow 0.22s ease;
         }
 
-        .cute-panel:hover {
+        .recipe-card:hover {
             transform: translateY(-3px);
-            border-color: #FFFFFF;
-            box-shadow:
-                0 16px 32px -10px rgba(206, 114, 152, 0.36),
-                0 8px 18px -4px rgba(255, 164, 202, 0.42);
+            border-color: #F3B3C8;
+            box-shadow: 0 7px 0 #F2C3D4, 0 16px 26px -12px rgba(224, 122, 166, 0.32);
         }
 
-        .cute-pill-btn {
-            background: linear-gradient(180deg, #FFFFFF 0%, #FFF7FA 100%);
-            border: 2.5px solid #FFE4EE;
-            box-shadow: 0 8px 18px -10px rgba(202, 120, 156, 0.24);
-            transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.22s ease, border-color 0.22s ease;
+        .recipe-card:active {
+            transform: translateY(2px);
+            box-shadow: 0 2px 0 #F3D6C6;
         }
 
-        .cute-pill-btn:hover {
-            transform: translateY(-3px);
-            border-color: #FFC0D8;
-            box-shadow: 0 14px 24px -10px rgba(244, 148, 188, 0.45);
-        }
-
-        .cute-pill-btn:active {
-            transform: scale(0.98);
-        }
-
-        .sticker-badge {
-            background: rgba(255, 255, 255, 0.96);
-            color: #9C5A79;
-            border: 2px solid #FFFFFF;
-            box-shadow: 0 8px 18px -8px rgba(206, 134, 166, 0.24);
-            transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
-        }
-
-        .sticker-badge:hover {
-            transform: translateY(-2px) rotate(-1deg);
-        }
-
-        .signature-logo-card {
+        .kitchen-oven-dome {
+            border-radius: 140px 140px 34px 34px / 96px 96px 34px 34px;
             background:
-                radial-gradient(circle at 22% 18%, rgba(255, 255, 255, 0.92) 0%, transparent 52%),
-                linear-gradient(155deg, #FFFFFF 0%, #FFF3F8 58%, #FFE2EE 100%);
+                radial-gradient(circle at 50% 18%, rgba(255, 255, 255, 0.98) 0%, transparent 56%),
+                linear-gradient(175deg, #FFE8F1 0%, #FFF7EE 55%, #E7F6ED 100%);
             border: 3px solid #FFFFFF;
             box-shadow:
-                0 16px 34px -10px rgba(214, 118, 160, 0.28),
-                0 6px 14px -4px rgba(255, 176, 210, 0.3),
-                inset 0 0 0 2px #FFE4EF;
-            transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s ease;
+                0 6px 0 #F4C8D8,
+                0 16px 30px -12px rgba(168, 104, 118, 0.28),
+                inset 0 0 0 2px #F6B9CE;
+            transition: background 0.3s ease, box-shadow 0.3s ease;
         }
 
-        .signature-logo-card:hover {
-            transform: translateY(-3px) rotate(0.6deg);
+        .kitchen-oven-dome.theme-matcha {
+            background:
+                radial-gradient(circle at 50% 18%, rgba(255, 255, 255, 0.98) 0%, transparent 56%),
+                linear-gradient(175deg, #E3F5EA 0%, #FFF9EE 58%, #DAF0E3 100%);
             box-shadow:
-                0 20px 38px -10px rgba(208, 108, 152, 0.44),
-                0 8px 18px -4px rgba(255, 164, 204, 0.48),
-                inset 0 0 0 2px #FFD5E6;
+                0 6px 0 #C1E0CE,
+                0 16px 30px -12px rgba(86, 138, 108, 0.26),
+                inset 0 0 0 2px #97C9AB;
         }
 
-        .logo-ribbon-tag {
-            background: linear-gradient(135deg, #FFFDFD 0%, #FFEBF3 100%);
-            color: #B85E88;
+        .kitchen-oven-dome.theme-butter {
+            background:
+                radial-gradient(circle at 50% 18%, rgba(255, 255, 255, 0.98) 0%, transparent 56%),
+                linear-gradient(175deg, #FFF1D2 0%, #FFF9EF 58%, #FCE5C2 100%);
+            box-shadow:
+                0 6px 0 #EED1A2,
+                0 16px 30px -12px rgba(168, 124, 68, 0.26),
+                inset 0 0 0 2px #E5B672;
+        }
+
+        .cat-plate-logo {
+            border-radius: 9999px;
+            background: radial-gradient(circle at 30% 25%, #FFFFFF 0%, #FFF7FA 72%, #FFE8F1 100%);
+            border: 3px solid #FFFFFF;
+            box-shadow:
+                0 5px 0 #F2B5CB,
+                0 12px 22px -8px rgba(184, 78, 120, 0.34),
+                inset 0 0 0 2px #F7C2D5;
+        }
+
+        .kitchen-counter-arch {
+            border-radius: 38px 38px 24px 24px;
+            background: linear-gradient(180deg, #FFFFFF 0%, #FFF8F1 100%);
+            border: 2.5px solid #F6DFD0;
+            box-shadow: 0 5px 0 #F1D3C2, 0 12px 24px -12px rgba(122, 82, 72, 0.24);
+        }
+
+        @keyframes kitchenFloat {
+            0%, 100% { transform: translateY(0px) rotate(-3deg); }
+            50% { transform: translateY(-5px) rotate(3deg); }
+        }
+
+        @keyframes kitchenBounce {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.06); }
+        }
+
+        @keyframes marqueeTicker {
+            0% { transform: translateX(0%); }
+            100% { transform: translateX(-50%); }
+        }
+
+        .kitchen-float {
+            animation: kitchenFloat 4.2s ease-in-out infinite;
+        }
+
+        .kitchen-bounce {
+            animation: kitchenBounce 3s ease-in-out infinite;
+        }
+
+        .ticker-track {
+            display: flex;
+            width: max-content;
+            animation: marqueeTicker 18s linear infinite;
+        }
+
+        .ticker-track:hover {
+            animation-play-state: paused;
+        }
+
+        .kitchen-cta {
+            background: linear-gradient(180deg, #F69BB9 0%, #E4769E 100%);
+            color: #FFFFFF;
             border: 2px solid #FFFFFF;
-            box-shadow: 0 8px 18px -8px rgba(204, 116, 156, 0.26);
+            box-shadow: 0 4px 0 #C95B84, 0 8px 18px -8px rgba(214, 102, 146, 0.45);
+            transition: transform 0.2s ease, filter 0.2s ease, box-shadow 0.2s ease;
         }
 
-        .mini-player-card {
-            background: linear-gradient(180deg, #FFFDFC 0%, #FFF5F9 72%, #FFEBF2 100%);
-            color: #6D536E;
-            border: 3px solid #FFFFFF;
-            box-shadow:
-                0 12px 26px -10px rgba(212, 126, 162, 0.22),
-                0 4px 12px -4px rgba(255, 178, 210, 0.26),
-                inset 0 1px 0 rgba(255, 255, 255, 0.9);
+        .kitchen-cta:hover {
+            filter: brightness(1.03);
+            transform: translateY(-1px);
         }
 
-        .mini-player-cover {
-            background: linear-gradient(145deg, #FFF6FA 0%, #FFE6F0 100%);
-            border: 2.5px solid #FFFFFF;
-            box-shadow: 0 8px 16px -8px rgba(206, 118, 158, 0.32);
+        .kitchen-cta:active {
+            transform: translateY(2px);
+            box-shadow: 0 1px 0 #C95B84;
         }
 
-        .mini-player-subbtn {
-            width: 26px;
-            height: 26px;
-            border-radius: 999px;
-            background: linear-gradient(180deg, #FFFFFF 0%, #FFF7FA 100%);
-            border: 2px solid #FFE4EE;
-            color: #9C5A79;
-            box-shadow: 0 4px 10px -6px rgba(202, 120, 156, 0.32);
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 10px;
-            line-height: 1;
-            transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), border-color 0.2s ease, color 0.2s ease, background-color 0.2s ease;
+        .kitchen-input {
+            background-color: #FFFDFB;
+            color: #5B3E38;
+            border: 2px solid #F2D8C9;
         }
 
-        .mini-player-subbtn:hover {
-            transform: translateY(-2px);
-            border-color: #FFC0D8;
-            color: #E06897;
+        .kitchen-input:focus {
+            outline: none;
+            border-color: #EB89AE;
         }
 
-        .mini-player-subbtn.is-active {
-            background: #FFEAF2;
-            border-color: #F4A7C6;
-            color: #E06897;
+        .kitchen-input::placeholder {
+            color: #B4968E;
         }
 
-        .mini-player-playbtn {
-            background: linear-gradient(180deg, #F694B9 0%, #E86D9C 100%);
-            border: 2.5px solid #FFFFFF;
-            box-shadow:
-                0 8px 16px -6px rgba(214, 102, 146, 0.45),
-                inset 0 1px 0 rgba(255, 255, 255, 0.5);
-            transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.22s ease;
-        }
-
-        .mini-player-playbtn:hover {
-            transform: translateY(-2px) scale(1.04);
-            box-shadow:
-                0 10px 20px -6px rgba(214, 102, 146, 0.52),
-                inset 0 1px 0 rgba(255, 255, 255, 0.6);
-        }
-
-        .mini-player-playbtn:active {
-            transform: scale(0.97);
-        }
-
-        .mini-player-slider {
+        .audio-scrub {
             -webkit-appearance: none;
             appearance: none;
-            height: 4px;
+            height: 5px;
             border-radius: 999px;
-            background: #F9CEE0;
+            background: #F6D8DF;
             outline: none;
             cursor: pointer;
         }
 
-        .mini-player-slider::-webkit-slider-thumb {
+        .audio-scrub::-webkit-slider-thumb {
             -webkit-appearance: none;
             appearance: none;
-            width: 12px;
-            height: 12px;
+            width: 13px;
+            height: 13px;
             border-radius: 999px;
-            background: #FFFFFF;
-            border: 2.5px solid #E86D9C;
-            box-shadow: 0 3px 8px rgba(206, 118, 158, 0.35);
-            cursor: pointer;
-            transition: transform 0.15s ease;
-        }
-
-        .mini-player-slider::-webkit-slider-thumb:hover {
-            transform: scale(1.12);
-        }
-
-        .mini-player-slider::-moz-range-thumb {
-            width: 12px;
-            height: 12px;
-            border-radius: 999px;
-            background: #FFFFFF;
-            border: 2.5px solid #E86D9C;
-            box-shadow: 0 3px 8px rgba(206, 118, 158, 0.35);
+            background: #E4769E;
+            border: 2px solid #FFFFFF;
             cursor: pointer;
         }
 
-        @keyframes floatCloud {
-            0%, 100% { transform: translateY(0px); }
-            50% { transform: translateY(-6px); }
-        }
-
-        @keyframes floatCloudSlow {
-            0%, 100% { transform: translateY(0px) translateX(0px); }
-            50% { transform: translateY(-5px) translateX(4px); }
-        }
-
-        @keyframes twinkleStar {
-            0%, 100% { opacity: 0.45; transform: scale(0.92); }
-            50% { opacity: 1; transform: scale(1.15); }
-        }
-
-        .cloud-float {
-            animation: floatCloud 4.8s ease-in-out infinite;
-        }
-
-        .cloud-float-slow {
-            animation: floatCloudSlow 6.5s ease-in-out infinite;
-        }
-
-        .twinkle {
-            animation: twinkleStar 3.2s ease-in-out infinite;
-        }
-
-        .twinkle-delay {
-            animation: twinkleStar 3.8s ease-in-out 1.4s infinite;
-        }
-
-        .mobile-shell-bg {
-            background:
-                radial-gradient(circle at 50% 0%, rgba(255, 255, 255, 0.92) 0%, rgba(255, 244, 249, 0.92) 48%, rgba(255, 253, 252, 0.97) 100%);
-            border: 3px solid rgba(255, 255, 255, 0.95);
-            box-shadow:
-                0 20px 50px -12px rgba(196, 114, 152, 0.22),
-                0 4px 16px -4px rgba(255, 182, 214, 0.25),
-                inset 0 2px 0 rgba(255, 255, 255, 0.9);
+        .audio-scrub::-moz-range-thumb {
+            width: 13px;
+            height: 13px;
+            border-radius: 999px;
+            background: #E4769E;
+            border: 2px solid #FFFFFF;
+            cursor: pointer;
         }
 
         .modal-card {
             max-width: 100%;
             box-sizing: border-box;
+            background: linear-gradient(180deg, #FFFDF9 0%, #FFF5EC 100%);
+            color: #5B3E38;
+            border: 3px solid #FFFFFF;
         }
 
         .modal-backdrop {
@@ -294,276 +249,241 @@
         }
 
         ::-webkit-scrollbar {
-            width: 8px;
-            height: 8px;
+            width: 6px;
+            height: 6px;
         }
         ::-webkit-scrollbar-track {
-            background: #FFF3F7;
+            background: #FFF3E8;
             border-radius: 999px;
         }
         ::-webkit-scrollbar-thumb {
-            background: #F4BCD4;
+            background: #F0B6CA;
             border-radius: 999px;
-        }
-        ::-webkit-scrollbar-thumb:hover {
-            background: #EA9EC0;
         }
     </style>
 </head>
-<body class="antialiased selection:bg-pink-200 selection:text-[#593E4D] relative">
-    <!-- Decorative Cute Background Layer -->
-    <div class="fixed inset-0 pointer-events-none overflow-hidden z-0" aria-hidden="true">
-        <div class="absolute -top-12 -left-12 w-56 h-56 rounded-full bg-white/60 blur-2xl"></div>
-        <div class="absolute top-1/3 -right-16 w-64 h-64 rounded-full bg-[#FFD2E5]/55 blur-2xl"></div>
-        <div class="absolute bottom-16 -left-16 w-60 h-60 rounded-full bg-white/50 blur-2xl"></div>
-
-        <svg class="cloud-float absolute top-14 -left-6 w-36 h-16 text-white/75" viewBox="0 0 180 70" fill="currentColor">
-            <path d="M24 62h132a18 18 0 0 0 2-35.8A26 26 0 0 0 112 18a28 28 0 0 0-52 4A20 20 0 0 0 24 62z"/>
-        </svg>
-        <svg class="cloud-float-slow absolute top-44 -right-8 w-40 h-16 text-white/70" viewBox="0 0 180 70" fill="currentColor">
-            <path d="M24 62h132a18 18 0 0 0 2-35.8A26 26 0 0 0 112 18a28 28 0 0 0-52 4A20 20 0 0 0 24 62z"/>
-        </svg>
-        <svg class="cloud-float absolute top-[56%] -left-10 w-44 h-16 text-white/65" viewBox="0 0 180 70" fill="currentColor">
-            <path d="M24 62h132a18 18 0 0 0 2-35.8A26 26 0 0 0 112 18a28 28 0 0 0-52 4A20 20 0 0 0 24 62z"/>
-        </svg>
-        <svg class="cloud-float-slow absolute bottom-24 -right-6 w-36 h-16 text-white/75" viewBox="0 0 180 70" fill="currentColor">
-            <path d="M24 62h132a18 18 0 0 0 2-35.8A26 26 0 0 0 112 18a28 28 0 0 0-52 4A20 20 0 0 0 24 62z"/>
-        </svg>
-
-        <span class="twinkle absolute top-10 left-[14%] text-white text-lg">✦</span>
-        <span class="twinkle-delay absolute top-28 right-[16%] text-amber-200 text-base">✦</span>
-        <span class="twinkle absolute top-[38%] left-[7%] text-pink-300/80 text-sm">♡</span>
-        <span class="twinkle-delay absolute top-[48%] right-[8%] text-white text-lg">✦</span>
-        <span class="twinkle absolute top-[68%] left-[11%] text-pink-300/75 text-base">🐾</span>
-        <span class="twinkle-delay absolute top-[78%] right-[12%] text-pink-300/80 text-sm">♡</span>
-        <span class="twinkle absolute bottom-28 left-[18%] text-white text-base">✦</span>
-
-        <svg class="absolute bottom-0 left-0 w-full h-14 text-white/75" viewBox="0 0 1200 100" preserveAspectRatio="none" fill="currentColor">
-            <path d="M0,58 C75,18 165,18 240,58 C315,15 405,15 480,58 C555,18 645,18 720,58 C795,15 885,15 960,58 C1035,18 1125,18 1200,58 L1200,100 L0,100 Z"></path>
-        </svg>
+<body class="antialiased selection:bg-[#FAD0DF] selection:text-[#5B3E38] relative">
+    <!-- Floating Cute Kitchen Doodles -->
+    <div class="fixed inset-0 pointer-events-none overflow-hidden z-0 select-none" aria-hidden="true">
+        <span class="kitchen-float absolute top-10 left-[8%] text-2xl opacity-75">🥐</span>
+        <span class="kitchen-float absolute top-28 right-[10%] text-2xl opacity-75" style="animation-delay: 1.1s;">🍓</span>
+        <span class="kitchen-float absolute top-[54%] left-[6%] text-2xl opacity-70" style="animation-delay: 2.2s;">🧁</span>
+        <span class="kitchen-float absolute bottom-20 right-[9%] text-2xl opacity-75" style="animation-delay: 1.6s;">🥞</span>
     </div>
 
-    <div class="relative z-10 w-full min-h-screen sm:py-4 flex justify-center">
-        <main class="mobile-shell-bg relative w-full max-w-[430px] min-h-screen sm:min-h-[calc(100vh-2rem)] sm:rounded-[38px] px-4 pt-4 pb-8 overflow-hidden backdrop-blur-md">
-            <div class="absolute inset-0 pointer-events-none overflow-hidden z-0" aria-hidden="true">
-                <div class="absolute -top-10 right-2 w-40 h-40 rounded-full bg-[#FFD8E8]/45 blur-2xl"></div>
-                <div class="absolute top-1/2 -left-10 w-44 h-44 rounded-full bg-white/70 blur-2xl"></div>
-                <div class="absolute bottom-12 right-0 w-44 h-44 rounded-full bg-[#FFD4E6]/45 blur-2xl"></div>
-                <span class="twinkle absolute top-24 left-5 text-pink-300/70 text-xs">✦</span>
-                <span class="twinkle-delay absolute top-44 right-6 text-pink-300/70 text-xs">♡</span>
-                <span class="twinkle absolute bottom-32 left-6 text-pink-300/65 text-xs">🐾</span>
+    <!-- Cute Kitchen Layout (เค้าโครงสไตล์ครัวน่ารัก โลโก้เปิด/ปิดได้ & การ์ดโชว์โลโก้ปรับเปลี่ยนได้) -->
+    <div class="relative z-10 w-full min-h-screen sm:py-5 flex justify-center">
+        <main class="kitchen-shell w-full max-w-[430px] min-h-screen sm:min-h-[calc(100vh-2.5rem)] sm:rounded-[34px] overflow-hidden flex flex-col">
+
+            <!-- 1. Cafe Kitchen Awning & Admin Bar -->
+            <div class="kitchen-awning px-4 pt-2.5 pb-3.5 flex items-center justify-between gap-2">
+                <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/95 border border-[#F5D6C7] text-[11px] font-bold text-[#7A4E44] shadow-2xs">
+                    <span class="kitchen-bounce inline-block">🥣</span>
+                    <span id="profileRibbonText">WELCOME TO OUR STORE</span>
+                </div>
+                <button
+                    type="button"
+                    onclick="openAdminEntry()"
+                    class="px-3 py-1 rounded-full bg-white/95 hover:bg-white border border-[#F2B8CC] text-xs font-bold text-[#B84E78] inline-flex items-center gap-1 cursor-pointer transition shadow-2xs active:scale-95"
+                >
+                    <span>🧁</span>
+                    <span>Admin</span>
+                </button>
             </div>
 
-            <div class="relative z-10">
-                <!-- Top Admin Button -->
-                <div class="flex items-center justify-end gap-2 mb-3">
-                    <button
-                        type="button"
-                        onclick="openAdminEntry()"
-                        class="sticker-badge px-3 py-1.5 rounded-full inline-flex items-center gap-1 text-xs font-bold text-[#9C5A79] hover:text-[#D46293] cursor-pointer shrink-0"
-                    >
-                        <span>🐾</span>
-                        <span>Admin</span>
-                    </button>
+            <div class="px-4 pt-4 pb-8 flex flex-col gap-3.5 flex-1">
+                <!-- Cute Kitchen Marquee Strip -->
+                <div class="overflow-hidden rounded-full bg-white/90 border border-[#F3D8C8] py-1 px-2 text-[10px] font-bold text-[#9E476C]">
+                    <div class="ticker-track gap-6">
+                        <span>🍰 OPEN FOR COMMISSION</span>
+                        <span>✦ ป้ายร้าน / ชีตตัวละคร / เว็บไซต์น่ารัก</span>
+                        <span>🍓 งานเนี๊ยบ ส่งตรงเวลา</span>
+                        <span>🧁 กดดูตัวอย่างงานหรือส่งบรีฟได้เลย</span>
+                        <span>🍰 OPEN FOR COMMISSION</span>
+                        <span>✦ ป้ายร้าน / ชีตตัวละคร / เว็บไซต์น่ารัก</span>
+                        <span>🍓 งานเนี๊ยบ ส่งตรงเวลา</span>
+                        <span>🧁 กดดูตัวอย่างงานหรือส่งบรีฟได้เลย</span>
+                    </div>
                 </div>
 
-                <!-- Hidden Audio Engine Host (Required for YouTube Audio Stream) -->
-                <div id="musicPlayerHost" class="sr-only" aria-hidden="true"></div>
+                <!-- 2. Signature Cat-Ear Kitchen Dome & Circular Plate Logo (ไม่ใช้การ์ดสี่เหลี่ยม & เปิด/ปิดโลโก้ได้) -->
+                <header id="logoShowcaseSection" class="kitchen-oven-dome pt-5 pb-4 px-4 relative overflow-visible mt-2 text-center">
+                    <!-- หูแมวเชฟด้านบนซุ้มครัว -->
+                    <svg class="absolute -top-4 left-1/2 -translate-x-1/2 w-32 h-8 text-[#FFE4EE] drop-shadow-xs pointer-events-none" viewBox="0 0 140 36" fill="currentColor" aria-hidden="true">
+                        <path d="M12 34 L22 4 L48 24 Q70 20 92 24 L118 4 L128 34 Z" stroke="#FFFFFF" stroke-width="3" stroke-linejoin="round"/>
+                    </svg>
 
-                <!-- Center Signature Logo Card -->
-                <header class="flex flex-col items-center text-center mb-4 relative">
-                    <div class="relative w-full max-w-[310px] pt-3 pb-2 flex flex-col items-center justify-center mb-2">
-                        <div class="logo-ribbon-tag relative z-20 -mb-3 px-4 py-1 rounded-full inline-flex items-center gap-1.5 text-[10px] font-bold tracking-[0.18em] text-[#B85E88]">
+                    <div class="relative z-10 flex flex-col items-center">
+                        <div class="inline-flex items-center gap-1 px-3 py-0.5 rounded-full bg-white/95 border border-[#F5CBD9] text-[10px] font-bold text-[#C25984] shadow-2xs mb-2">
                             <span>✦</span>
-                            <span id="profileRibbonText">WELCOME TO OUR STORE</span>
+                            <span id="logoCardBadgeText">SIGNATURE BAKERY ATELIER</span>
                             <span>✦</span>
                         </div>
 
-                        <div class="signature-logo-card relative z-10 w-44 h-36 rounded-[44px_24px_48px_28px] px-5 pt-5 pb-4 flex flex-col items-center justify-center overflow-visible">
-                            <svg class="absolute -top-3 left-6 w-9 h-6 text-white drop-shadow-xs pointer-events-none" viewBox="0 0 80 50" fill="currentColor">
-                                <path d="M10 42 L16 8 L34 26 Q40 24 46 26 L64 8 L70 42 Q40 48 10 42 Z"/>
-                            </svg>
-                            <span class="absolute -top-2 right-5 text-amber-300 text-xs select-none pointer-events-none twinkle">✦</span>
-                            <span class="absolute bottom-2 left-3 text-pink-300 text-xs select-none pointer-events-none twinkle-delay">♡</span>
-                            <span class="absolute -bottom-1.5 right-6 text-pink-300/90 text-sm select-none pointer-events-none">🐾</span>
-
-                            <div class="w-full h-full rounded-[34px_16px_38px_20px] border border-dashed border-[#F7C6DA] flex flex-col items-center justify-center px-2">
-                                <span id="profileLogoName" class="font-serif italic font-bold text-2xl text-[#A85A7E] leading-none tracking-tight">
+                        <!-- โลโก้ทรงกลมจานขนมหวาน (เปิด/ปิดได้จากแอดมิน) -->
+                        <div id="logoStructureBox" class="cat-plate-logo w-24 h-24 mb-2.5 flex flex-col items-center justify-center text-center p-2 select-none overflow-hidden relative">
+                            <img id="logoCardCustomImage" src="" alt="Logo Showcase" class="hidden w-full h-full object-contain rounded-full">
+                            <div id="logoCardDefaultBadge" class="w-full h-full rounded-full border border-dashed border-[#F3B3C8] flex flex-col items-center justify-center leading-tight px-1">
+                                <span class="text-xs mb-0.5 kitchen-bounce">🐱</span>
+                                <span id="profileLogoName" class="font-editorial font-bold text-base text-[#B84E78] truncate max-w-full">
                                     JaoMeow
                                 </span>
-                                <div class="mt-1.5 flex items-center gap-1.5">
-                                    <span class="h-[1.5px] w-4 rounded-full bg-[#F4B6CE]"></span>
-                                    <span id="profileLogoSub" class="text-[10px] tracking-[0.26em] font-extrabold text-[#C97B9E]">STORE</span>
-                                    <span class="h-[1.5px] w-4 rounded-full bg-[#F4B6CE]"></span>
-                                </div>
+                                <span id="profileLogoSub" class="text-[8px] font-extrabold tracking-[0.22em] text-[#9A776E] uppercase truncate max-w-full">
+                                    STORE
+                                </span>
                             </div>
                         </div>
-                    </div>
 
-                    <h1 id="profileStoreTitle" class="font-serif italic font-bold text-2xl text-[#E986B1] drop-shadow-[0_1px_0_#FFFFFF] tracking-wide">
-                        JaoMeowStore
-                    </h1>
-                    <div class="mt-1.5 inline-flex items-center gap-1.5 px-4 py-1 rounded-full bg-white/95 border border-white shadow-2xs text-[11px] font-semibold text-[#A56A84]">
-                        <span class="text-pink-400">❀</span>
-                        <span id="profileTaglineText">งานป้าย | sheet | website</span>
-                        <span class="text-pink-400">❀</span>
+                        <h1 id="profileStoreTitle" class="font-editorial font-bold text-2xl text-[#5B3E38] leading-tight">
+                            JaoMeowStore
+                        </h1>
+                        <div class="mt-1 inline-flex items-center gap-1.5 px-3.5 py-0.5 rounded-full bg-white/95 border border-[#F4D5C7] text-xs font-bold text-[#B84E78]">
+                            <span>🍓</span>
+                            <span id="profileTaglineText">งานป้าย | sheet | website</span>
+                            <span>🍓</span>
+                        </div>
+                        <p id="logoCardNoteText" class="mt-1.5 text-[11px] text-[#8B6B63]">
+                            โต๊ะทำคอมมิชชันสไตล์ครัวน่ารัก
+                        </p>
                     </div>
                 </header>
 
-                <!-- Signature Asymmetric Showcase Banner -->
-                <section class="hero-ticket-card relative rounded-[34px_16px_38px_22px] p-3.5 mb-4 overflow-visible">
-                    <div class="flex items-center justify-between gap-2 mb-2.5 px-1">
-                        <span class="inline-flex items-center gap-1 px-3 py-0.5 rounded-full bg-[#FFF0F6] border border-pink-100 text-[10px] font-bold tracking-wider text-[#B85E88]">
-                            <span>✿</span>
-                            <span>FEATURED SHOWCASE</span>
-                        </span>
+                <!-- 3. Arched Kitchen Counter Showcase (ซุ้มเคาน์เตอร์โชว์เคสหลัก) -->
+                <section class="kitchen-counter-arch p-3.5 space-y-2.5">
+                    <div class="flex items-center justify-between text-[10px] font-bold uppercase tracking-wider text-[#9A776E] px-1">
+                        <span class="text-[#C25984]">🥞 Special Kitchen Counter</span>
+                        <span class="px-2.5 py-0.5 rounded-full bg-[#E8F7EE] text-[#457D60] border border-[#C3E5D1]">OPEN</span>
                     </div>
 
-                    <div class="hero-milk-sky relative rounded-[26px_12px_30px_18px] p-3.5 border-2 border-white overflow-hidden">
-                        <span class="twinkle absolute right-24 top-2.5 text-white text-xs pointer-events-none">✦</span>
-                        <span class="twinkle-delay absolute right-8 bottom-3 text-pink-400/75 text-xs pointer-events-none">♡</span>
-
-                        <div class="relative z-10 grid grid-cols-12 gap-2.5 items-center">
-                            <div class="col-span-6">
-                                <div id="heroPngContainer" class="png-ready-slot relative w-full min-h-[124px] flex flex-col items-center justify-center p-0.5 text-center overflow-visible">
-                                    <img id="heroPngImage" src="" alt="JaoMeowStore PNG Artwork" class="hidden w-full h-32 sm:h-36 object-contain scale-105 drop-shadow-[0_8px_14px_rgba(196,108,148,0.3)]">
-                                    <div id="heroPngPlaceholder" class="flex flex-col items-center justify-center gap-1">
-                                        <span class="w-8 h-8 rounded-2xl bg-white/90 border border-pink-200 flex items-center justify-center text-sm shadow-2xs">🐱</span>
-                                        <span class="text-[10px] font-bold text-[#A85A7E] leading-tight">พื้นที่วาง PNG</span>
-                                        <span class="text-[9px] text-[#B87C97]">อัปเดตได้ใน Admin</span>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <div class="col-span-6 flex flex-col items-end text-right pr-0.5 min-w-0 space-y-1.5">
-                                <div class="max-w-full inline-flex items-center gap-1 bg-white/95 px-2.5 py-1 rounded-2xl rounded-br-xs border-2 border-white shadow-xs">
-                                    <span class="text-[11px] text-[#D97CA6] shrink-0">🐾</span>
-                                    <span id="showcaseBrandText" class="font-serif italic font-bold text-sm text-[#E07AA8] leading-none truncate">JaoMeowStore</span>
-                                    <span class="text-[11px] text-pink-400 shrink-0">☆</span>
-                                </div>
-                                <div class="space-y-0.5">
-                                    <p id="showcaseLine1Text" class="text-[11px] font-bold text-[#955270] leading-snug">
-                                        งานป้าย / sheet / website
-                                    </p>
-                                    <p id="showcaseLine2Text" class="text-[10px] font-medium text-[#AC6886] leading-snug">
-                                        custom commission &amp; set
-                                    </p>
-                                </div>
-                                <div class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-white/85 text-[10px] font-semibold text-[#B46B8C]">
-                                    <span id="showcaseBadgeIconText">♡</span>
-                                    <span id="showcaseBadgeText">รับทำตามบรีฟ</span>
+                    <div class="rounded-[28px_28px_18px_18px] bg-gradient-to-r from-[#FFF0F5] via-[#FFF8EE] to-[#ECF8F1] border border-[#F5DEC9] p-3 grid grid-cols-12 gap-3 items-center relative overflow-hidden">
+                        <div class="col-span-5">
+                            <div id="heroPngContainer" class="relative w-full h-24 flex items-center justify-center overflow-visible">
+                                <img id="heroPngImage" src="" alt="JaoMeowStore PNG Artwork" class="hidden w-full h-full object-contain scale-110 kitchen-float drop-shadow-[0_8px_14px_rgba(166,102,118,0.28)]">
+                                <div id="heroPngPlaceholder" class="flex flex-col items-center justify-center gap-1 text-center">
+                                    <span class="w-9 h-9 rounded-full bg-white border border-[#F3C5D6] flex items-center justify-center text-sm kitchen-bounce">🍰</span>
+                                    <span class="text-[10px] font-bold text-[#9E5272]">PNG Slot</span>
+                                    <span class="text-[9px] text-[#9A776E]">ตั้งค่าใน Admin</span>
                                 </div>
                             </div>
                         </div>
 
-                        <svg class="absolute bottom-0 left-0 w-full h-6 text-white/90 pointer-events-none" viewBox="0 0 1200 80" preserveAspectRatio="none" fill="currentColor">
-                            <path d="M0,45 C75,12 155,12 230,46 C305,12 395,12 470,48 C545,12 635,12 710,46 C785,12 875,12 950,48 C1025,14 1115,14 1200,45 L1200,80 L0,80 Z"></path>
-                        </svg>
+                        <div class="col-span-7 min-w-0 space-y-1">
+                            <div id="showcaseBrandText" class="font-editorial font-bold text-base text-[#5B3E38] leading-tight truncate">
+                                JaoMeowStore
+                            </div>
+                            <p id="showcaseLine1Text" class="text-xs font-bold text-[#B84E78] leading-snug">
+                                งานป้าย / sheet / website
+                            </p>
+                            <p id="showcaseLine2Text" class="text-[11px] text-[#8B6B63] leading-snug">
+                                custom commission &amp; set
+                            </p>
+                            <div class="pt-0.5">
+                                <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-white border border-[#F4C7D7] text-[10px] font-bold text-[#B84E78]">
+                                    <span id="showcaseBadgeIconText">♡</span>
+                                    <span id="showcaseBadgeText">รับทำตามบรีฟ</span>
+                                </span>
+                            </div>
+                        </div>
                     </div>
                 </section>
 
-                <!-- Side-by-Side Showcase Cards: EXAMPLE WORK & GROUP WORK -->
-                <section class="grid grid-cols-2 gap-3 mb-4">
+                <!-- 4. Twin Recipe Cloche Cards: ตัวอย่างงาน & ตัวอย่างกลุ่ม (ทรงโดมฝาชีขนม) -->
+                <section class="grid grid-cols-2 gap-3">
                     <button
                         type="button"
                         onclick="openModal('exampleModal')"
-                        class="cute-panel relative w-full rounded-[24px] py-6 px-3 text-center overflow-hidden cursor-pointer group flex flex-col justify-center items-center min-h-[156px]"
+                        class="recipe-card rounded-[42px_42px_20px_20px] pt-4 pb-3.5 px-3 text-center cursor-pointer flex flex-col items-center justify-between min-h-[126px]"
                     >
-                        <div class="space-y-1.5 relative z-10">
-                            <div class="font-serif italic font-bold text-base text-[#E68BB3] group-hover:text-pink-500 transition-colors leading-tight">
-                                EXAMPLE WORK
-                            </div>
-                            <div class="font-bold text-xs text-[#6D536E]">
-                                ตัวอย่างงานของทางร้าน
-                            </div>
-                            <div class="pt-1 text-[10px] text-[#9E8A96] leading-relaxed space-y-0.5">
-                                <div>don't use without permission</div>
-                                <div>ห้ามคัดลอก และแอบอ้างไปใช้งาน</div>
-                            </div>
+                        <span class="w-10 h-10 rounded-full bg-[#FFEAF1] border-2 border-white shadow-2xs flex items-center justify-center text-base">🧁</span>
+                        <div class="space-y-0.5 mt-1.5">
+                            <div class="font-bold text-sm text-[#5B3E38]">ตัวอย่างงาน</div>
+                            <div class="text-[11px] text-[#8B6B63] leading-snug">ป้าย ชีต และเว็บไซต์</div>
+                            <div class="text-[9px] text-[#B0928A]">ห้ามคัดลอกหรือแอบอ้าง</div>
                         </div>
-                        <svg class="absolute bottom-0 left-0 w-full h-6 text-white pointer-events-none" viewBox="0 0 1200 80" preserveAspectRatio="none" fill="currentColor">
-                            <path d="M0,45 C70,12 150,12 220,46 C290,12 380,12 450,48 C525,12 615,12 685,46 C760,12 850,12 920,48 C995,14 1085,14 1200,45 L1200,80 L0,80 Z"></path>
-                        </svg>
                     </button>
 
                     <button
                         type="button"
                         onclick="openModal('groupModal')"
-                        class="cute-panel relative w-full rounded-[24px] py-6 px-3 text-center overflow-hidden cursor-pointer group flex flex-col justify-center items-center min-h-[156px]"
+                        class="recipe-card rounded-[42px_42px_20px_20px] pt-4 pb-3.5 px-3 text-center cursor-pointer flex flex-col items-center justify-between min-h-[126px]"
                     >
-                        <div class="space-y-1.5 relative z-10">
-                            <div class="font-serif italic font-bold text-base text-[#E68BB3] group-hover:text-pink-500 transition-colors leading-tight">
-                                GROUP WORK
-                            </div>
-                            <div class="font-bold text-xs text-[#6D536E]">
-                                ตัวอย่างกลุ่มทั้งหมด
-                            </div>
-                            <div class="pt-1 text-[10px] text-[#9E8A96] leading-relaxed space-y-0.5">
-                                <div>รวมตัวอย่างงานกลุ่มและเซ็ตของทางร้าน</div>
-                                <div>ห้ามคัดลอก และแอบอ้างไปใช้งาน</div>
-                            </div>
-                        </div>
-                        <svg class="absolute bottom-0 left-0 w-full h-6 text-white pointer-events-none" viewBox="0 0 1200 80" preserveAspectRatio="none" fill="currentColor">
-                            <path d="M0,45 C70,12 150,12 220,46 C290,12 380,12 450,48 C525,12 615,12 685,46 C760,12 850,12 920,48 C995,14 1085,14 1200,45 L1200,80 L0,80 Z"></path>
-                        </svg>
-                    </button>
-                </section>
-
-                <!-- Four Menu Buttons in 2 Columns -->
-                <section class="grid grid-cols-2 gap-3 mb-4">
-                    <button type="button" onclick="openModal('queueModal')" class="cute-pill-btn w-full rounded-[22px] p-3.5 flex flex-col items-start justify-between gap-2.5 text-left cursor-pointer group min-h-[108px]">
-                        <div class="w-full flex items-center justify-between">
-                            <span class="w-9 h-9 rounded-2xl bg-[#FFEAF2] border border-pink-100 flex items-center justify-center text-base shrink-0">👛</span>
-                            <span class="text-[#C59BB0] group-hover:translate-x-0.5 transition-transform text-sm font-bold">›</span>
-                        </div>
-                        <div class="space-y-0.5">
-                            <div class="font-bold text-xs sm:text-sm text-[#5B4563]">เช็กคิว</div>
-                            <div class="text-[11px] text-[#9B8C9E] leading-snug">ดูคิวงานและสถานะงานของคุณ</div>
-                        </div>
-                    </button>
-
-                    <button type="button" onclick="openModal('tosModal')" class="cute-pill-btn w-full rounded-[22px] p-3.5 flex flex-col items-start justify-between gap-2.5 text-left cursor-pointer group min-h-[108px]">
-                        <div class="w-full flex items-center justify-between">
-                            <span class="w-9 h-9 rounded-2xl bg-[#FFEAF2] border border-pink-100 flex items-center justify-center text-base shrink-0">🧸</span>
-                            <span class="text-[#C59BB0] group-hover:translate-x-0.5 transition-transform text-sm font-bold">›</span>
-                        </div>
-                        <div class="space-y-0.5">
-                            <div class="font-bold text-xs sm:text-sm text-[#5B4563]">Terms of Service</div>
-                            <div class="text-[11px] text-[#9B8C9E] leading-snug">ข้อตกลงและเงื่อนไขสำหรับงานวาด</div>
-                        </div>
-                    </button>
-
-                    <button type="button" onclick="openModal('pricingModal')" class="cute-pill-btn w-full rounded-[22px] p-3.5 flex flex-col items-start justify-between gap-2.5 text-left cursor-pointer group min-h-[108px]">
-                        <div class="w-full flex items-center justify-between">
-                            <span class="w-9 h-9 rounded-2xl bg-[#FFEAF2] border border-pink-100 flex items-center justify-center text-base shrink-0">🐾</span>
-                            <span class="text-[#C59BB0] group-hover:translate-x-0.5 transition-transform text-sm font-bold">›</span>
-                        </div>
-                        <div class="space-y-0.5">
-                            <div class="font-bold text-xs sm:text-sm text-[#5B4563]">ราคางาน</div>
-                            <div class="text-[11px] text-[#9B8C9E] leading-snug">ดูเรทราคาและคำนวณราคาเบื้องต้น</div>
-                        </div>
-                    </button>
-
-                    <button type="button" onclick="openModal('briefModal')" class="cute-pill-btn w-full rounded-[22px] p-3.5 flex flex-col items-start justify-between gap-2.5 text-left cursor-pointer group min-h-[108px]">
-                        <div class="w-full flex items-center justify-between">
-                            <span class="w-9 h-9 rounded-2xl bg-[#FFEAF2] border border-pink-100 flex items-center justify-center text-base shrink-0">☁️</span>
-                            <span class="text-[#C59BB0] group-hover:translate-x-0.5 transition-transform text-sm font-bold">›</span>
-                        </div>
-                        <div class="space-y-0.5">
-                            <div class="font-bold text-xs sm:text-sm text-[#5B4563]">ส่งบรีฟงาน</div>
-                            <div class="text-[11px] text-[#9B8C9E] leading-snug">เลือกแบบและส่งรายละเอียดงาน</div>
+                        <span class="w-10 h-10 rounded-full bg-[#E8F7EE] border-2 border-white shadow-2xs flex items-center justify-center text-base">🫖</span>
+                        <div class="space-y-0.5 mt-1.5">
+                            <div class="font-bold text-sm text-[#5B3E38]">ตัวอย่างกลุ่ม</div>
+                            <div class="text-[11px] text-[#8B6B63] leading-snug">เซ็ตกลุ่มและผลงานรวม</div>
+                            <div class="text-[9px] text-[#B0928A]">ห้ามคัดลอกหรือแอบอ้าง</div>
                         </div>
                     </button>
                 </section>
 
-                <!-- Contact Channels Strip -->
-                <section aria-label="ช่องทางการติดต่อ" class="cute-panel w-full rounded-[22px] p-3 mb-4">
-                    <div class="flex items-center justify-between gap-2 mb-2 px-0.5">
-                        <span class="inline-flex items-center gap-1 text-[11px] font-bold text-[#7A4961]">
-                            <span>♡</span>
-                            <span>ช่องทางการติดต่อ</span>
-                        </span>
-                        <span class="text-[10px] text-[#A5788E]">ทักสอบถามได้เลย</span>
+                <!-- 5. Kitchen Order Board: เช็กคิว / ราคางาน / กฎการจ้างงาน / ส่งบรีฟงาน -->
+                <section class="recipe-card rounded-[24px] p-2.5 divide-y divide-[#F5E2D5]">
+                    <button
+                        type="button"
+                        onclick="openModal('queueModal')"
+                        class="w-full py-2.5 px-2.5 flex items-center justify-between gap-3 text-left cursor-pointer hover:bg-[#FFF6EE] rounded-xl transition"
+                    >
+                        <div class="flex items-center gap-2.5 min-w-0">
+                            <span class="text-base shrink-0">📝</span>
+                            <div class="min-w-0">
+                                <div class="font-bold text-sm text-[#5B3E38]">เช็กคิวงาน</div>
+                                <div class="text-[11px] text-[#8B6B63] truncate">ดูคิวปัจจุบันและคิวที่เปิดรับ</div>
+                            </div>
+                        </div>
+                        <span class="text-xs font-bold text-[#C25984] shrink-0">ดูคิว ›</span>
+                    </button>
+
+                    <button
+                        type="button"
+                        onclick="openModal('pricingModal')"
+                        class="w-full py-2.5 px-2.5 flex items-center justify-between gap-3 text-left cursor-pointer hover:bg-[#FFF6EE] rounded-xl transition"
+                    >
+                        <div class="flex items-center gap-2.5 min-w-0">
+                            <span class="text-base shrink-0">🍪</span>
+                            <div class="min-w-0">
+                                <div class="font-bold text-sm text-[#5B3E38]">ราคางาน</div>
+                                <div class="text-[11px] text-[#8B6B63] truncate">เรตราคาเริ่มต้นของแต่ละหมวด</div>
+                            </div>
+                        </div>
+                        <span class="text-xs font-bold text-[#C25984] shrink-0">ดูราคา ›</span>
+                    </button>
+
+                    <button
+                        type="button"
+                        onclick="openModal('tosModal')"
+                        class="w-full py-2.5 px-2.5 flex items-center justify-between gap-3 text-left cursor-pointer hover:bg-[#FFF6EE] rounded-xl transition"
+                    >
+                        <div class="flex items-center gap-2.5 min-w-0">
+                            <span class="text-base shrink-0">📖</span>
+                            <div class="min-w-0">
+                                <div class="font-bold text-sm text-[#5B3E38]">Terms of Service</div>
+                                <div class="text-[11px] text-[#8B6B63] truncate">ข้อตกลงและเงื่อนไขการจ้างงาน</div>
+                            </div>
+                        </div>
+                        <span class="text-xs font-bold text-[#C25984] shrink-0">อ่านกฎ ›</span>
+                    </button>
+
+                    <button
+                        type="button"
+                        onclick="openModal('briefModal')"
+                        class="w-full py-2.5 px-2.5 flex items-center justify-between gap-3 text-left cursor-pointer hover:bg-[#FFF6EE] rounded-xl transition"
+                    >
+                        <div class="flex items-center gap-2.5 min-w-0">
+                            <span class="text-base shrink-0">🍓</span>
+                            <div class="min-w-0">
+                                <div class="font-bold text-sm text-[#B84E78]">ส่งบรีฟงาน</div>
+                                <div class="text-[11px] text-[#8B6B63] truncate">กรอกรายละเอียดและคัดลอกบรีฟ</div>
+                            </div>
+                        </div>
+                        <span class="px-2.5 py-0.5 rounded-full bg-[#FFE8F0] text-[#B84E78] text-[11px] font-bold shrink-0">ส่งบรีฟ ›</span>
+                    </button>
+                </section>
+
+                <!-- 6. Contact Channels -->
+                <section aria-label="ช่องทางการติดต่อ" class="recipe-card rounded-[22px] p-3">
+                    <div class="flex items-center justify-between text-[11px] text-[#8B6B63] mb-2 px-0.5">
+                        <span class="font-bold text-[#5B3E38]">☕ ช่องทางการติดต่อ</span>
+                        <span>ทักสอบถามคิวได้เลย</span>
                     </div>
                     <div class="grid grid-cols-3 gap-2">
                         <a
@@ -571,70 +491,54 @@
                             href="https://facebook.com"
                             target="_blank"
                             rel="noopener noreferrer"
-                            class="cute-pill-btn rounded-2xl py-2 px-2.5 flex items-center justify-center gap-1.5 text-xs font-bold text-[#6B4257]"
+                            class="py-2 px-2 rounded-xl bg-[#FFF6EE] hover:bg-[#FFEBF2] border border-[#F3D8C8] text-center text-xs font-bold text-[#5B3E38] transition"
                         >
-                            <span>📘</span>
-                            <span>Facebook</span>
+                            Facebook
                         </a>
                         <a
                             id="contactLinkLine"
                             href="https://line.me"
                             target="_blank"
                             rel="noopener noreferrer"
-                            class="cute-pill-btn rounded-2xl py-2 px-2.5 flex items-center justify-center gap-1.5 text-xs font-bold text-[#6B4257]"
+                            class="py-2 px-2 rounded-xl bg-[#FFF6EE] hover:bg-[#FFEBF2] border border-[#F3D8C8] text-center text-xs font-bold text-[#5B3E38] transition"
                         >
-                            <span>💬</span>
-                            <span>Line</span>
+                            Line
                         </a>
                         <a
                             id="contactLinkIg"
                             href="https://instagram.com"
                             target="_blank"
                             rel="noopener noreferrer"
-                            class="cute-pill-btn rounded-2xl py-2 px-2.5 flex items-center justify-center gap-1.5 text-xs font-bold text-[#6B4257]"
+                            class="py-2 px-2 rounded-xl bg-[#FFF6EE] hover:bg-[#FFEBF2] border border-[#F3D8C8] text-center text-xs font-bold text-[#5B3E38] transition"
                         >
-                            <span>📷</span>
-                            <span>IG</span>
+                            IG
                         </a>
                     </div>
                 </section>
 
-                <!-- Mini Music Player Card -->
-                <div class="mini-player-card w-full rounded-[24px] p-3 mb-3 flex items-center gap-3">
-                    <div class="mini-player-cover relative w-12 h-12 rounded-2xl flex items-center justify-center text-base shrink-0 select-none">
-                        <span>🌸</span>
-                        <span class="absolute -bottom-1 -right-1 w-4 h-4 rounded-full bg-white border border-pink-200 text-[9px] text-[#D46293] flex items-center justify-center shadow-2xs">♡</span>
-                    </div>
-
-                    <div class="flex-1 min-w-0">
-                        <div class="flex items-center gap-1.5 mb-1.5">
-                            <span class="text-[10px] text-[#E07AA8] shrink-0">❀</span>
-                            <div id="musicTrackTitleText" class="text-[11px] font-bold text-[#6D536E] truncate">
-                                Cute Bear Iced Latte &amp; Cozy Pink Desk Lofi — lupi.
-                            </div>
+                <!-- 7. Cozy Kitchen Music Player -->
+                <section aria-label="เครื่องเล่นเพลง" class="recipe-card rounded-[22px] p-3 space-y-2">
+                    <div class="flex items-center justify-between gap-2">
+                        <div id="musicTrackTitleText" class="text-[11px] font-bold text-[#5B3E38] truncate">
+                            Cute Bear Iced Latte &amp; Cozy Pink Desk Lofi — lupi.
                         </div>
-
-                        <div class="flex items-center justify-center gap-2 mb-1.5">
+                        <div class="flex items-center gap-1 shrink-0">
                             <button
                                 type="button"
                                 onclick="restartMusicTrack()"
                                 title="เริ่มเพลงใหม่"
                                 aria-label="เริ่มเพลงใหม่"
-                                class="mini-player-subbtn cursor-pointer select-none"
+                                class="w-7 h-7 rounded-full bg-[#FFF6EE] hover:bg-[#FFEBF2] border border-[#F2D8C9] text-[#5B3E38] flex items-center justify-center text-[10px] cursor-pointer"
                             >
-                                <svg class="w-3 h-3" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                    <path d="M5 4v12"/>
-                                    <path d="M15 5l-7 5 7 5V5z"/>
-                                </svg>
+                                ⏮
                             </button>
-
                             <button
                                 type="button"
                                 id="musicToggleBtn"
                                 onclick="toggleMusicPlayer()"
                                 title="เล่นหรือหยุดเพลง"
                                 aria-label="เล่นหรือหยุดเพลง"
-                                class="mini-player-playbtn w-8 h-8 rounded-full text-white flex items-center justify-center cursor-pointer shrink-0 select-none"
+                                class="kitchen-cta w-8 h-8 rounded-full flex items-center justify-center cursor-pointer"
                             >
                                 <svg id="musicPlaySvg" class="w-3.5 h-3.5 translate-x-[0.5px]" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
                                     <path d="M6.5 4.5l9 5.5-9 5.5v-11z"/>
@@ -644,84 +548,75 @@
                                     <rect x="11.5" y="4.5" width="3" height="11" rx="1"/>
                                 </svg>
                             </button>
-
                             <button
                                 type="button"
                                 onclick="skipMusicForward()"
                                 title="ข้ามไปข้างหน้า 10 วินาที"
                                 aria-label="ข้ามไปข้างหน้า 10 วินาที"
-                                class="mini-player-subbtn cursor-pointer select-none"
+                                class="w-7 h-7 rounded-full bg-[#FFF6EE] hover:bg-[#FFEBF2] border border-[#F2D8C9] text-[#5B3E38] flex items-center justify-center text-[10px] cursor-pointer"
                             >
-                                <svg class="w-3 h-3" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                    <path d="M5 5l7 5-7 5V5z"/>
-                                    <path d="M15 4v12"/>
-                                </svg>
+                                ⏭
                             </button>
-
                             <button
                                 type="button"
                                 id="musicLoopBtn"
                                 onclick="toggleMusicLoop()"
                                 title="เล่นซ้ำเพลง"
                                 aria-label="เล่นซ้ำเพลง"
-                                class="mini-player-subbtn cursor-pointer select-none"
+                                class="w-7 h-7 rounded-full bg-[#FFF6EE] hover:bg-[#FFEBF2] border border-[#F2D8C9] text-[#8B6B63] flex items-center justify-center text-[10px] cursor-pointer"
                             >
-                                <svg class="w-3 h-3" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                    <path d="M14 4l2 2-2 2"/>
-                                    <path d="M4 10V8a2 2 0 0 1 2-2h10"/>
-                                    <path d="M6 16l-2-2 2-2"/>
-                                    <path d="M16 10v2a2 2 0 0 1-2 2H4"/>
-                                </svg>
+                                🔁
                             </button>
                         </div>
-
-                        <div class="flex items-center gap-2">
-                            <span id="musicCurrentTime" class="text-[9px] font-semibold text-[#9A798B] tabular-nums shrink-0">0:00</span>
-                            <input
-                                id="musicSeekSlider"
-                                type="range"
-                                min="0"
-                                max="100"
-                                value="0"
-                                step="0.1"
-                                oninput="seekMusicBySlider(this.value)"
-                                aria-label="แถบเวลาเพลง"
-                                class="mini-player-slider flex-1"
-                            >
-                            <span id="musicTotalTime" class="text-[9px] font-semibold text-[#9A798B] tabular-nums shrink-0">3:05:00</span>
-                        </div>
                     </div>
-                </div>
+                    <div class="flex items-center gap-2">
+                        <span id="musicCurrentTime" class="text-[9px] font-semibold text-[#8B6B63] tabular-nums shrink-0">0:00</span>
+                        <input
+                            id="musicSeekSlider"
+                            type="range"
+                            min="0"
+                            max="100"
+                            value="0"
+                            step="0.1"
+                            oninput="seekMusicBySlider(this.value)"
+                            aria-label="แถบเวลาเพลง"
+                            class="audio-scrub flex-1"
+                        >
+                        <span id="musicTotalTime" class="text-[9px] font-semibold text-[#8B6B63] tabular-nums shrink-0">3:05:00</span>
+                    </div>
+                </section>
 
-                <footer id="storeFooterText" class="pt-1 text-center text-xs text-[#9E6780] font-medium">
-                    © 2026 JaoMeowStore Studio All Rights Reserved ☁
+                <!-- Hidden Audio Engine Host -->
+                <div id="musicPlayerHost" class="sr-only" aria-hidden="true"></div>
+
+                <footer id="storeFooterText" class="pt-1 text-center text-[11px] text-[#9A776E] font-medium">
+                    © 2026 JaoMeowStore Kitchen Studio All Rights Reserved 🧁
                 </footer>
             </div>
         </main>
     </div>
 
     <!-- Backdrop -->
-    <div id="modalBackdrop" onclick="closeAllModals()" class="modal-backdrop fixed inset-0 z-40 hidden opacity-0 bg-[#5A3649]/35 backdrop-blur-xs"></div>
+    <div id="modalBackdrop" onclick="closeAllModals()" class="modal-backdrop fixed inset-0 z-40 hidden opacity-0 bg-[#4A302B]/45 backdrop-blur-xs"></div>
 
     <!-- 1. EXAMPLE WORK MODAL -->
     <div id="exampleModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 pointer-events-none">
-        <div class="modal-card bg-[#FFFDFC]/95 backdrop-blur-md border-2 border-white rounded-[28px] shadow-2xl max-w-md w-full max-h-[86vh] flex flex-col overflow-hidden pointer-events-auto transform scale-95 transition-transform duration-200">
-            <div class="p-4 pb-3 border-b border-pink-100 flex items-center justify-between bg-gradient-to-r from-[#FFF1F6] via-[#FFF7FA] to-[#FFEAF2]">
-                <div class="space-y-0.5">
-                    <h3 class="font-display text-lg font-bold text-[#7A4961]">EXAMPLE WORK</h3>
-                    <p class="text-xs text-[#A5788E]">เลือกดูตัวอย่างงานแยกตามหมวดหมู่</p>
+        <div class="modal-card rounded-[26px] shadow-2xl max-w-md w-full max-h-[86vh] flex flex-col overflow-hidden pointer-events-auto transform scale-95 transition-transform duration-200">
+            <div class="p-4 pb-3 border-b border-[#F3D8C8] flex items-center justify-between bg-[#FFF8F0]">
+                <div>
+                    <h3 class="font-editorial font-bold text-xl text-[#5B3E38]">EXAMPLE WORK</h3>
+                    <p class="text-xs text-[#8B6B63]">เลือกดูตัวอย่างงานแยกตามหมวดหมู่</p>
                 </div>
-                <button type="button" onclick="closeAllModals()" class="w-8 h-8 rounded-full bg-white hover:bg-pink-50 text-[#9B637E] border border-pink-200 flex items-center justify-center font-bold cursor-pointer">✕</button>
+                <button type="button" onclick="closeAllModals()" class="w-8 h-8 rounded-full bg-white hover:bg-[#FFEBF2] text-[#5B3E38] border border-[#F2D8C9] flex items-center justify-center font-bold cursor-pointer">✕</button>
             </div>
-            <div class="px-4 pt-3 pb-2.5 border-b border-pink-50 space-y-2 bg-[#FFFDFC]">
+            <div class="px-4 pt-3 pb-2.5 border-b border-[#F3D8C8] space-y-2 bg-[#FFFDF9]">
                 <div class="flex flex-wrap gap-1.5" id="exampleSubcatTabs"></div>
                 <div class="flex flex-wrap gap-1.5" id="exampleLeafFilterChips"></div>
             </div>
-            <div id="exampleGalleryList" class="p-4 overflow-y-auto grid grid-cols-2 gap-3 flex-1 bg-[#FFF9FB]/60"></div>
-            <div class="px-4 py-2.5 border-t border-pink-100 bg-white/95 shrink-0">
-                <button type="button" onclick="closeAllModals()" class="w-full py-2 rounded-xl bg-[#FFF2F7] hover:bg-[#FFE3EE] text-[#8E5B74] text-xs font-bold transition cursor-pointer flex items-center justify-center gap-1.5">
-                    <span>‹</span>
-                    <span>กลับไปหน้าหลัก</span>
+            <div id="exampleGalleryList" class="p-4 overflow-y-auto grid grid-cols-2 gap-3 flex-1"></div>
+            <div class="px-4 py-2.5 border-t border-[#F3D8C8] bg-[#FFF8F0] shrink-0">
+                <button type="button" onclick="closeAllModals()" class="w-full py-2 rounded-xl bg-white hover:bg-[#FFEBF2] text-[#5B3E38] border border-[#F2D8C9] text-xs font-bold transition cursor-pointer">
+                    ‹ กลับไปหน้าหลัก
                 </button>
             </div>
         </div>
@@ -729,22 +624,21 @@
 
     <!-- 2. GROUP WORK MODAL -->
     <div id="groupModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 pointer-events-none">
-        <div class="modal-card bg-[#FFFDFC]/95 backdrop-blur-md border-2 border-white rounded-[28px] shadow-2xl max-w-md w-full max-h-[86vh] flex flex-col overflow-hidden pointer-events-auto transform scale-95 transition-transform duration-200">
-            <div class="p-4 pb-3 border-b border-pink-100 flex items-center justify-between bg-gradient-to-r from-[#FFEAF2] via-[#FFF7FA] to-[#FFF1F6]">
-                <div class="space-y-0.5">
-                    <h3 class="font-display text-lg font-bold text-[#7A4961]">ตัวอย่างกลุ่มทั้งหมด</h3>
-                    <p class="text-xs text-[#A5788E]">รูปภาพ ชื่อผลงาน และลิงก์ของตัวอย่างกลุ่ม</p>
+        <div class="modal-card rounded-[26px] shadow-2xl max-w-md w-full max-h-[86vh] flex flex-col overflow-hidden pointer-events-auto transform scale-95 transition-transform duration-200">
+            <div class="p-4 pb-3 border-b border-[#F3D8C8] flex items-center justify-between bg-[#FFF8F0]">
+                <div>
+                    <h3 class="font-editorial font-bold text-xl text-[#5B3E38]">ตัวอย่างกลุ่มทั้งหมด</h3>
+                    <p class="text-xs text-[#8B6B63]">รูปภาพ ชื่อผลงาน และลิงก์ของตัวอย่างกลุ่ม</p>
                 </div>
-                <button type="button" onclick="closeAllModals()" class="w-8 h-8 rounded-full bg-white hover:bg-pink-50 text-[#9B637E] border border-pink-200 flex items-center justify-center font-bold cursor-pointer">✕</button>
+                <button type="button" onclick="closeAllModals()" class="w-8 h-8 rounded-full bg-white hover:bg-[#FFEBF2] text-[#5B3E38] border border-[#F2D8C9] flex items-center justify-center font-bold cursor-pointer">✕</button>
             </div>
-            <div class="px-4 py-2.5 border-b border-pink-50 bg-[#FFFDFC]">
+            <div class="px-4 py-2.5 border-b border-[#F3D8C8] bg-[#FFFDF9]">
                 <div class="flex flex-wrap gap-1.5" id="groupSubcatFilterChips"></div>
             </div>
-            <div id="groupGalleryList" class="p-4 overflow-y-auto grid grid-cols-2 gap-3 flex-1 bg-[#FFF9FB]/60"></div>
-            <div class="px-4 py-2.5 border-t border-pink-100 bg-white/95 shrink-0">
-                <button type="button" onclick="closeAllModals()" class="w-full py-2 rounded-xl bg-[#FFF2F7] hover:bg-[#FFE3EE] text-[#8E5B74] text-xs font-bold transition cursor-pointer flex items-center justify-center gap-1.5">
-                    <span>‹</span>
-                    <span>กลับไปหน้าหลัก</span>
+            <div id="groupGalleryList" class="p-4 overflow-y-auto grid grid-cols-2 gap-3 flex-1"></div>
+            <div class="px-4 py-2.5 border-t border-[#F3D8C8] bg-[#FFF8F0] shrink-0">
+                <button type="button" onclick="closeAllModals()" class="w-full py-2 rounded-xl bg-white hover:bg-[#FFEBF2] text-[#5B3E38] border border-[#F2D8C9] text-xs font-bold transition cursor-pointer">
+                    ‹ กลับไปหน้าหลัก
                 </button>
             </div>
         </div>
@@ -752,20 +646,19 @@
 
     <!-- 3. QUEUE MODAL -->
     <div id="queueModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 pointer-events-none">
-        <div class="modal-card bg-[#FFFDFC]/95 backdrop-blur-md border-2 border-white rounded-[28px] shadow-2xl max-w-md w-full max-h-[85vh] flex flex-col overflow-hidden pointer-events-auto transform scale-95 transition-transform duration-200">
-            <div class="p-4 pb-3 border-b border-pink-100 flex items-center justify-between bg-gradient-to-r from-[#FFF2F7] to-[#FFF9FB]">
-                <h3 class="font-display text-lg font-bold text-[#7A4961]">📋 เช็กคิวงานปัจจุบัน</h3>
-                <button type="button" onclick="closeAllModals()" class="w-8 h-8 rounded-full bg-white hover:bg-pink-50 text-[#9B637E] border border-pink-200 flex items-center justify-center font-bold cursor-pointer">✕</button>
+        <div class="modal-card rounded-[26px] shadow-2xl max-w-md w-full max-h-[85vh] flex flex-col overflow-hidden pointer-events-auto transform scale-95 transition-transform duration-200">
+            <div class="p-4 pb-3 border-b border-[#F3D8C8] flex items-center justify-between bg-[#FFF8F0]">
+                <h3 class="font-bold text-base text-[#5B3E38]">📋 เช็กคิวงานปัจจุบัน</h3>
+                <button type="button" onclick="closeAllModals()" class="w-8 h-8 rounded-full bg-white hover:bg-[#FFEBF2] text-[#5B3E38] border border-[#F2D8C9] flex items-center justify-center font-bold cursor-pointer">✕</button>
             </div>
-            <div id="queueExternalSourceBar" class="hidden px-4 py-2 border-b border-pink-100 bg-[#FFF7FA] flex items-center justify-between gap-2 text-[11px]">
-                <span id="queueExternalStatusText" class="text-[#8E5B74] font-semibold truncate">กำลังโหลดคิวจากเว็บภายนอก...</span>
-                <a id="queueExternalOpenLink" href="#" target="_blank" rel="noopener noreferrer" class="hidden px-2.5 py-1 rounded-full bg-white border border-pink-200 text-[#C85487] font-bold shrink-0 hover:bg-pink-50">เปิดเว็บคิว ↗</a>
+            <div id="queueExternalSourceBar" class="hidden px-4 py-2 border-b border-[#F3D8C8] bg-[#FFF0F5] flex items-center justify-between gap-2 text-[11px]">
+                <span id="queueExternalStatusText" class="text-[#9E476C] font-semibold truncate">กำลังโหลดคิวจากเว็บภายนอก...</span>
+                <a id="queueExternalOpenLink" href="#" target="_blank" rel="noopener noreferrer" class="hidden px-2.5 py-1 rounded-full bg-white border border-[#F2B8CC] text-[#B84E78] font-bold shrink-0">เปิดเว็บคิว ↗</a>
             </div>
-            <div id="queueListContainer" class="p-4 overflow-y-auto space-y-2.5 text-sm bg-[#FFF9FB]/50"></div>
-            <div class="px-4 py-2.5 border-t border-pink-100 bg-white/95 shrink-0">
-                <button type="button" onclick="closeAllModals()" class="w-full py-2 rounded-xl bg-[#FFF2F7] hover:bg-[#FFE3EE] text-[#8E5B74] text-xs font-bold transition cursor-pointer flex items-center justify-center gap-1.5">
-                    <span>‹</span>
-                    <span>กลับไปหน้าหลัก</span>
+            <div id="queueListContainer" class="p-4 overflow-y-auto space-y-2.5 text-sm"></div>
+            <div class="px-4 py-2.5 border-t border-[#F3D8C8] bg-[#FFF8F0] shrink-0">
+                <button type="button" onclick="closeAllModals()" class="w-full py-2 rounded-xl bg-white hover:bg-[#FFEBF2] text-[#5B3E38] border border-[#F2D8C9] text-xs font-bold transition cursor-pointer">
+                    ‹ กลับไปหน้าหลัก
                 </button>
             </div>
         </div>
@@ -773,16 +666,15 @@
 
     <!-- 4. TOS MODAL -->
     <div id="tosModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 pointer-events-none">
-        <div class="modal-card bg-[#FFFDFC]/95 backdrop-blur-md border-2 border-white rounded-[28px] shadow-2xl max-w-md w-full max-h-[85vh] flex flex-col overflow-hidden pointer-events-auto transform scale-95 transition-transform duration-200">
-            <div class="p-4 pb-3 border-b border-pink-100 flex items-center justify-between bg-gradient-to-r from-[#FFF2F7] to-[#FFF9FB]">
-                <h3 class="font-display text-lg font-bold text-[#7A4961]">📜 กฎการจ้างงาน</h3>
-                <button type="button" onclick="closeAllModals()" class="w-8 h-8 rounded-full bg-white hover:bg-pink-50 text-[#9B637E] border border-pink-200 flex items-center justify-center font-bold cursor-pointer">✕</button>
+        <div class="modal-card rounded-[26px] shadow-2xl max-w-md w-full max-h-[85vh] flex flex-col overflow-hidden pointer-events-auto transform scale-95 transition-transform duration-200">
+            <div class="p-4 pb-3 border-b border-[#F3D8C8] flex items-center justify-between bg-[#FFF8F0]">
+                <h3 class="font-bold text-base text-[#5B3E38]">📜 กฎการจ้างงาน</h3>
+                <button type="button" onclick="closeAllModals()" class="w-8 h-8 rounded-full bg-white hover:bg-[#FFEBF2] text-[#5B3E38] border border-[#F2D8C9] flex items-center justify-center font-bold cursor-pointer">✕</button>
             </div>
-            <div id="tosListContainer" class="p-4 overflow-y-auto space-y-2.5 text-sm text-[#6E495C] leading-relaxed bg-[#FFF9FB]/50"></div>
-            <div class="px-4 py-2.5 border-t border-pink-100 bg-white/95 shrink-0">
-                <button type="button" onclick="closeAllModals()" class="w-full py-2 rounded-xl bg-[#FFF2F7] hover:bg-[#FFE3EE] text-[#8E5B74] text-xs font-bold transition cursor-pointer flex items-center justify-center gap-1.5">
-                    <span>‹</span>
-                    <span>กลับไปหน้าหลัก</span>
+            <div id="tosListContainer" class="p-4 overflow-y-auto space-y-2.5 text-sm text-[#5B3E38] leading-relaxed"></div>
+            <div class="px-4 py-2.5 border-t border-[#F3D8C8] bg-[#FFF8F0] shrink-0">
+                <button type="button" onclick="closeAllModals()" class="w-full py-2 rounded-xl bg-white hover:bg-[#FFEBF2] text-[#5B3E38] border border-[#F2D8C9] text-xs font-bold transition cursor-pointer">
+                    ‹ กลับไปหน้าหลัก
                 </button>
             </div>
         </div>
@@ -790,16 +682,15 @@
 
     <!-- 5. PRICING MODAL -->
     <div id="pricingModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 pointer-events-none">
-        <div class="modal-card bg-[#FFFDFC]/95 backdrop-blur-md border-2 border-white rounded-[28px] shadow-2xl max-w-md w-full max-h-[85vh] flex flex-col overflow-hidden pointer-events-auto transform scale-95 transition-transform duration-200">
-            <div class="p-4 pb-3 border-b border-pink-100 flex items-center justify-between bg-gradient-to-r from-[#FFF2F7] to-[#FFF9FB]">
-                <h3 class="font-display text-lg font-bold text-[#7A4961]">💰 เรตราคางานเบื้องต้น</h3>
-                <button type="button" onclick="closeAllModals()" class="w-8 h-8 rounded-full bg-white hover:bg-pink-50 text-[#9B637E] border border-pink-200 flex items-center justify-center font-bold cursor-pointer">✕</button>
+        <div class="modal-card rounded-[26px] shadow-2xl max-w-md w-full max-h-[85vh] flex flex-col overflow-hidden pointer-events-auto transform scale-95 transition-transform duration-200">
+            <div class="p-4 pb-3 border-b border-[#F3D8C8] flex items-center justify-between bg-[#FFF8F0]">
+                <h3 class="font-bold text-base text-[#5B3E38]">🏷️ เรตราคางานเบื้องต้น</h3>
+                <button type="button" onclick="closeAllModals()" class="w-8 h-8 rounded-full bg-white hover:bg-[#FFEBF2] text-[#5B3E38] border border-[#F2D8C9] flex items-center justify-center font-bold cursor-pointer">✕</button>
             </div>
-            <div id="pricingListContainer" class="p-4 overflow-y-auto space-y-2.5 text-sm bg-[#FFF9FB]/50"></div>
-            <div class="px-4 py-2.5 border-t border-pink-100 bg-white/95 shrink-0">
-                <button type="button" onclick="closeAllModals()" class="w-full py-2 rounded-xl bg-[#FFF2F7] hover:bg-[#FFE3EE] text-[#8E5B74] text-xs font-bold transition cursor-pointer flex items-center justify-center gap-1.5">
-                    <span>‹</span>
-                    <span>กลับไปหน้าหลัก</span>
+            <div id="pricingListContainer" class="p-4 overflow-y-auto space-y-2.5 text-sm"></div>
+            <div class="px-4 py-2.5 border-t border-[#F3D8C8] bg-[#FFF8F0] shrink-0">
+                <button type="button" onclick="closeAllModals()" class="w-full py-2 rounded-xl bg-white hover:bg-[#FFEBF2] text-[#5B3E38] border border-[#F2D8C9] text-xs font-bold transition cursor-pointer">
+                    ‹ กลับไปหน้าหลัก
                 </button>
             </div>
         </div>
@@ -807,19 +698,19 @@
 
     <!-- 6. BRIEF MODAL -->
     <div id="briefModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 pointer-events-none">
-        <div class="modal-card bg-[#FFFDFC]/95 backdrop-blur-md border-2 border-white rounded-[28px] shadow-2xl max-w-md w-full max-h-[85vh] flex flex-col overflow-hidden pointer-events-auto transform scale-95 transition-transform duration-200">
-            <div class="p-4 pb-3 border-b border-pink-100 flex items-center justify-between bg-gradient-to-r from-[#FFF2F7] to-[#FFF9FB]">
-                <h3 class="font-display text-lg font-bold text-[#7A4961]">💌 ส่งบรีฟงาน</h3>
-                <button type="button" onclick="closeAllModals()" class="w-8 h-8 rounded-full bg-white hover:bg-pink-50 text-[#9B637E] border border-pink-200 flex items-center justify-center font-bold cursor-pointer">✕</button>
+        <div class="modal-card rounded-[26px] shadow-2xl max-w-md w-full max-h-[85vh] flex flex-col overflow-hidden pointer-events-auto transform scale-95 transition-transform duration-200">
+            <div class="p-4 pb-3 border-b border-[#F3D8C8] flex items-center justify-between bg-[#FFF8F0]">
+                <h3 class="font-bold text-base text-[#5B3E38]">✉️ ส่งบรีฟงาน</h3>
+                <button type="button" onclick="closeAllModals()" class="w-8 h-8 rounded-full bg-white hover:bg-[#FFEBF2] text-[#5B3E38] border border-[#F2D8C9] flex items-center justify-center font-bold cursor-pointer">✕</button>
             </div>
-            <form id="briefForm" onsubmit="handleBriefSubmit(event)" class="p-4 overflow-y-auto space-y-3.5 text-sm bg-[#FFF9FB]/50">
+            <form id="briefForm" onsubmit="handleBriefSubmit(event)" class="p-4 overflow-y-auto space-y-3.5 text-sm">
                 <div>
-                    <label class="block font-semibold text-[#6B4257] mb-1">ชื่อผู้จ้าง / ช่องทางติดต่อ</label>
-                    <input id="briefContact" type="text" required placeholder="เช่น คุณเหมียว / FB: JaoMeow" class="w-full px-3.5 py-2.5 rounded-xl border border-pink-200 bg-white focus:outline-none focus:border-pink-400">
+                    <label class="block font-semibold text-[#5B3E38] mb-1">ชื่อผู้จ้าง / ช่องทางติดต่อ</label>
+                    <input id="briefContact" type="text" required placeholder="เช่น คุณเหมียว / FB: JaoMeow" class="kitchen-input w-full px-3.5 py-2.5 rounded-xl">
                 </div>
                 <div>
-                    <label class="block font-semibold text-[#6B4257] mb-1">ประเภทงานที่สนใจ</label>
-                    <select id="briefType" class="w-full px-3.5 py-2.5 rounded-xl border border-pink-200 bg-white focus:outline-none focus:border-pink-400">
+                    <label class="block font-semibold text-[#5B3E38] mb-1">ประเภทงานที่สนใจ</label>
+                    <select id="briefType" class="kitchen-input w-full px-3.5 py-2.5 rounded-xl">
                         <option value="งานป้าย">งานป้าย</option>
                         <option value="งานชีต">งานชีต</option>
                         <option value="Website">Website</option>
@@ -828,18 +719,17 @@
                     </select>
                 </div>
                 <div>
-                    <label class="block font-semibold text-[#6B4257] mb-1">รายละเอียดบรีฟ / โทนสี / งบประมาณ</label>
-                    <textarea id="briefDetail" rows="3" required placeholder="พิมพ์รายละเอียดงานที่ต้องการได้เลยครับ..." class="w-full px-3.5 py-2.5 rounded-xl border border-pink-200 bg-white focus:outline-none focus:border-pink-400"></textarea>
+                    <label class="block font-semibold text-[#5B3E38] mb-1">รายละเอียดบรีฟ / โทนสี / งบประมาณ</label>
+                    <textarea id="briefDetail" rows="3" required placeholder="พิมพ์รายละเอียดงานที่ต้องการได้เลยครับ..." class="kitchen-input w-full px-3.5 py-2.5 rounded-xl"></textarea>
                 </div>
-                <button type="submit" class="w-full py-2.5 rounded-xl bg-gradient-to-r from-[#F48FB6] to-[#E86D9C] text-white font-bold shadow hover:opacity-95 transition cursor-pointer">
+                <button type="submit" class="kitchen-cta w-full py-2.5 rounded-xl font-bold cursor-pointer">
                     คัดลอกข้อความบรีฟพร้อมส่ง
                 </button>
-                <div id="briefFeedback" class="hidden p-3 rounded-xl bg-pink-50 border border-pink-200 text-[#8F3E64] text-xs font-semibold"></div>
+                <div id="briefFeedback" class="hidden p-3 rounded-xl bg-[#FFEBF2] border border-[#F2B8CC] text-[#9E476C] text-xs font-semibold"></div>
             </form>
-            <div class="px-4 py-2.5 border-t border-pink-100 bg-white/95 shrink-0">
-                <button type="button" onclick="closeAllModals()" class="w-full py-2 rounded-xl bg-[#FFF2F7] hover:bg-[#FFE3EE] text-[#8E5B74] text-xs font-bold transition cursor-pointer flex items-center justify-center gap-1.5">
-                    <span>‹</span>
-                    <span>กลับไปหน้าหลัก</span>
+            <div class="px-4 py-2.5 border-t border-[#F3D8C8] bg-[#FFF8F0] shrink-0">
+                <button type="button" onclick="closeAllModals()" class="w-full py-2 rounded-xl bg-white hover:bg-[#FFEBF2] text-[#5B3E38] border border-[#F2D8C9] text-xs font-bold transition cursor-pointer">
+                    ‹ กลับไปหน้าหลัก
                 </button>
             </div>
         </div>
@@ -847,22 +737,22 @@
 
     <!-- 7. ADMIN LOGIN MODAL -->
     <div id="adminLoginModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 pointer-events-none">
-        <div class="modal-card bg-[#FFFDFC]/95 backdrop-blur-md border-2 border-white rounded-[28px] shadow-2xl max-w-sm w-full flex flex-col overflow-hidden pointer-events-auto transform scale-95 transition-transform duration-200">
-            <div class="p-4 pb-3 border-b border-pink-100 flex items-center justify-between bg-gradient-to-r from-[#FFF2F7] to-[#FFF9FB]">
-                <h3 class="font-display text-lg font-bold text-[#7A4961]">🐾 Admin Login</h3>
-                <button type="button" onclick="closeAllModals()" class="w-8 h-8 rounded-full bg-white hover:bg-pink-50 text-[#9B637E] border border-pink-200 flex items-center justify-center font-bold cursor-pointer">✕</button>
+        <div class="modal-card rounded-[26px] shadow-2xl max-w-sm w-full flex flex-col overflow-hidden pointer-events-auto transform scale-95 transition-transform duration-200">
+            <div class="p-4 pb-3 border-b border-[#F3D8C8] flex items-center justify-between bg-[#FFF8F0]">
+                <h3 class="font-bold text-base text-[#5B3E38]">🧁 Admin Login</h3>
+                <button type="button" onclick="closeAllModals()" class="w-8 h-8 rounded-full bg-white hover:bg-[#FFEBF2] text-[#5B3E38] border border-[#F2D8C9] flex items-center justify-center font-bold cursor-pointer">✕</button>
             </div>
-            <form id="adminLoginForm" onsubmit="handleAdminLogin(event)" class="p-5 space-y-3.5 text-sm bg-[#FFF9FB]/50">
+            <form id="adminLoginForm" onsubmit="handleAdminLogin(event)" class="p-5 space-y-3.5 text-sm">
                 <div>
-                    <label class="block font-semibold text-[#6B4257] mb-1">ชื่อแอดมิน</label>
-                    <input id="adminUsernameInput" type="text" required placeholder="กรอกชื่อแอดมิน" autocapitalize="none" autocorrect="off" autocomplete="username" class="w-full px-3.5 py-2.5 rounded-xl border border-pink-200 bg-white focus:outline-none focus:border-pink-400">
+                    <label class="block font-semibold text-[#5B3E38] mb-1">ชื่อแอดมิน</label>
+                    <input id="adminUsernameInput" type="text" required placeholder="กรอกชื่อแอดมิน" autocapitalize="none" autocorrect="off" autocomplete="username" class="kitchen-input w-full px-3.5 py-2.5 rounded-xl">
                 </div>
                 <div>
-                    <label class="block font-semibold text-[#6B4257] mb-1">รหัสผ่าน</label>
-                    <input id="adminPasswordInput" type="password" required placeholder="กรอกรหัสผ่าน" autocomplete="current-password" class="w-full px-3.5 py-2.5 rounded-xl border border-pink-200 bg-white focus:outline-none focus:border-pink-400">
+                    <label class="block font-semibold text-[#5B3E38] mb-1">รหัสผ่าน</label>
+                    <input id="adminPasswordInput" type="password" required placeholder="กรอกรหัสผ่าน" autocomplete="current-password" class="kitchen-input w-full px-3.5 py-2.5 rounded-xl">
                 </div>
-                <div id="adminLoginError" class="hidden text-xs text-rose-500 font-semibold bg-rose-50 p-2.5 rounded-xl border border-rose-200"></div>
-                <button type="submit" class="w-full py-2.5 rounded-xl bg-gradient-to-r from-[#F48FB6] to-[#E86D9C] text-white font-bold shadow hover:opacity-95 transition cursor-pointer">
+                <div id="adminLoginError" class="hidden text-xs text-rose-600 font-semibold bg-rose-50 p-2.5 rounded-xl border border-rose-200"></div>
+                <button type="submit" class="kitchen-cta w-full py-2.5 rounded-xl font-bold cursor-pointer">
                     เข้าสู่ระบบร้าน
                 </button>
             </form>
@@ -871,38 +761,38 @@
 
     <!-- 8. ADMIN PANEL MODAL -->
     <div id="adminPanelModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 pointer-events-none">
-        <div class="modal-card bg-[#FFFDFC]/95 backdrop-blur-md border-2 border-white rounded-[28px] shadow-2xl max-w-lg w-full max-h-[88vh] flex flex-col overflow-hidden pointer-events-auto transform scale-95 transition-transform duration-200">
-            <div class="p-4 pb-3 border-b border-pink-100 flex items-center justify-between gap-2 bg-gradient-to-r from-[#FFF1F6] via-[#FFF7FA] to-[#FFEAF2]">
+        <div class="modal-card rounded-[26px] shadow-2xl max-w-lg w-full max-h-[88vh] flex flex-col overflow-hidden pointer-events-auto transform scale-95 transition-transform duration-200">
+            <div class="p-4 pb-3 border-b border-[#F3D8C8] flex items-center justify-between gap-2 bg-[#FFF8F0]">
                 <div class="space-y-0.5 min-w-0">
-                    <h3 class="font-display text-lg font-bold text-[#7A4961] truncate">⚙️ Admin Manager</h3>
-                    <p id="adminSyncStatusText" class="text-xs text-[#A5788E] truncate">อัปเดตข้อมูลอัตโนมัติทุกเครื่อง</p>
+                    <h3 class="font-bold text-base text-[#5B3E38] truncate">⚙️ Admin Manager</h3>
+                    <p id="adminSyncStatusText" class="text-xs text-[#8B6B63] truncate">อัปเดตข้อมูลอัตโนมัติทุกเครื่อง</p>
                 </div>
                 <div class="flex items-center gap-1.5 shrink-0">
-                    <button type="button" onclick="handleAdminLogout()" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-rose-50 text-rose-500 border border-rose-200 hover:bg-rose-100 cursor-pointer">ออกจากระบบ</button>
-                    <button type="button" onclick="closeAllModals()" class="w-8 h-8 rounded-full bg-white hover:bg-pink-50 text-[#9B637E] border border-pink-200 flex items-center justify-center font-bold cursor-pointer">✕</button>
+                    <button type="button" onclick="handleAdminLogout()" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-rose-50 text-rose-600 border border-rose-200 hover:bg-rose-100 cursor-pointer">ออกจากระบบ</button>
+                    <button type="button" onclick="closeAllModals()" class="w-8 h-8 rounded-full bg-white hover:bg-[#FFEBF2] text-[#5B3E38] border border-[#F2D8C9] flex items-center justify-center font-bold cursor-pointer">✕</button>
                 </div>
             </div>
 
             <!-- Admin Sub-Window Tabs -->
-            <div class="px-4 py-2 border-b border-pink-100 bg-[#FFFDFC] flex flex-wrap gap-1.5 shrink-0">
-                <button type="button" id="adminTabArtworkBtn" onclick="switchAdminTab('artwork')" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-[#EE7CA8] text-white cursor-pointer">เพิ่มรูปงาน &amp; กลุ่ม</button>
-                <button type="button" id="adminTabProfileBtn" onclick="switchAdminTab('profile')" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-[#FFF2F7] text-[#8A5A72] hover:bg-[#FFE3EE] cursor-pointer">การ์ดโปรไฟล์ &amp; แบนเนอร์</button>
-                <button type="button" id="adminTabStoreBtn" onclick="switchAdminTab('store')" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-[#FFF2F7] text-[#8A5A72] hover:bg-[#FFE3EE] cursor-pointer">คิว / ราคา / กฎร้าน</button>
-                <button type="button" id="adminTabContactBtn" onclick="switchAdminTab('contact')" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-[#FFF2F7] text-[#8A5A72] hover:bg-[#FFE3EE] cursor-pointer">ช่องทางติดต่อ</button>
+            <div class="px-4 py-2 border-b border-[#F3D8C8] bg-[#FFFDF9] flex flex-wrap gap-1.5 shrink-0">
+                <button type="button" id="adminTabArtworkBtn" onclick="switchAdminTab('artwork')" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-[#E4769E] text-white cursor-pointer">เพิ่มรูปงาน &amp; กลุ่ม</button>
+                <button type="button" id="adminTabProfileBtn" onclick="switchAdminTab('profile')" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-[#FFF4EA] text-[#5B3E38] hover:bg-[#FFEBF2] cursor-pointer">การ์ดโลโก้ &amp; แบนเนอร์</button>
+                <button type="button" id="adminTabStoreBtn" onclick="switchAdminTab('store')" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-[#FFF4EA] text-[#5B3E38] hover:bg-[#FFEBF2] cursor-pointer">คิว / ราคา / กฎร้าน</button>
+                <button type="button" id="adminTabContactBtn" onclick="switchAdminTab('contact')" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-[#FFF4EA] text-[#5B3E38] hover:bg-[#FFEBF2] cursor-pointer">ช่องทางติดต่อ</button>
             </div>
 
-            <div class="p-4 overflow-y-auto space-y-4 text-sm bg-[#FFF9FB]/50">
+            <div class="p-4 overflow-y-auto space-y-4 text-sm">
                 <!-- Tab 1: Unified Add Artwork (Example & Group) + Subcategory Manager + Published Artworks -->
                 <div id="adminPanelTabArtwork" class="space-y-4">
-                    <div class="p-4 rounded-2xl bg-[#FFF2F7] border border-pink-100 space-y-3">
+                    <div class="p-4 rounded-2xl bg-white border border-[#F3D8C8] space-y-3">
                         <div class="flex items-center justify-between gap-2">
-                            <div class="font-bold text-[#6B4257]">จัดการหมวดหมู่ย่อย</div>
-                            <span class="text-[11px] text-[#A5788E]">กด × เพื่อลบหมวดย่อย</span>
+                            <div class="font-bold text-[#5B3E38]">จัดการหมวดหมู่ย่อย</div>
+                            <span class="text-[11px] text-[#8B6B63]">กด × เพื่อลบหมวดย่อย</span>
                         </div>
 
                         <div>
-                            <label class="block text-xs font-semibold text-[#8A5A72] mb-1">หมวดหลัก</label>
-                            <select id="adminMainCatSelect" onchange="onAdminMainCatChange()" class="w-full px-3 py-2 rounded-xl border border-pink-200 bg-white text-[#593E4D] font-semibold focus:outline-none focus:border-pink-400">
+                            <label class="block text-xs font-semibold text-[#5B3E38] mb-1">หมวดหลัก</label>
+                            <select id="adminMainCatSelect" onchange="onAdminMainCatChange()" class="kitchen-input w-full px-3 py-2 rounded-xl font-semibold">
                                 <option value="example">ตัวอย่างงาน</option>
                                 <option value="group">ตัวอย่างกลุ่ม</option>
                             </select>
@@ -913,13 +803,13 @@
                                 id="newSubCategoryInput"
                                 type="text"
                                 placeholder="พิมพ์ชื่อหมวดย่อยที่ต้องการเพิ่มเอง..."
-                                class="flex-1 px-3.5 py-2 rounded-xl border border-pink-200 bg-white focus:outline-none focus:border-pink-400"
+                                class="kitchen-input flex-1 px-3.5 py-2 rounded-xl"
                             >
                             <button
                                 type="button"
                                 onclick="addCustomCategory()"
                                 id="addCustomCategoryBtn"
-                                class="px-4 py-2 rounded-xl bg-[#EE7CA8] hover:bg-[#E46898] text-white font-bold shadow-xs transition cursor-pointer shrink-0"
+                                class="kitchen-cta px-4 py-2 rounded-xl font-bold cursor-pointer shrink-0"
                             >
                                 + เพิ่มหมวด
                             </button>
@@ -929,12 +819,12 @@
                         <div id="adminCustomCategoryList" class="flex flex-wrap gap-1.5 pt-1"></div>
                     </div>
 
-                    <form id="adminArtworkForm" onsubmit="handleAddArtwork(event)" class="p-4 rounded-2xl bg-white border border-pink-100 space-y-3.5">
-                        <div class="font-bold text-[#6B4257]">เพิ่มรูปภาพตัวอย่างงาน &amp; ตัวอย่างกลุ่ม</div>
+                    <form id="adminArtworkForm" onsubmit="handleAddArtwork(event)" class="p-4 rounded-2xl bg-white border border-[#F3D8C8] space-y-3.5">
+                        <div class="font-bold text-[#5B3E38]">เพิ่มรูปภาพตัวอย่างงาน &amp; ตัวอย่างกลุ่ม</div>
 
                         <div id="adminExampleSubcatWrapper">
-                            <label class="block text-xs font-semibold text-[#8A5A72] mb-1">หมวดย่อย (ตัวอย่างงาน)</label>
-                            <select id="adminExampleSubcatSelect" onchange="renderAdminCategoryControls()" class="w-full px-3 py-2 rounded-xl border border-pink-200 bg-[#FFFDFC] focus:outline-none">
+                            <label class="block text-xs font-semibold text-[#5B3E38] mb-1">หมวดย่อย (ตัวอย่างงาน)</label>
+                            <select id="adminExampleSubcatSelect" onchange="renderAdminCategoryControls()" class="kitchen-input w-full px-3 py-2 rounded-xl">
                                 <option value="งานป้าย">งานป้าย</option>
                                 <option value="งานชีต">งานชีต</option>
                                 <option value="website">website</option>
@@ -943,163 +833,177 @@
 
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                             <div>
-                                <label class="block text-xs font-semibold text-[#8A5A72] mb-1">ชื่อรูปภาพ (เว้นว่างได้)</label>
-                                <input id="artworkTitleInput" type="text" placeholder="เว้นว่างได้ ไม่ต้องใส่ชื่อ" class="w-full px-3.5 py-2 rounded-xl border border-pink-200 bg-[#FFFDFC] focus:outline-none focus:border-pink-400">
+                                <label class="block text-xs font-semibold text-[#5B3E38] mb-1">ชื่อรูปภาพ (เว้นว่างได้)</label>
+                                <input id="artworkTitleInput" type="text" placeholder="เว้นว่างได้ ไม่ต้องใส่ชื่อ" class="kitchen-input w-full px-3.5 py-2 rounded-xl">
                             </div>
                             <div>
-                                <label class="block text-xs font-semibold text-[#8A5A72] mb-1">แนบลิงก์ (ถ้ามี)</label>
-                                <input id="artworkLinkInput" type="url" placeholder="https://..." class="w-full px-3.5 py-2 rounded-xl border border-pink-200 bg-[#FFFDFC] focus:outline-none focus:border-pink-400">
+                                <label class="block text-xs font-semibold text-[#5B3E38] mb-1">แนบลิงก์ (ถ้ามี)</label>
+                                <input id="artworkLinkInput" type="url" placeholder="https://..." class="kitchen-input w-full px-3.5 py-2 rounded-xl">
                             </div>
                         </div>
 
                         <div id="adminExampleExtraLinkWrapper">
-                            <label class="block text-xs font-semibold text-[#8A5A72] mb-1">ลิงก์ตัวอย่างเพิ่มเติม (เฉพาะตัวอย่างงาน / ถ้ามี)</label>
-                            <input id="artworkExtraLinkInput" type="url" placeholder="https://..." class="w-full px-3.5 py-2 rounded-xl border border-pink-200 bg-[#FFFDFC] focus:outline-none focus:border-pink-400">
+                            <label class="block text-xs font-semibold text-[#5B3E38] mb-1">ลิงก์ตัวอย่างเพิ่มเติม (เฉพาะตัวอย่างงาน / ถ้ามี)</label>
+                            <input id="artworkExtraLinkInput" type="url" placeholder="https://..." class="kitchen-input w-full px-3.5 py-2 rounded-xl">
                         </div>
 
                         <div id="adminGroupPriceWrapper" class="hidden">
-                            <label class="block text-xs font-semibold text-[#8A5A72] mb-1">ค่าเข้าตัวอย่างกลุ่ม</label>
-                            <div class="flex items-center rounded-xl border border-pink-200 bg-[#FFFDFC] overflow-hidden focus-within:border-pink-400">
-                                <span class="px-3.5 py-2 bg-[#FFF0F6] border-r border-pink-200 text-xs font-bold text-[#9E3F6B] select-none shrink-0">ค่าเข้า</span>
-                                <input id="artworkPriceInput" type="text" inputmode="decimal" placeholder="กรอกราคา เช่น 290" class="w-full px-3 py-2 bg-transparent text-sm text-[#593E4D] focus:outline-none">
-                                <span class="px-3.5 py-2 bg-[#FFF0F6] border-l border-pink-200 text-xs font-bold text-[#9E3F6B] select-none shrink-0">THB</span>
+                            <label class="block text-xs font-semibold text-[#5B3E38] mb-1">ค่าเข้าตัวอย่างกลุ่ม</label>
+                            <div class="flex items-center rounded-xl border-2 border-[#F2D8C9] bg-[#FFFDFB] overflow-hidden">
+                                <span class="px-3.5 py-2 bg-[#FFF3E8] border-r border-[#F2D8C9] text-xs font-bold text-[#9E476C] select-none shrink-0">ค่าเข้า</span>
+                                <input id="artworkPriceInput" type="text" inputmode="decimal" placeholder="กรอกราคา เช่น 290" class="w-full px-3 py-2 bg-transparent text-sm text-[#5B3E38] focus:outline-none">
+                                <span class="px-3.5 py-2 bg-[#FFF3E8] border-l border-[#F2D8C9] text-xs font-bold text-[#9E476C] select-none shrink-0">THB</span>
                             </div>
                         </div>
 
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 items-start">
                             <div>
-                                <label class="block text-xs font-semibold text-[#8A5A72] mb-1">อัปโหลดไฟล์รูปภาพ (เลือกได้หลายรูป)</label>
-                                <input id="artworkFileInput" type="file" accept="image/*" multiple onchange="handleFilePreview(event)" class="w-full text-xs text-[#8A5A72] file:mr-2 file:py-2 file:px-3 file:rounded-xl file:border-0 file:text-xs font-bold file:bg-[#FFE6F0] file:text-[#B84D7B] hover:file:bg-[#FFD6E6] cursor-pointer">
+                                <label class="block text-xs font-semibold text-[#5B3E38] mb-1">อัปโหลดไฟล์รูปภาพ (เลือกได้หลายรูป)</label>
+                                <input id="artworkFileInput" type="file" accept="image/*" multiple onchange="handleFilePreview(event)" class="w-full text-xs text-[#5B3E38] file:mr-2 file:py-2 file:px-3 file:rounded-xl file:border-0 file:text-xs font-bold file:bg-[#FFE8F0] file:text-[#B84E78] hover:file:bg-[#FFD6E6] cursor-pointer">
                             </div>
                             <div>
-                                <label class="block text-xs font-semibold text-[#8A5A72] mb-1">หรือวางลิงก์รูปภาพ</label>
-                                <input id="artworkImageUrlInput" type="url" oninput="handleDirectUrlPreview()" placeholder="https://.../image.jpg" class="w-full px-3.5 py-2 rounded-xl border border-pink-200 bg-[#FFFDFC] focus:outline-none focus:border-pink-400">
+                                <label class="block text-xs font-semibold text-[#5B3E38] mb-1">หรือวางลิงก์รูปภาพ</label>
+                                <input id="artworkImageUrlInput" type="url" oninput="handleDirectUrlPreview()" placeholder="https://.../image.jpg" class="kitchen-input w-full px-3.5 py-2 rounded-xl">
                             </div>
                         </div>
 
                         <div class="flex items-start gap-3.5">
-                            <div class="w-20 h-20 rounded-2xl border-2 border-dashed border-pink-200 bg-[#FFF7FA] flex items-center justify-center overflow-hidden shrink-0">
+                            <div class="w-20 h-20 rounded-2xl border-2 border-dashed border-[#F2D8C9] bg-[#FFF8F0] flex items-center justify-center overflow-hidden shrink-0">
                                 <img id="artworkPreviewImg" src="" alt="Preview" class="hidden w-full h-full object-cover">
-                                <span id="artworkPreviewPlaceholder" class="text-[11px] text-[#B08398] text-center px-1">1:1 Preview</span>
+                                <span id="artworkPreviewPlaceholder" class="text-[11px] text-[#9A776E] text-center px-1">1:1 Preview</span>
                             </div>
                             <div class="flex-1 min-w-0 space-y-1.5">
-                                <div id="multiSelectedImagesInfo" class="hidden text-[11px] font-semibold text-[#A85A7E]"></div>
+                                <div id="multiSelectedImagesInfo" class="hidden text-[11px] font-semibold text-[#B84E78]"></div>
                                 <div id="multiSelectedImagesStrip" class="hidden flex flex-wrap gap-1.5"></div>
-                                <div id="multiCatLabel" class="text-xs font-semibold text-[#8A5A72]">เลือกหมวดย่อย</div>
+                                <div id="multiCatLabel" class="text-xs font-semibold text-[#5B3E38]">เลือกหมวดย่อย</div>
                                 <div id="multiCategoryCheckboxes" class="flex flex-wrap gap-2"></div>
                             </div>
                         </div>
 
-                        <div id="adminFormError" class="hidden text-xs text-rose-500 font-semibold bg-rose-50 p-2.5 rounded-xl border border-rose-200"></div>
-                        <div id="adminFormSuccess" class="hidden text-xs text-[#8F3E64] font-semibold bg-[#FFF0F6] p-2.5 rounded-xl border border-pink-200"></div>
+                        <div id="adminFormError" class="hidden text-xs text-rose-600 font-semibold bg-rose-50 p-2.5 rounded-xl border border-rose-200"></div>
+                        <div id="adminFormSuccess" class="hidden text-xs text-[#9E476C] font-semibold bg-[#FFEBF2] p-2.5 rounded-xl border border-[#F2B8CC]"></div>
 
-                        <button type="submit" class="w-full py-2.5 rounded-xl bg-gradient-to-r from-[#F48FB6] to-[#E86D9C] text-white font-bold shadow hover:opacity-95 transition cursor-pointer">
+                        <button type="submit" class="kitchen-cta w-full py-2.5 rounded-xl font-bold cursor-pointer">
                             บันทึกรายการและเผยแพร่
                         </button>
                     </form>
 
-                    <div class="p-4 rounded-2xl bg-[#FFF6F9] border border-pink-100 space-y-2.5">
+                    <div class="p-4 rounded-2xl bg-white border border-[#F3D8C8] space-y-2.5">
                         <div class="flex items-center justify-between">
-                            <div class="font-bold text-[#6B4257]">รายการที่เผยแพร่แล้ว (<span id="adminItemCount">0</span>)</div>
+                            <div class="font-bold text-[#5B3E38]">รายการที่เผยแพร่แล้ว (<span id="adminItemCount">0</span>)</div>
                         </div>
                         <div id="adminArtworkList" class="space-y-2 max-h-56 overflow-y-auto"></div>
                     </div>
                 </div>
 
-                <!-- Tab 2: Profile Card Customizer & Top Image Slot + Live Preview -->
+                <!-- Tab 2: Customizable Logo Card & Show/Hide Logo Structure + Banner -->
                 <div id="adminPanelTabProfile" class="hidden space-y-4">
-                    <div class="p-4 rounded-2xl bg-white border border-pink-100 space-y-3.5">
+                    <div class="p-4 rounded-2xl bg-white border border-[#F3D8C8] space-y-3.5">
                         <div class="flex items-center justify-between gap-2">
-                            <div class="font-bold text-[#6B4257]">1. การ์ดโปรไฟล์ร้าน</div>
-                            <span class="text-[10px] px-2.5 py-0.5 rounded-full bg-[#FFF0F6] text-[#B85E88] font-bold border border-pink-100">พรีวิวสด</span>
+                            <div class="font-bold text-[#5B3E38]">1. การ์ดโชว์โลโก้ &amp; โครงสร้างโลโก้</div>
+                            <label class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#FFF4EA] border border-[#F2D8C9] text-xs font-bold text-[#5B3E38] cursor-pointer">
+                                <input id="adminShowLogoStructureInput" type="checkbox" checked onchange="syncLiveProfilePreviewFromInputs()" class="accent-[#E4769E]">
+                                <span>แสดงโครงสร้างโลโก้</span>
+                            </label>
                         </div>
 
                         <div class="grid grid-cols-1 md:grid-cols-12 gap-3.5 items-stretch">
-                            <div class="md:col-span-5 p-3 rounded-2xl bg-[#FFF9FB] border border-dashed border-pink-200 flex flex-col items-center justify-center text-center">
-                                <div class="logo-ribbon-tag relative z-20 -mb-2 px-2.5 py-0.5 rounded-full inline-flex items-center gap-1 text-[8px] font-bold tracking-[0.14em] text-[#B85E88]">
-                                    <span>✦</span>
+                            <div class="md:col-span-5 p-3 rounded-[48px_48px_22px_22px] kitchen-oven-dome flex flex-col items-center justify-center text-center gap-2">
+                                <div class="text-[9px] font-bold px-2 py-0.5 rounded-full bg-white text-[#B84E78]">
                                     <span id="livePreviewRibbon">WELCOME TO OUR STORE</span>
-                                    <span>✦</span>
                                 </div>
-                                <div class="signature-logo-card relative z-10 w-32 h-24 rounded-[30px_16px_32px_20px] px-2.5 pt-3.5 pb-2 flex flex-col items-center justify-center">
-                                    <div class="w-full h-full rounded-[22px_12px_24px_14px] border border-dashed border-[#F7C6DA] flex flex-col items-center justify-center px-1">
-                                        <span id="livePreviewLogoName" class="font-serif italic font-bold text-base text-[#A85A7E] leading-none truncate max-w-full">
-                                            JaoMeow
-                                        </span>
-                                        <span id="livePreviewLogoSub" class="mt-1 text-[8px] tracking-[0.2em] font-extrabold text-[#C97B9E] truncate max-w-full">STORE</span>
+                                <div id="livePreviewLogoStructureBox" class="cat-plate-logo w-16 h-16 flex flex-col items-center justify-center overflow-hidden px-1">
+                                    <img id="livePreviewLogoImage" src="" alt="Logo Card Preview" class="hidden w-full h-full object-contain rounded-full">
+                                    <div id="livePreviewLogoDefault" class="flex flex-col items-center justify-center leading-tight">
+                                        <span id="livePreviewLogoName" class="font-editorial font-bold text-xs text-[#B84E78] truncate max-w-full">JaoMeow</span>
+                                        <span id="livePreviewLogoSub" class="text-[8px] font-extrabold text-[#9A776E] truncate max-w-full">STORE</span>
                                     </div>
                                 </div>
-                                <div id="livePreviewStoreTitle" class="mt-2 font-serif italic font-bold text-base text-[#E986B1] leading-tight truncate max-w-full">
-                                    JaoMeowStore
-                                </div>
-                                <div class="mt-1 inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-white border border-pink-100 text-[9px] font-semibold text-[#A56A84] max-w-full">
-                                    <span class="text-pink-400 shrink-0">❀</span>
-                                    <span id="livePreviewTagline" class="truncate">งานป้าย | sheet | website</span>
-                                    <span class="text-pink-400 shrink-0">❀</span>
+                                <div class="space-y-0.5 min-w-0 w-full">
+                                    <div id="livePreviewStoreTitle" class="font-editorial font-bold text-sm text-[#5B3E38] truncate">JaoMeowStore</div>
+                                    <div id="livePreviewTagline" class="text-[10px] font-semibold text-[#A85377] truncate">งานป้าย | sheet | website</div>
+                                    <div id="livePreviewLogoNote" class="text-[9px] text-[#8B6B63] truncate">โต๊ะทำคอมมิชชันสไตล์ครัวน่ารัก</div>
                                 </div>
                             </div>
 
                             <div class="md:col-span-7 space-y-2.5">
-                                <div class="p-3 rounded-xl bg-[#FFF9FB] border border-pink-100 space-y-2">
+                                <div class="p-3 rounded-xl bg-[#FFFDF9] border border-[#F3D8C8] space-y-2">
                                     <div>
-                                        <label class="block text-xs font-semibold text-[#8A5A72] mb-1">ริบบิ้นด้านบน</label>
-                                        <input id="adminProfileRibbonInput" type="text" oninput="syncLiveProfilePreviewFromInputs()" placeholder="WELCOME TO OUR STORE" class="w-full px-3 py-1.5 rounded-xl border border-pink-200 bg-white focus:outline-none focus:border-pink-400">
+                                        <label class="block text-xs font-semibold text-[#5B3E38] mb-1">ธีมสีการ์ดโชว์โลโก้</label>
+                                        <select id="adminLogoCardThemeInput" onchange="syncLiveProfilePreviewFromInputs()" class="kitchen-input w-full px-3 py-1.5 rounded-xl font-semibold">
+                                            <option value="strawberry">🍓 สตรอว์เบอร์รีมิลก์ (ชมพู-ครีม)</option>
+                                            <option value="matcha">🍵 มัทฉะวานิลลา (เขียวใบชา-ครีม)</option>
+                                            <option value="butter">🥐 บัตเตอร์คาราเมล (เหลืองเนย-ครีม)</option>
+                                        </select>
+                                    </div>
+                                    <div>
+                                        <label class="block text-xs font-semibold text-[#5B3E38] mb-1">เปลี่ยนรูปในการ์ดโชว์โลโก้ (เว้นว่างได้)</label>
+                                        <div class="flex items-center gap-2">
+                                            <input id="adminLogoCardFileInput" type="file" accept="image/*" onchange="handleLogoCardFileUpload(event)" class="w-full text-[11px] text-[#5B3E38] file:mr-2 file:py-1.5 file:px-2.5 file:rounded-xl file:border-0 file:text-[11px] font-bold file:bg-[#FFE8F0] file:text-[#B84E78] cursor-pointer">
+                                            <button type="button" onclick="clearLogoCardImage()" class="px-2.5 py-1 rounded-lg bg-[#FFF4EA] border border-[#F2D8C9] text-[10px] font-bold text-[#8B6B63] cursor-pointer shrink-0">ลบรูป</button>
+                                        </div>
+                                        <div id="adminLogoCardStatus" class="hidden text-[11px] font-semibold text-[#B84E78] mt-1"></div>
+                                    </div>
+                                    <div>
+                                        <label class="block text-xs font-semibold text-[#5B3E38] mb-1">ป้ายหัวการ์ด</label>
+                                        <input id="adminProfileRibbonInput" type="text" oninput="syncLiveProfilePreviewFromInputs()" placeholder="WELCOME TO OUR STORE" class="kitchen-input w-full px-3 py-1.5 rounded-xl">
                                     </div>
                                     <div class="grid grid-cols-2 gap-2">
                                         <div>
-                                            <label class="block text-xs font-semibold text-[#8A5A72] mb-1">ชื่อในการ์ด</label>
-                                            <input id="adminProfileLogoNameInput" type="text" oninput="syncLiveProfilePreviewFromInputs()" placeholder="JaoMeow" class="w-full px-3 py-1.5 rounded-xl border border-pink-200 bg-white focus:outline-none focus:border-pink-400">
+                                            <label class="block text-xs font-semibold text-[#5B3E38] mb-1">ชื่อในกล่องโลโก้</label>
+                                            <input id="adminProfileLogoNameInput" type="text" oninput="syncLiveProfilePreviewFromInputs()" placeholder="JaoMeow" class="kitchen-input w-full px-3 py-1.5 rounded-xl">
                                         </div>
                                         <div>
-                                            <label class="block text-xs font-semibold text-[#8A5A72] mb-1">คำใต้ชื่อ</label>
-                                            <input id="adminProfileLogoSubInput" type="text" oninput="syncLiveProfilePreviewFromInputs()" placeholder="STORE" class="w-full px-3 py-1.5 rounded-xl border border-pink-200 bg-white focus:outline-none focus:border-pink-400">
+                                            <label class="block text-xs font-semibold text-[#5B3E38] mb-1">คำใต้ชื่อโลโก้</label>
+                                            <input id="adminProfileLogoSubInput" type="text" oninput="syncLiveProfilePreviewFromInputs()" placeholder="STORE" class="kitchen-input w-full px-3 py-1.5 rounded-xl">
                                         </div>
                                     </div>
-                                </div>
-
-                                <div class="p-3 rounded-xl bg-[#FFF9FB] border border-pink-100 space-y-2">
                                     <div>
-                                        <label class="block text-xs font-semibold text-[#8A5A72] mb-1">ชื่อร้านหลักด้านล่าง</label>
-                                        <input id="adminProfileStoreTitleInput" type="text" oninput="syncLiveProfilePreviewFromInputs()" placeholder="JaoMeowStore" class="w-full px-3 py-1.5 rounded-xl border border-pink-200 bg-white focus:outline-none focus:border-pink-400">
+                                        <label class="block text-xs font-semibold text-[#5B3E38] mb-1">ชื่อร้านหลัก</label>
+                                        <input id="adminProfileStoreTitleInput" type="text" oninput="syncLiveProfilePreviewFromInputs()" placeholder="JaoMeowStore" class="kitchen-input w-full px-3 py-1.5 rounded-xl">
                                     </div>
                                     <div>
-                                        <label class="block text-xs font-semibold text-[#8A5A72] mb-1">ข้อความป้ายใต้ชื่อร้าน</label>
-                                        <input id="adminProfileTaglineInput" type="text" oninput="syncLiveProfilePreviewFromInputs()" placeholder="งานป้าย | sheet | website" class="w-full px-3 py-1.5 rounded-xl border border-pink-200 bg-white focus:outline-none focus:border-pink-400">
+                                        <label class="block text-xs font-semibold text-[#5B3E38] mb-1">ข้อความหมวดงาน</label>
+                                        <input id="adminProfileTaglineInput" type="text" oninput="syncLiveProfilePreviewFromInputs()" placeholder="งานป้าย | sheet | website" class="kitchen-input w-full px-3 py-1.5 rounded-xl">
+                                    </div>
+                                    <div>
+                                        <label class="block text-xs font-semibold text-[#5B3E38] mb-1">คำอธิบายสั้นในการ์ดโชว์โลโก้</label>
+                                        <input id="adminLogoCardNoteInput" type="text" oninput="syncLiveProfilePreviewFromInputs()" placeholder="โต๊ะทำคอมมิชชันสไตล์ครัวน่ารัก" class="kitchen-input w-full px-3 py-1.5 rounded-xl">
                                     </div>
                                 </div>
                             </div>
                         </div>
 
-                        <button type="button" onclick="saveProfileCardFromAdmin()" class="w-full py-2.5 rounded-xl bg-[#EE7CA8] hover:bg-[#E46898] text-white font-bold shadow-xs transition cursor-pointer">
-                            บันทึกการ์ดโปรไฟล์
+                        <button type="button" onclick="saveProfileCardFromAdmin()" class="kitchen-cta w-full py-2.5 rounded-xl font-bold cursor-pointer">
+                            บันทึกการ์ดโชว์โลโก้
                         </button>
                         <div id="adminProfileFeedback" class="hidden text-xs font-semibold px-3 py-2 rounded-xl"></div>
                     </div>
 
-                    <div class="p-4 rounded-2xl bg-[#FFF2F7] border border-pink-100 space-y-3.5">
+                    <div class="p-4 rounded-2xl bg-white border border-[#F3D8C8] space-y-3.5">
                         <div class="flex items-center justify-between gap-2">
-                            <div class="font-bold text-[#6B4257]">2. FEATURED SHOWCASE</div>
-                            <span class="text-[10px] px-2.5 py-0.5 rounded-full bg-white text-[#B85E88] font-bold border border-pink-100">พรีวิวสด</span>
+                            <div class="font-bold text-[#5B3E38]">2. แบนเนอร์โชว์เคสหลัก</div>
+                            <span class="text-[10px] px-2.5 py-0.5 rounded-full bg-[#FFF4EA] text-[#B84E78] font-bold border border-[#F2D8C9]">พรีวิวสด</span>
                         </div>
 
                         <div class="grid grid-cols-1 md:grid-cols-12 gap-3.5 items-stretch">
-                            <div class="md:col-span-5 p-3 rounded-2xl bg-white/85 border border-dashed border-pink-200 flex flex-col justify-center">
-                                <div class="hero-milk-sky rounded-2xl p-2.5 border-2 border-white flex flex-col items-center text-center gap-2">
-                                    <div class="w-20 h-20 rounded-2xl bg-white/80 border border-pink-100 flex items-center justify-center overflow-hidden shrink-0">
+                            <div class="md:col-span-5 p-3 rounded-2xl bg-[#FFFDF9] border border-dashed border-[#F2D8C9] flex flex-col justify-center">
+                                <div class="rounded-2xl bg-[#FFF4EA] p-2.5 border border-[#F3D8C8] flex flex-col items-center text-center gap-2">
+                                    <div class="w-20 h-20 rounded-2xl bg-white border border-[#F2D8C9] flex items-center justify-center overflow-hidden shrink-0">
                                         <img id="livePreviewShowcaseImg" src="" alt="Showcase Preview" class="hidden w-full h-full object-contain">
-                                        <span id="livePreviewShowcasePlaceholder" class="text-[10px] font-bold text-[#A85A7E] text-center px-1">พื้นที่วาง PNG</span>
+                                        <span id="livePreviewShowcasePlaceholder" class="text-[10px] font-bold text-[#B84E78] text-center px-1">PNG Slot</span>
                                     </div>
                                     <div class="w-full min-w-0 flex flex-col items-center space-y-1">
-                                        <div class="max-w-full inline-flex items-center gap-1 bg-white/95 px-2.5 py-0.5 rounded-xl border border-white text-[11px] font-serif italic font-bold text-[#E07AA8]">
-                                            <span id="livePreviewShowcaseBrand" class="truncate">JaoMeowStore</span>
+                                        <div id="livePreviewShowcaseBrand" class="font-editorial font-bold text-sm text-[#5B3E38] truncate max-w-full">
+                                            JaoMeowStore
                                         </div>
-                                        <div id="livePreviewShowcaseLine1" class="text-[10px] font-bold text-[#955270] leading-tight truncate max-w-full">
+                                        <div id="livePreviewShowcaseLine1" class="text-[10px] font-bold text-[#B84E78] leading-tight truncate max-w-full">
                                             งานป้าย / sheet / website
                                         </div>
-                                        <div id="livePreviewShowcaseLine2" class="text-[9px] font-medium text-[#AC6886] leading-tight truncate max-w-full">
+                                        <div id="livePreviewShowcaseLine2" class="text-[9px] text-[#8B6B63] leading-tight truncate max-w-full">
                                             custom commission &amp; set
                                         </div>
-                                        <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-white/90 text-[9px] font-semibold text-[#B46B8C] max-w-full">
+                                        <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-white text-[9px] font-bold text-[#B84E78] max-w-full">
                                             <span id="livePreviewShowcaseBadgeIcon">♡</span>
                                             <span id="livePreviewShowcaseBadge" class="truncate">รับทำตามบรีฟ</span>
                                         </span>
@@ -1108,47 +1012,47 @@
                             </div>
 
                             <div class="md:col-span-7 space-y-2.5">
-                                <div class="p-3 rounded-xl bg-white/85 border border-pink-100 flex items-center gap-3">
-                                    <div class="w-14 h-14 rounded-xl border-2 border-dashed border-pink-200 bg-[#FFFDFC] flex items-center justify-center overflow-hidden shrink-0">
+                                <div class="p-3 rounded-xl bg-[#FFFDF9] border border-[#F3D8C8] flex items-center gap-3">
+                                    <div class="w-14 h-14 rounded-xl border border-dashed border-[#F2D8C9] bg-white flex items-center justify-center overflow-hidden shrink-0">
                                         <img id="adminHeroCardPreviewImg" src="" alt="Card Banner Preview" class="hidden w-full h-full object-contain">
-                                        <span id="adminHeroCardPreviewPlaceholder" class="text-[10px] text-[#B08398] text-center px-1">รูปแบนเนอร์</span>
+                                        <span id="adminHeroCardPreviewPlaceholder" class="text-[10px] text-[#9A776E] text-center px-1">PNG</span>
                                     </div>
                                     <div class="flex-1 min-w-0 space-y-1">
-                                        <label class="block text-xs font-semibold text-[#8A5A72]">อัปโหลดรูปแบนเนอร์</label>
-                                        <input id="adminHeroCardFileInput" type="file" accept="image/*" onchange="handleHeroCardFileUpload(event)" class="w-full text-[11px] text-[#8A5A72] file:mr-2 file:py-1.5 file:px-2.5 file:rounded-xl file:border-0 file:text-[11px] font-bold file:bg-[#FFE6F0] file:text-[#B84D7B] hover:file:bg-[#FFD6E6] cursor-pointer">
-                                        <div id="adminHeroCardStatus" class="hidden text-[11px] font-semibold text-[#8F3E64]"></div>
+                                        <label class="block text-xs font-semibold text-[#5B3E38]">อัปโหลดรูปแบนเนอร์</label>
+                                        <input id="adminHeroCardFileInput" type="file" accept="image/*" onchange="handleHeroCardFileUpload(event)" class="w-full text-[11px] text-[#5B3E38] file:mr-2 file:py-1.5 file:px-2.5 file:rounded-xl file:border-0 file:text-[11px] font-bold file:bg-[#FFE8F0] file:text-[#B84E78] cursor-pointer">
+                                        <div id="adminHeroCardStatus" class="hidden text-[11px] font-semibold text-[#B84E78]"></div>
                                     </div>
                                 </div>
 
-                                <div class="p-3 rounded-xl bg-white/85 border border-pink-100 space-y-2">
+                                <div class="p-3 rounded-xl bg-[#FFFDF9] border border-[#F3D8C8] space-y-2">
                                     <div>
-                                        <label class="block text-xs font-semibold text-[#8A5A72] mb-1">ป้ายชื่อในแบนเนอร์</label>
-                                        <input id="adminShowcaseBrandInput" type="text" oninput="syncLiveShowcasePreviewFromInputs()" placeholder="JaoMeowStore" class="w-full px-3 py-1.5 rounded-xl border border-pink-200 bg-white focus:outline-none focus:border-pink-400">
+                                        <label class="block text-xs font-semibold text-[#5B3E38] mb-1">ป้ายชื่อในแบนเนอร์</label>
+                                        <input id="adminShowcaseBrandInput" type="text" oninput="syncLiveShowcasePreviewFromInputs()" placeholder="JaoMeowStore" class="kitchen-input w-full px-3 py-1.5 rounded-xl">
                                     </div>
                                     <div>
-                                        <label class="block text-xs font-semibold text-[#8A5A72] mb-1">ข้อความบรรทัดที่ 1</label>
-                                        <input id="adminShowcaseLine1Input" type="text" oninput="syncLiveShowcasePreviewFromInputs()" placeholder="งานป้าย / sheet / website" class="w-full px-3 py-1.5 rounded-xl border border-pink-200 bg-white focus:outline-none focus:border-pink-400">
+                                        <label class="block text-xs font-semibold text-[#5B3E38] mb-1">ข้อความบรรทัดที่ 1</label>
+                                        <input id="adminShowcaseLine1Input" type="text" oninput="syncLiveShowcasePreviewFromInputs()" placeholder="งานป้าย / sheet / website" class="kitchen-input w-full px-3 py-1.5 rounded-xl">
                                     </div>
                                     <div>
-                                        <label class="block text-xs font-semibold text-[#8A5A72] mb-1">ข้อความบรรทัดที่ 2</label>
-                                        <input id="adminShowcaseLine2Input" type="text" oninput="syncLiveShowcasePreviewFromInputs()" placeholder="custom commission &amp; set" class="w-full px-3 py-1.5 rounded-xl border border-pink-200 bg-white focus:outline-none focus:border-pink-400">
+                                        <label class="block text-xs font-semibold text-[#5B3E38] mb-1">ข้อความบรรทัดที่ 2</label>
+                                        <input id="adminShowcaseLine2Input" type="text" oninput="syncLiveShowcasePreviewFromInputs()" placeholder="custom commission &amp; set" class="kitchen-input w-full px-3 py-1.5 rounded-xl">
                                     </div>
                                     <div class="grid grid-cols-3 gap-2">
                                         <div>
-                                            <label class="block text-xs font-semibold text-[#8A5A72] mb-1">สัญลักษณ์</label>
-                                            <input id="adminShowcaseBadgeIconInput" type="text" oninput="syncLiveShowcasePreviewFromInputs()" placeholder="♡" class="w-full px-3 py-1.5 rounded-xl border border-pink-200 bg-white text-center focus:outline-none focus:border-pink-400">
+                                            <label class="block text-xs font-semibold text-[#5B3E38] mb-1">สัญลักษณ์</label>
+                                            <input id="adminShowcaseBadgeIconInput" type="text" oninput="syncLiveShowcasePreviewFromInputs()" placeholder="♡" class="kitchen-input w-full px-3 py-1.5 rounded-xl text-center">
                                         </div>
                                         <div class="col-span-2">
-                                            <label class="block text-xs font-semibold text-[#8A5A72] mb-1">ป้ายสถานะด้านล่าง</label>
-                                            <input id="adminShowcaseBadgeInput" type="text" oninput="syncLiveShowcasePreviewFromInputs()" placeholder="รับทำตามบรีฟ" class="w-full px-3 py-1.5 rounded-xl border border-pink-200 bg-white focus:outline-none focus:border-pink-400">
+                                            <label class="block text-xs font-semibold text-[#5B3E38] mb-1">ป้ายสถานะด้านล่าง</label>
+                                            <input id="adminShowcaseBadgeInput" type="text" oninput="syncLiveShowcasePreviewFromInputs()" placeholder="รับทำตามบรีฟ" class="kitchen-input w-full px-3 py-1.5 rounded-xl">
                                         </div>
                                     </div>
                                 </div>
                             </div>
                         </div>
 
-                        <button type="button" onclick="saveFeaturedShowcaseFromAdmin()" class="w-full py-2.5 rounded-xl bg-[#EE7CA8] hover:bg-[#E46898] text-white font-bold shadow-xs transition cursor-pointer">
-                            บันทึก FEATURED SHOWCASE
+                        <button type="button" onclick="saveFeaturedShowcaseFromAdmin()" class="kitchen-cta w-full py-2.5 rounded-xl font-bold cursor-pointer">
+                            บันทึกแบนเนอร์โชว์เคส
                         </button>
                         <div id="adminShowcaseFeedback" class="hidden text-xs font-semibold px-3 py-2 rounded-xl"></div>
                     </div>
@@ -1156,40 +1060,40 @@
 
                 <!-- Tab 3: Store Queue / Pricing / TOS Editor -->
                 <div id="adminPanelTabStore" class="hidden space-y-4">
-                    <div class="p-4 rounded-2xl bg-white border border-pink-100 space-y-3">
-                        <div class="p-3 rounded-2xl bg-[#FFF7FA] border border-pink-100 space-y-2">
+                    <div class="p-4 rounded-2xl bg-white border border-[#F3D8C8] space-y-3">
+                        <div class="p-3 rounded-2xl bg-[#FFFDF9] border border-[#F3D8C8] space-y-2">
                             <div class="flex items-center justify-between gap-2">
-                                <label for="adminQueueSourceUrlInput" class="font-bold text-[#6B4257] text-xs">ลิงก์ดึงคิวจากเว็บอื่น (อนาคต / ไม่บังคับ)</label>
-                                <span class="text-[10px] text-[#A5788E]">รองรับ JSON / ข้อความ / ลิงก์</span>
+                                <label for="adminQueueSourceUrlInput" class="font-bold text-[#5B3E38] text-xs">ลิงก์ดึงคิวจากเว็บอื่น (อนาคต / ไม่บังคับ)</label>
+                                <span class="text-[10px] text-[#8B6B63]">JSON / ข้อความ / ลิงก์</span>
                             </div>
                             <input
                                 id="adminQueueSourceUrlInput"
                                 type="url"
                                 placeholder="https://example.com/queue.json หรือลิงก์หน้าคิว"
-                                class="w-full px-3 py-2 rounded-xl border border-pink-200 bg-white text-xs focus:outline-none focus:border-pink-400"
+                                class="kitchen-input w-full px-3 py-2 rounded-xl text-xs"
                             >
                             <div class="flex items-center justify-between gap-2">
-                                <span id="adminQueueSourceTestText" class="text-[11px] text-[#9A798B]">หากเว้นว่างไว้ ระบบจะใช้รายการคิวที่กรอกด้านล่าง</span>
+                                <span id="adminQueueSourceTestText" class="text-[11px] text-[#8B6B63]">หากเว้นว่างไว้ ระบบจะใช้รายการคิวที่กรอกด้านล่าง</span>
                                 <button
                                     type="button"
                                     onclick="testExternalQueueSourceFromAdmin()"
-                                    class="px-3 py-1 rounded-xl bg-white hover:bg-[#FFF0F6] text-[#B84D7B] border border-pink-200 text-[11px] font-bold cursor-pointer shrink-0"
+                                    class="px-3 py-1 rounded-xl bg-[#FFF4EA] hover:bg-[#FFEBF2] text-[#B84E78] border border-[#F2D8C9] text-[11px] font-bold cursor-pointer shrink-0"
                                 >
                                     ทดสอบดึงคิว
                                 </button>
                             </div>
                         </div>
 
-                        <div class="font-bold text-[#6B4257]">คิวงานปัจจุบัน (1 บรรทัดต่อ 1 คิว: ชื่อ | รายละเอียด | สถานะ)</div>
-                        <textarea id="adminQueueEditorInput" rows="4" class="w-full px-3 py-2 rounded-xl border border-pink-200 bg-[#FFFDFC] text-xs focus:outline-none focus:border-pink-400"></textarea>
+                        <div class="font-bold text-[#5B3E38]">คิวงานปัจจุบัน (1 บรรทัดต่อ 1 คิว: ชื่อ | รายละเอียด | สถานะ)</div>
+                        <textarea id="adminQueueEditorInput" rows="4" class="kitchen-input w-full px-3 py-2 rounded-xl text-xs"></textarea>
 
-                        <div class="font-bold text-[#6B4257] pt-1">เรตราคา (1 บรรทัดต่อ 1 รายการ: ชื่องาน | คำอธิบาย | ราคา)</div>
-                        <textarea id="adminPricingEditorInput" rows="4" class="w-full px-3 py-2 rounded-xl border border-pink-200 bg-[#FFFDFC] text-xs focus:outline-none focus:border-pink-400"></textarea>
+                        <div class="font-bold text-[#5B3E38] pt-1">เรตราคา (1 บรรทัดต่อ 1 รายการ: ชื่องาน | คำอธิบาย | ราคา)</div>
+                        <textarea id="adminPricingEditorInput" rows="4" class="kitchen-input w-full px-3 py-2 rounded-xl text-xs"></textarea>
 
-                        <div class="font-bold text-[#6B4257] pt-1">กฎการจ้างงาน / TOS (1 บรรทัดต่อ 1 ข้อ)</div>
-                        <textarea id="adminTosEditorInput" rows="4" class="w-full px-3 py-2 rounded-xl border border-pink-200 bg-[#FFFDFC] text-xs focus:outline-none focus:border-pink-400"></textarea>
+                        <div class="font-bold text-[#5B3E38] pt-1">กฎการจ้างงาน / TOS (1 บรรทัดต่อ 1 ข้อ)</div>
+                        <textarea id="adminTosEditorInput" rows="4" class="kitchen-input w-full px-3 py-2 rounded-xl text-xs"></textarea>
 
-                        <button type="button" onclick="saveStoreDetailsFromAdmin()" class="w-full py-2.5 rounded-xl bg-[#EE7CA8] hover:bg-[#E46898] text-white font-bold shadow-xs transition cursor-pointer">
+                        <button type="button" onclick="saveStoreDetailsFromAdmin()" class="kitchen-cta w-full py-2.5 rounded-xl font-bold cursor-pointer">
                             บันทึกคิว / ราคา / กฎร้าน
                         </button>
                         <div id="adminStoreDetailsFeedback" class="hidden text-xs font-semibold px-3 py-2 rounded-xl"></div>
@@ -1198,26 +1102,26 @@
 
                 <!-- Tab 4: Contact Links -->
                 <div id="adminPanelTabContact" class="hidden space-y-4">
-                    <div class="p-4 rounded-2xl bg-[#FFF2F7] border border-pink-100 space-y-3">
-                        <div class="font-bold text-[#6B4257]">ช่องทางการติดต่อ</div>
+                    <div class="p-4 rounded-2xl bg-white border border-[#F3D8C8] space-y-3">
+                        <div class="font-bold text-[#5B3E38]">ช่องทางการติดต่อ</div>
                         <div class="space-y-2.5">
                             <div>
-                                <label class="block text-xs font-semibold text-[#8A5A72] mb-1">ลิงก์ Facebook</label>
-                                <input id="adminContactFacebookInput" type="url" placeholder="https://facebook.com/..." class="w-full px-3.5 py-2 rounded-xl border border-pink-200 bg-white focus:outline-none focus:border-pink-400">
+                                <label class="block text-xs font-semibold text-[#5B3E38] mb-1">ลิงก์ Facebook</label>
+                                <input id="adminContactFacebookInput" type="url" placeholder="https://facebook.com/..." class="kitchen-input w-full px-3.5 py-2 rounded-xl">
                             </div>
                             <div>
-                                <label class="block text-xs font-semibold text-[#8A5A72] mb-1">ลิงก์ Line</label>
-                                <input id="adminContactLineInput" type="url" placeholder="https://line.me/ti/p/..." class="w-full px-3.5 py-2 rounded-xl border border-pink-200 bg-white focus:outline-none focus:border-pink-400">
+                                <label class="block text-xs font-semibold text-[#5B3E38] mb-1">ลิงก์ Line</label>
+                                <input id="adminContactLineInput" type="url" placeholder="https://line.me/ti/p/..." class="kitchen-input w-full px-3.5 py-2 rounded-xl">
                             </div>
                             <div>
-                                <label class="block text-xs font-semibold text-[#8A5A72] mb-1">ลิงก์ IG</label>
-                                <input id="adminContactIgInput" type="url" placeholder="https://instagram.com/..." class="w-full px-3.5 py-2 rounded-xl border border-pink-200 bg-white focus:outline-none focus:border-pink-400">
+                                <label class="block text-xs font-semibold text-[#5B3E38] mb-1">ลิงก์ IG</label>
+                                <input id="adminContactIgInput" type="url" placeholder="https://instagram.com/..." class="kitchen-input w-full px-3.5 py-2 rounded-xl">
                             </div>
                         </div>
                         <button
                             type="button"
                             onclick="saveContactLinksFromAdmin()"
-                            class="w-full py-2 rounded-xl bg-[#EE7CA8] hover:bg-[#E46898] text-white font-bold shadow-xs transition cursor-pointer"
+                            class="kitchen-cta w-full py-2.5 rounded-xl font-bold cursor-pointer"
                         >
                             บันทึกลิงก์ติดต่อ
                         </button>
@@ -1226,10 +1130,9 @@
                 </div>
             </div>
 
-            <div class="px-4 py-2.5 border-t border-pink-100 bg-white/95 shrink-0">
-                <button type="button" onclick="closeAllModals()" class="w-full py-2 rounded-xl bg-[#FFF2F7] hover:bg-[#FFE3EE] text-[#8E5B74] text-xs font-bold transition cursor-pointer flex items-center justify-center gap-1.5">
-                    <span>‹</span>
-                    <span>กลับไปหน้าหลัก</span>
+            <div class="px-4 py-2.5 border-t border-[#F3D8C8] bg-[#FFF8F0] shrink-0">
+                <button type="button" onclick="closeAllModals()" class="w-full py-2 rounded-xl bg-white hover:bg-[#FFEBF2] text-[#5B3E38] border border-[#F2D8C9] text-xs font-bold transition cursor-pointer">
+                    ‹ กลับไปหน้าหลัก
                 </button>
             </div>
         </div>
@@ -1238,6 +1141,37 @@
     <!-- Immediate Global Modal Handlers (iPhone & Touch Safe) -->
     <script>
         window.__jaomeowAdminLoggedIn = false;
+
+        window.switchAdminTab = function (tabName) {
+            var activeTab = tabName || 'artwork';
+            var tabs = [
+                { key: 'artwork', btnId: 'adminTabArtworkBtn', panelId: 'adminPanelTabArtwork' },
+                { key: 'profile', btnId: 'adminTabProfileBtn', panelId: 'adminPanelTabProfile' },
+                { key: 'store', btnId: 'adminTabStoreBtn', panelId: 'adminPanelTabStore' },
+                { key: 'contact', btnId: 'adminTabContactBtn', panelId: 'adminPanelTabContact' }
+            ];
+
+            for (var i = 0; i < tabs.length; i++) {
+                var t = tabs[i];
+                var isActive = t.key === activeTab;
+                var btn = document.getElementById(t.btnId);
+                var panel = document.getElementById(t.panelId);
+                if (btn) {
+                    btn.className = isActive
+                        ? 'px-3 py-1.5 rounded-xl text-xs font-bold bg-[#E4769E] text-white cursor-pointer'
+                        : 'px-3 py-1.5 rounded-xl text-xs font-bold bg-[#FFF4EA] text-[#5B3E38] hover:bg-[#FFEBF2] cursor-pointer';
+                }
+                if (panel) {
+                    if (isActive) {
+                        panel.classList.remove('hidden');
+                        panel.style.display = 'block';
+                    } else {
+                        panel.classList.add('hidden');
+                        panel.style.display = 'none';
+                    }
+                }
+            }
+        };
 
         window.closeAllModals = function () {
             var backdrop = document.getElementById('modalBackdrop');
@@ -1428,13 +1362,18 @@
             adminPasswords: ['01082546'],
             musicVideoId: 'aoUX55g5iK0',
             musicTrackTitle: 'Cute Bear Iced Latte & Cozy Pink Desk Lofi — lupi.',
-            footerText: '© 2026 JaoMeowStore Studio All Rights Reserved ☁',
+            footerText: '© 2026 JaoMeowStore Kitchen Studio All Rights Reserved 🧁',
             defaultProfileCard: {
                 ribbon: 'WELCOME TO OUR STORE',
                 logoName: 'JaoMeow',
                 logoSub: 'STORE',
                 storeTitle: 'JaoMeowStore',
-                tagline: 'งานป้าย | sheet | website'
+                tagline: 'งานป้าย | sheet | website',
+                showLogoStructure: true,
+                logoCardTheme: 'strawberry',
+                logoCardImage: '',
+                logoCardBadge: 'LOGO CARD',
+                logoCardNote: 'โต๊ะทำคอมมิชชันสไตล์ครัวน่ารัก'
             },
             defaultFeaturedShowcase: {
                 brand: 'JaoMeowStore',
@@ -1463,7 +1402,7 @@
             ],
             defaultQueueSourceUrl: '',
             defaultPricingItems: [
-                { title: 'งานป้าย / ป้ายร้าน / ป้ายประกาศ', detail: 'ไฟล์พร้อมใช้งาน สีชมพูนมคมชัด', price: 'เริ่มต้น 150฿', highlight: true },
+                { title: 'งานป้าย / ป้ายร้าน / ป้ายประกาศ', detail: 'ไฟล์พร้อมใช้งาน สีสวยคมชัด', price: 'เริ่มต้น 150฿', highlight: true },
                 { title: 'งานชีต / ชิบิ / อีโมต', detail: 'น่ารักสไตล์เจ้าเหมียว ปรับโทนได้', price: 'เริ่มต้น 250฿', highlight: false },
                 { title: 'งาน Website / หน้าเพจร้านค้า', detail: 'รองรับมือถือและเดสก์ท็อป ครบจบในหน้าเดียว', price: 'เริ่มต้น 590฿', highlight: false }
             ],
@@ -1476,10 +1415,11 @@
             defaultArtworks: [
                 {
                     id: 'demo-1',
-                    title: 'เซ็ตป้ายร้านชมพูนม',
+                    title: 'เซ็ตป้ายร้านครัวน่ารัก',
                     price: '',
                     link: 'https://example.com',
-                    image: 'https://placehold.co/400x400/FFE6F0/A85A7E?text=Sign+Set',
+                    extraLink: 'https://example.com',
+                    image: 'https://placehold.co/400x400/FFEBF2/B84E78?text=Sign+Set',
                     mainCat: 'example',
                     subCat: 'งานป้าย',
                     categories: ['ป้ายร้าน']
@@ -1489,27 +1429,27 @@
                     title: 'ชีตตัวละครเจ้าเหมียว',
                     price: '',
                     link: 'https://example.com',
-                    image: 'https://placehold.co/400x400/FFF0F6/9C5A79?text=Chibi+Sheet',
+                    image: 'https://placehold.co/400x400/FFF5EA/8B5A4E?text=Chibi+Sheet',
                     mainCat: 'example',
                     subCat: 'งานชีต',
                     categories: ['ชีตชิบิ']
                 },
                 {
                     id: 'demo-3',
-                    title: 'เว็บคอมมิชชันพาสเทล',
+                    title: 'เว็บคอมมิชชันโทนพาสเทล',
                     price: '',
                     link: 'https://example.com',
-                    image: 'https://placehold.co/400x400/FCE4EE/B85E88?text=Website+UI',
+                    image: 'https://placehold.co/400x400/EAF7EE/4A7C62?text=Website+UI',
                     mainCat: 'example',
                     subCat: 'website',
                     categories: ['หน้าเพจร้านค้า']
                 },
                 {
                     id: 'demo-4',
-                    title: 'เซ็ตอีโมตกลุ่มน่ารัก',
+                    title: 'เซ็ตอีโมตกลุ่มคาเฟ่',
                     price: 'เริ่มต้น 290฿',
                     link: 'https://example.com',
-                    image: 'https://placehold.co/400x400/FFEAF3/A85A7E?text=Group+Emotes',
+                    image: 'https://placehold.co/400x400/FFEBF2/B84E78?text=Group+Emotes',
                     mainCat: 'group',
                     subCat: '',
                     categories: ['เซ็ตอีโมตกลุ่ม']
@@ -1762,7 +1702,14 @@
                     logoName: String(src.profileCard?.logoName || '').trim() || STORE_CONFIG.defaultProfileCard.logoName,
                     logoSub: String(src.profileCard?.logoSub || '').trim() || STORE_CONFIG.defaultProfileCard.logoSub,
                     storeTitle: String(src.profileCard?.storeTitle || '').trim() || STORE_CONFIG.defaultProfileCard.storeTitle,
-                    tagline: String(src.profileCard?.tagline || '').trim() || STORE_CONFIG.defaultProfileCard.tagline
+                    tagline: String(src.profileCard?.tagline || '').trim() || STORE_CONFIG.defaultProfileCard.tagline,
+                    showLogoStructure: src.profileCard?.showLogoStructure !== false,
+                    logoCardTheme: ['strawberry', 'matcha', 'butter'].includes(src.profileCard?.logoCardTheme)
+                        ? src.profileCard.logoCardTheme
+                        : 'strawberry',
+                    logoCardImage: typeof src.profileCard?.logoCardImage === 'string' ? src.profileCard.logoCardImage : '',
+                    logoCardBadge: String(src.profileCard?.logoCardBadge || '').trim() || STORE_CONFIG.defaultProfileCard.logoCardBadge,
+                    logoCardNote: String(src.profileCard?.logoCardNote || '').trim() || STORE_CONFIG.defaultProfileCard.logoCardNote
                 },
                 featuredShowcase: {
                     brand: String(src.featuredShowcase?.brand || '').trim() || STORE_CONFIG.defaultFeaturedShowcase.brand,
@@ -2186,13 +2133,204 @@
                 const panel = document.getElementById(t.panelId);
                 if (btn) {
                     btn.className = isActive
-                        ? 'px-3 py-1.5 rounded-xl text-xs font-bold bg-[#EE7CA8] text-white cursor-pointer'
-                        : 'px-3 py-1.5 rounded-xl text-xs font-bold bg-[#FFF2F7] text-[#8A5A72] hover:bg-[#FFE3EE] cursor-pointer';
+                        ? 'px-3 py-1.5 rounded-xl text-xs font-bold bg-[#E4769E] text-white cursor-pointer'
+                        : 'px-3 py-1.5 rounded-xl text-xs font-bold bg-[#FFF4EA] text-[#5B3E38] hover:bg-[#FFEBF2] cursor-pointer';
                 }
                 if (panel) {
                     panel.classList.toggle('hidden', !isActive);
                 }
             }
+        }
+
+        function applyLogoCardThemeClass(el, themeName) {
+            if (!el) return;
+            el.classList.remove('theme-matcha', 'theme-butter');
+            if (themeName === 'matcha') {
+                el.classList.add('theme-matcha');
+            } else if (themeName === 'butter') {
+                el.classList.add('theme-butter');
+            }
+        }
+
+        function renderProfileCard() {
+            const p = state.profileCard || STORE_CONFIG.defaultProfileCard;
+            const sectionEl = document.getElementById('logoShowcaseSection');
+            const ribbonEl = document.getElementById('profileRibbonText');
+            const logoStructureEl = document.getElementById('logoStructureBox');
+            const logoImgEl = document.getElementById('logoCardCustomImage');
+            const logoDefaultEl = document.getElementById('logoCardDefaultBadge');
+            const logoNameEl = document.getElementById('profileLogoName');
+            const logoSubEl = document.getElementById('profileLogoSub');
+            const logoBadgeEl = document.getElementById('logoCardBadgeText');
+            const storeTitleEl = document.getElementById('profileStoreTitle');
+            const taglineEl = document.getElementById('profileTaglineText');
+            const logoNoteEl = document.getElementById('logoCardNoteText');
+            const footerEl = document.getElementById('storeFooterText');
+            const musicTitleEl = document.getElementById('musicTrackTitleText');
+
+            applyLogoCardThemeClass(sectionEl, p.logoCardTheme || 'strawberry');
+
+            const showLogo = p.showLogoStructure !== false;
+            if (logoStructureEl) {
+                logoStructureEl.classList.toggle('hidden', !showLogo);
+            }
+
+            if (logoImgEl && logoDefaultEl) {
+                if (p.logoCardImage) {
+                    logoImgEl.src = p.logoCardImage;
+                    logoImgEl.classList.remove('hidden');
+                    logoDefaultEl.classList.add('hidden');
+                } else {
+                    logoImgEl.src = '';
+                    logoImgEl.classList.add('hidden');
+                    logoDefaultEl.classList.remove('hidden');
+                }
+            }
+
+            if (ribbonEl) ribbonEl.textContent = p.ribbon || STORE_CONFIG.defaultProfileCard.ribbon;
+            if (logoNameEl) logoNameEl.textContent = p.logoName || STORE_CONFIG.defaultProfileCard.logoName;
+            if (logoSubEl) logoSubEl.textContent = p.logoSub || STORE_CONFIG.defaultProfileCard.logoSub;
+            if (logoBadgeEl) logoBadgeEl.textContent = p.logoCardBadge || STORE_CONFIG.defaultProfileCard.logoCardBadge;
+            if (storeTitleEl) storeTitleEl.textContent = p.storeTitle || STORE_CONFIG.defaultProfileCard.storeTitle;
+            if (taglineEl) taglineEl.textContent = p.tagline || STORE_CONFIG.defaultProfileCard.tagline;
+            if (logoNoteEl) logoNoteEl.textContent = p.logoCardNote || STORE_CONFIG.defaultProfileCard.logoCardNote;
+            if (footerEl) footerEl.textContent = `© 2026 ${p.storeTitle || STORE_CONFIG.defaultProfileCard.storeTitle} Kitchen Studio All Rights Reserved 🧁`;
+            if (musicTitleEl) musicTitleEl.textContent = STORE_CONFIG.musicTrackTitle;
+        }
+
+        function syncLiveProfilePreviewFromInputs() {
+            const p = state.profileCard || STORE_CONFIG.defaultProfileCard;
+            const showLogo = document.getElementById('adminShowLogoStructureInput')?.checked ?? true;
+            const themeVal = document.getElementById('adminLogoCardThemeInput')?.value || p.logoCardTheme || 'strawberry';
+            const ribbon = (document.getElementById('adminProfileRibbonInput')?.value || '').trim() || STORE_CONFIG.defaultProfileCard.ribbon;
+            const logoName = (document.getElementById('adminProfileLogoNameInput')?.value || '').trim() || STORE_CONFIG.defaultProfileCard.logoName;
+            const logoSub = (document.getElementById('adminProfileLogoSubInput')?.value || '').trim() || STORE_CONFIG.defaultProfileCard.logoSub;
+            const storeTitle = (document.getElementById('adminProfileStoreTitleInput')?.value || '').trim() || STORE_CONFIG.defaultProfileCard.storeTitle;
+            const tagline = (document.getElementById('adminProfileTaglineInput')?.value || '').trim() || STORE_CONFIG.defaultProfileCard.tagline;
+            const logoNote = (document.getElementById('adminLogoCardNoteInput')?.value || '').trim() || STORE_CONFIG.defaultProfileCard.logoCardNote;
+
+            const pFrame = document.querySelector('#adminPanelTabProfile .kitchen-oven-dome');
+            applyLogoCardThemeClass(pFrame, themeVal);
+
+            const pBox = document.getElementById('livePreviewLogoStructureBox');
+            const pImg = document.getElementById('livePreviewLogoImage');
+            const pDef = document.getElementById('livePreviewLogoDefault');
+            const pRibbon = document.getElementById('livePreviewRibbon');
+            const pLogoName = document.getElementById('livePreviewLogoName');
+            const pLogoSub = document.getElementById('livePreviewLogoSub');
+            const pStoreTitle = document.getElementById('livePreviewStoreTitle');
+            const pTagline = document.getElementById('livePreviewTagline');
+            const pNote = document.getElementById('livePreviewLogoNote');
+
+            if (pBox) pBox.classList.toggle('hidden', !showLogo);
+            if (pImg && pDef) {
+                if (p.logoCardImage) {
+                    pImg.src = p.logoCardImage;
+                    pImg.classList.remove('hidden');
+                    pDef.classList.add('hidden');
+                } else {
+                    pImg.src = '';
+                    pImg.classList.add('hidden');
+                    pDef.classList.remove('hidden');
+                }
+            }
+            if (pRibbon) pRibbon.textContent = ribbon;
+            if (pLogoName) pLogoName.textContent = logoName;
+            if (pLogoSub) pLogoSub.textContent = logoSub;
+            if (pStoreTitle) pStoreTitle.textContent = storeTitle;
+            if (pTagline) pTagline.textContent = tagline;
+            if (pNote) pNote.textContent = logoNote;
+        }
+
+        function syncAdminProfileInputs() {
+            const p = state.profileCard || STORE_CONFIG.defaultProfileCard;
+            const showChk = document.getElementById('adminShowLogoStructureInput');
+            const themeInput = document.getElementById('adminLogoCardThemeInput');
+            const rInput = document.getElementById('adminProfileRibbonInput');
+            const nInput = document.getElementById('adminProfileLogoNameInput');
+            const sInput = document.getElementById('adminProfileLogoSubInput');
+            const tInput = document.getElementById('adminProfileStoreTitleInput');
+            const gInput = document.getElementById('adminProfileTaglineInput');
+            const noteInput = document.getElementById('adminLogoCardNoteInput');
+
+            if (showChk) showChk.checked = p.showLogoStructure !== false;
+            if (themeInput) themeInput.value = p.logoCardTheme || 'strawberry';
+            if (rInput) rInput.value = p.ribbon || '';
+            if (nInput) nInput.value = p.logoName || '';
+            if (sInput) sInput.value = p.logoSub || '';
+            if (tInput) tInput.value = p.storeTitle || '';
+            if (gInput) gInput.value = p.tagline || '';
+            if (noteInput) noteInput.value = p.logoCardNote || '';
+            syncLiveProfilePreviewFromInputs();
+        }
+
+        async function handleLogoCardFileUpload(event) {
+            const file = event.target.files?.[0];
+            const statusEl = document.getElementById('adminLogoCardStatus');
+            if (!file) return;
+            try {
+                const rawUrl = await readFileAsDataUrl(file);
+                const optUrl = await optimizeImageDataUrl(rawUrl, 360, 0.7);
+                state.profileCard = {
+                    ...(state.profileCard || STORE_CONFIG.defaultProfileCard),
+                    logoCardImage: optUrl
+                };
+                saveStoreState();
+                if (statusEl) {
+                    statusEl.textContent = 'อัปเดตรูปในการ์ดโชว์โลโก้แล้วครับ';
+                    statusEl.classList.remove('hidden');
+                }
+            } catch (err) {
+                console.error('Logo card image upload error:', err);
+            }
+        }
+
+        function clearLogoCardImage() {
+            const fileInput = document.getElementById('adminLogoCardFileInput');
+            if (fileInput) fileInput.value = '';
+            state.profileCard = {
+                ...(state.profileCard || STORE_CONFIG.defaultProfileCard),
+                logoCardImage: ''
+            };
+            saveStoreState();
+            showAdminProfileNotice('ลบรูปในการ์ดโชว์โลโก้แล้วครับ');
+        }
+
+        function showAdminProfileNotice(msg, isError = false) {
+            const el = document.getElementById('adminProfileFeedback');
+            if (!el) return;
+            el.textContent = msg;
+            el.className = isError
+                ? 'text-xs font-semibold px-3 py-2 rounded-xl bg-rose-50 text-rose-600 border border-rose-200'
+                : 'text-xs font-semibold px-3 py-2 rounded-xl bg-[#FFEBF2] text-[#9E476C] border border-[#F2B8CC]';
+            el.classList.remove('hidden');
+        }
+
+        function saveProfileCardFromAdmin() {
+            const showLogoStructure = document.getElementById('adminShowLogoStructureInput')?.checked ?? true;
+            const logoCardTheme = document.getElementById('adminLogoCardThemeInput')?.value || 'strawberry';
+            const ribbon = (document.getElementById('adminProfileRibbonInput')?.value || '').trim() || STORE_CONFIG.defaultProfileCard.ribbon;
+            const logoName = (document.getElementById('adminProfileLogoNameInput')?.value || '').trim() || STORE_CONFIG.defaultProfileCard.logoName;
+            const logoSub = (document.getElementById('adminProfileLogoSubInput')?.value || '').trim() || STORE_CONFIG.defaultProfileCard.logoSub;
+            const storeTitle = (document.getElementById('adminProfileStoreTitleInput')?.value || '').trim() || STORE_CONFIG.defaultProfileCard.storeTitle;
+            const tagline = (document.getElementById('adminProfileTaglineInput')?.value || '').trim() || STORE_CONFIG.defaultProfileCard.tagline;
+            const logoCardNote = (document.getElementById('adminLogoCardNoteInput')?.value || '').trim() || STORE_CONFIG.defaultProfileCard.logoCardNote;
+
+            state.profileCard = {
+                ...(state.profileCard || STORE_CONFIG.defaultProfileCard),
+                showLogoStructure,
+                logoCardTheme,
+                ribbon,
+                logoName,
+                logoSub,
+                storeTitle,
+                tagline,
+                logoCardNote
+            };
+
+            syncAdminProfileInputs();
+            saveStoreState();
+            showAdminProfileNotice('บันทึกการ์ดโชว์โลโก้เรียบร้อยแล้วครับ');
         }
 
         function renderProfileCard() {
@@ -2210,7 +2348,7 @@
             if (logoSubEl) logoSubEl.textContent = p.logoSub || STORE_CONFIG.defaultProfileCard.logoSub;
             if (storeTitleEl) storeTitleEl.textContent = p.storeTitle || STORE_CONFIG.defaultProfileCard.storeTitle;
             if (taglineEl) taglineEl.textContent = p.tagline || STORE_CONFIG.defaultProfileCard.tagline;
-            if (footerEl) footerEl.textContent = `© 2026 ${p.storeTitle || STORE_CONFIG.defaultProfileCard.storeTitle} Studio All Rights Reserved ☁`;
+            if (footerEl) footerEl.textContent = `© 2026 ${p.storeTitle || STORE_CONFIG.defaultProfileCard.storeTitle} Nocturne Studio All Rights Reserved ✦`;
             if (musicTitleEl) musicTitleEl.textContent = STORE_CONFIG.musicTrackTitle;
         }
 
@@ -2255,8 +2393,8 @@
             if (!el) return;
             el.textContent = msg;
             el.className = isError
-                ? 'text-xs font-semibold px-3 py-2 rounded-xl bg-rose-50 text-rose-500 border border-rose-200'
-                : 'text-xs font-semibold px-3 py-2 rounded-xl bg-[#FFF0F6] text-[#8F3E64] border border-pink-200';
+                ? 'text-xs font-semibold px-3 py-2 rounded-xl bg-rose-950/60 text-rose-300 border border-rose-500/30'
+                : 'text-xs font-semibold px-3 py-2 rounded-xl bg-[#F2B5CE]/15 text-[#F9D6E6] border border-[#F2B5CE]/30';
             el.classList.remove('hidden');
         }
 
@@ -2336,8 +2474,8 @@
             if (!el) return;
             el.textContent = msg;
             el.className = isError
-                ? 'text-xs font-semibold px-3 py-2 rounded-xl bg-rose-50 text-rose-500 border border-rose-200'
-                : 'text-xs font-semibold px-3 py-2 rounded-xl bg-white text-[#8F3E64] border border-pink-200';
+                ? 'text-xs font-semibold px-3 py-2 rounded-xl bg-rose-950/60 text-rose-300 border border-rose-500/30'
+                : 'text-xs font-semibold px-3 py-2 rounded-xl bg-[#F2B5CE]/15 text-[#F9D6E6] border border-[#F2B5CE]/30';
             el.classList.remove('hidden');
         }
 
@@ -2358,7 +2496,7 @@
 
             syncAdminShowcaseInputs();
             saveStoreState();
-            showAdminShowcaseNotice('บันทึก FEATURED SHOWCASE เรียบร้อยแล้วครับ');
+            showAdminShowcaseNotice('บันทึก SPOTLIGHT SHOWCASE เรียบร้อยแล้วครับ');
         }
 
         function parseExternalQueuePayload(rawText) {
@@ -2490,16 +2628,14 @@
             if (qContainer) {
                 qContainer.innerHTML = activeQueueList.map((q) => {
                     const cardClass = q.highlight
-                        ? 'p-3.5 rounded-2xl bg-[#FFF0F6] border border-pink-200 flex items-center justify-between gap-2'
-                        : 'p-3.5 rounded-2xl bg-white border border-pink-100 flex items-center justify-between gap-2';
-                    const badgeClass = q.highlight
-                        ? 'px-2.5 py-1 rounded-full bg-white text-[#D95C91] text-xs font-bold shrink-0'
-                        : 'px-2.5 py-1 rounded-full bg-[#FFF2F7] text-[#8E5B74] text-xs font-bold shrink-0';
+                        ? 'p-3.5 rounded-2xl bg-[#FFEBF2] border border-[#F2B8CC] flex items-center justify-between gap-2'
+                        : 'p-3.5 rounded-2xl bg-white border border-[#F3D8C8] flex items-center justify-between gap-2';
+                    const badgeClass = 'px-2.5 py-1 rounded-full bg-[#FFF4EA] text-[#B84E78] border border-[#F2D8C9] text-xs font-bold shrink-0';
                     return `
                         <div class="${cardClass}">
                             <div class="min-w-0">
-                                <div class="font-bold text-[#6B4257] truncate">${escapeHtml(q.title)}</div>
-                                ${q.detail ? `<div class="text-xs text-[#9C6A82] truncate">${escapeHtml(q.detail)}</div>` : ''}
+                                <div class="font-bold text-[#5B3E38] truncate">${escapeHtml(q.title)}</div>
+                                ${q.detail ? `<div class="text-xs text-[#8B6B63] truncate">${escapeHtml(q.detail)}</div>` : ''}
                             </div>
                             <span class="${badgeClass}">${escapeHtml(q.status)}</span>
                         </div>
@@ -2510,15 +2646,15 @@
             if (pContainer) {
                 pContainer.innerHTML = (state.pricingItems || []).map((p) => {
                     const cardClass = p.highlight
-                        ? 'p-3.5 rounded-2xl bg-[#FFF0F6] border border-pink-200 flex items-center justify-between gap-2'
-                        : 'p-3.5 rounded-2xl bg-white border border-pink-100 flex items-center justify-between gap-2';
+                        ? 'p-3.5 rounded-2xl bg-[#FFEBF2] border border-[#F2B8CC] flex items-center justify-between gap-2'
+                        : 'p-3.5 rounded-2xl bg-white border border-[#F3D8C8] flex items-center justify-between gap-2';
                     return `
                         <div class="${cardClass}">
                             <div class="min-w-0">
-                                <div class="font-bold text-[#6B4257] truncate">${escapeHtml(p.title)}</div>
-                                ${p.detail ? `<div class="text-xs text-[#9C6A82] truncate">${escapeHtml(p.detail)}</div>` : ''}
+                                <div class="font-bold text-[#5B3E38] truncate">${escapeHtml(p.title)}</div>
+                                ${p.detail ? `<div class="text-xs text-[#8B6B63] truncate">${escapeHtml(p.detail)}</div>` : ''}
                             </div>
-                            <span class="font-display font-bold text-[#D95C91] shrink-0">${escapeHtml(p.price)}</span>
+                            <span class="px-2.5 py-1 rounded-full bg-[#FFE8F0] border border-[#F2B8CC] text-xs font-bold text-[#B84E78] shrink-0">${escapeHtml(p.price)}</span>
                         </div>
                     `;
                 }).join('');
@@ -2526,7 +2662,7 @@
 
             if (tContainer) {
                 tContainer.innerHTML = (state.tosItems || []).map((line) => (
-                    `<p>${escapeHtml(line)}</p>`
+                    `<div class="p-3 rounded-2xl bg-white border border-[#F3D8C8] text-[#5B3E38]">${escapeHtml(line)}</div>`
                 )).join('');
             }
         }
@@ -2601,7 +2737,7 @@
             const fb = document.getElementById('adminStoreDetailsFeedback');
             if (fb) {
                 fb.textContent = 'บันทึกคิว / ราคา / กฎร้านเรียบร้อยแล้วครับ';
-                fb.className = 'text-xs font-semibold px-3 py-2 rounded-xl bg-[#FFF0F6] text-[#8F3E64] border border-pink-200';
+                fb.className = 'text-xs font-semibold px-3 py-2 rounded-xl bg-[#F2B5CE]/15 text-[#F9D6E6] border border-[#F2B5CE]/30';
                 fb.classList.remove('hidden');
             }
         }
@@ -2643,7 +2779,7 @@
             const fb = document.getElementById('adminContactFeedback');
             if (fb) {
                 fb.textContent = 'บันทึกลิงก์ช่องทางติดต่อเรียบร้อยแล้วครับ';
-                fb.className = 'text-xs font-semibold px-3 py-2 rounded-xl bg-white text-[#8F3E64] border border-pink-200';
+                fb.className = 'text-xs font-semibold px-3 py-2 rounded-xl bg-[#F2B5CE]/15 text-[#F9D6E6] border border-[#F2B5CE]/30';
                 fb.classList.remove('hidden');
             }
         }
@@ -2699,8 +2835,8 @@
             if (!el) return;
             el.textContent = msg;
             el.className = isError
-                ? 'text-xs font-semibold px-3 py-2 rounded-xl bg-rose-50 text-rose-500 border border-rose-200'
-                : 'text-xs font-semibold px-3 py-2 rounded-xl bg-white text-[#8F3E64] border border-pink-200';
+                ? 'text-xs font-semibold px-3 py-2 rounded-xl bg-rose-950/60 text-rose-300 border border-rose-500/30'
+                : 'text-xs font-semibold px-3 py-2 rounded-xl bg-[#F2B5CE]/15 text-[#F9D6E6] border border-[#F2B5CE]/30';
             el.classList.remove('hidden');
         }
 
@@ -2815,8 +2951,8 @@
                 const active = sub === state.selectedExampleSubcat;
                 return `<button type="button" onclick="selectExampleSubcat('${escapeHtml(sub)}')" class="px-3 py-1.5 rounded-full text-xs font-bold transition cursor-pointer ${
                     active
-                        ? 'bg-[#EE7CA8] text-white shadow-xs'
-                        : 'bg-[#FFF2F7] text-[#8A5A72] hover:bg-[#FFE3EE]'
+                        ? 'bg-[#E4769E] text-white'
+                        : 'bg-[#FFF4EA] text-[#5B3E38] hover:bg-[#FFEBF2]'
                 }">${escapeHtml(sub)}</button>`;
             }).join('');
 
@@ -2832,8 +2968,8 @@
                 const active = leaf === state.selectedExampleLeaf;
                 return `<button type="button" onclick="selectExampleLeaf('${escapeHtml(leaf)}')" class="px-2.5 py-1 rounded-xl text-[11px] font-semibold border transition cursor-pointer ${
                     active
-                        ? 'bg-[#FFE3EE] border-[#F4A7C6] text-[#9E3F6B]'
-                        : 'bg-white border-pink-100 text-[#9B7A8A] hover:bg-[#FFF7FA]'
+                        ? 'bg-[#FFE8F0] border-[#F2B8CC] text-[#B84E78]'
+                        : 'bg-white border-[#F3D8C8] text-[#8B6B63] hover:bg-[#FFF8F0]'
                 }">${escapeHtml(leaf)}</button>`;
             }).join('');
 
@@ -2876,8 +3012,8 @@
                 const countText = catName === 'ทั้งหมด' ? ` (${groupItems.length})` : '';
                 return `<button type="button" onclick="selectGroupSubcat('${escapeHtml(catName)}')" class="px-3 py-1 rounded-full text-xs font-bold transition cursor-pointer ${
                     active
-                        ? 'bg-[#EE7CA8] text-white shadow-xs'
-                        : 'bg-[#FFF2F7] text-[#8A5A72] hover:bg-[#FFE3EE]'
+                        ? 'bg-[#E4769E] text-white'
+                        : 'bg-[#FFF4EA] text-[#5B3E38] hover:bg-[#FFEBF2]'
                 }">${escapeHtml(catName)}${countText}</button>`;
             }).join('');
 
@@ -2895,12 +3031,12 @@
 
         function renderGalleryCards(containerEl, items, emptyMessage) {
             if (!items || items.length === 0) {
-                containerEl.innerHTML = `<div class="col-span-2 py-10 text-center text-xs text-[#A5788E] bg-white/80 rounded-2xl border border-pink-100">${escapeHtml(emptyMessage)}</div>`;
+                containerEl.innerHTML = `<div class="col-span-2 py-10 text-center text-xs text-[#8B6B63] bg-white rounded-2xl border border-[#F3D8C8]">${escapeHtml(emptyMessage)}</div>`;
                 return;
             }
 
             containerEl.innerHTML = items.map((item) => {
-                const safeImg = item.image || 'https://placehold.co/400x400/FFE6F0/A85A7E?text=Store';
+                const safeImg = item.image || 'https://placehold.co/400x400/FFEBF2/B84E78?text=Store';
                 const safeTitle = escapeHtml(item.title || '');
                 const safePrice = item.price ? escapeHtml(item.price) : '';
                 const safeLink = item.link ? escapeHtml(item.link) : '';
@@ -2910,34 +3046,32 @@
                     ? escapeHtml(item.categories.join(', '))
                     : '';
                 const extraLinkButtonHtml = safeExtraLink
-                    ? `<a href="${safeExtraLink}" target="_blank" rel="noopener noreferrer" class="group/extra inline-flex items-center justify-center gap-1 w-full py-1.5 px-2.5 rounded-full bg-gradient-to-r from-[#FFF5F9] to-[#FFE8F1] hover:from-[#FFE6F0] hover:to-[#FFD8E8] text-[#9E456E] border border-[#FFD4E6] text-[11px] font-bold transition-all duration-200 hover:-translate-y-0.5 active:scale-95">
-                        <span class="text-[10px] text-[#E86D9C]">✦</span>
-                        <span>ตัวอย่างเพิ่มเติม</span>
-                        <span class="text-[10px]">↗</span>
+                    ? `<a href="${safeExtraLink}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-1 w-full py-1.5 px-2.5 rounded-full bg-[#FFF4EA] hover:bg-[#FFEBF2] text-[#B84E78] border border-[#F2D8C9] text-[11px] font-bold transition">
+                        <span>✦ ตัวอย่างเพิ่มเติม ↗</span>
                     </a>`
                     : '';
                 const linkButtonHtml = safeLink
                     ? (isGroupCard
-                        ? `<a href="${safeLink}" target="_blank" rel="noopener noreferrer" class="group/btn inline-flex items-center justify-center gap-1.5 w-full py-2 px-3 rounded-full bg-gradient-to-r from-[#FFECF4] via-[#FFF6FA] to-[#FFE2EE] hover:from-[#FFE0EC] hover:to-[#FFD4E6] text-[#A84774] border-2 border-white shadow-[0_6px_14px_-6px_rgba(216,112,158,0.45)] ring-1 ring-pink-200/80 text-xs font-bold tracking-wide transition-all duration-200 hover:-translate-y-0.5 active:scale-95">
-                            <span class="text-[11px] text-[#E86D9C] group-hover/btn:scale-110 transition-transform">✿</span>
-                            <span>ตัวอย่าง</span>
-                            <span class="text-[10px] text-[#D96B99] group-hover/btn:translate-x-0.5 transition-transform">♡</span>
+                        ? `<a href="${safeLink}" target="_blank" rel="noopener noreferrer" class="kitchen-cta inline-flex items-center justify-center gap-1 w-full py-1.5 px-3 rounded-full text-xs font-bold">
+                            <span>ตัวอย่าง ♡</span>
                         </a>`
-                        : `<a href="${safeLink}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center w-full py-1.5 rounded-xl bg-[#FFF0F6] hover:bg-[#FFE0EC] text-[#B84D7B] text-[11px] font-bold transition">เปิดลิงก์งาน ↗</a>`)
+                        : `<a href="${safeLink}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-1 w-full py-1.5 rounded-xl bg-[#FFF6EE] hover:bg-[#FFEBF2] text-[#5B3E38] border border-[#F2D8C9] text-[11px] font-bold transition">
+                            <span>เปิดลิงก์งาน ↗</span>
+                        </a>`)
                     : '';
                 const actionButtonsHtml = (extraLinkButtonHtml || linkButtonHtml)
                     ? `<div class="space-y-1.5">${extraLinkButtonHtml}${linkButtonHtml}</div>`
                     : '';
 
                 return `
-                    <div class="bg-white rounded-2xl border border-pink-100 p-2.5 shadow-2xs flex flex-col justify-between gap-2">
+                    <div class="recipe-card rounded-2xl p-2.5 flex flex-col justify-between gap-2">
                         <div class="space-y-1.5">
-                            <div class="aspect-square w-full rounded-xl overflow-hidden bg-[#FFF4F8]">
-                                <img src="${safeImg}" alt="${safeTitle || 'ผลงาน'}" onerror="this.src='https://placehold.co/400x400/FFE6F0/A85A7E?text=Store'" class="w-full h-full object-cover">
+                            <div class="aspect-square w-full rounded-xl overflow-hidden bg-[#FFF8F0] border border-[#F3D8C8]">
+                                <img src="${safeImg}" alt="${safeTitle || 'ผลงาน'}" onerror="this.src='https://placehold.co/400x400/FFEBF2/B84E78?text=Store'" class="w-full h-full object-cover">
                             </div>
-                            ${safeTitle ? `<div class="font-bold text-xs text-[#6B4257] line-clamp-1">${safeTitle}</div>` : ''}
-                            ${safePrice ? `<div class="inline-block px-2 py-0.5 rounded-full bg-[#FFF0F6] border border-pink-100 text-[10px] font-bold text-[#D95C91]">${safePrice}</div>` : ''}
-                            ${tagsText ? `<div class="text-[10px] text-[#A87A90] line-clamp-1">${tagsText}</div>` : ''}
+                            ${safeTitle ? `<div class="font-bold text-xs text-[#5B3E38] line-clamp-1">${safeTitle}</div>` : ''}
+                            ${safePrice ? `<div class="inline-block px-2 py-0.5 rounded-full bg-[#FFE8F0] border border-[#F2B8CC] text-[10px] font-bold text-[#B84E78]">${safePrice}</div>` : ''}
+                            ${tagsText ? `<div class="text-[10px] text-[#8B6B63] line-clamp-1">${tagsText}</div>` : ''}
                         </div>
                         ${actionButtonsHtml}
                     </div>
@@ -3002,18 +3136,18 @@
 
             customListEl.innerHTML = availableCats.length > 0
                 ? availableCats.map((catName) => (
-                    `<span class="inline-flex items-center gap-1.5 pl-2.5 pr-1.5 py-1 rounded-full bg-white border border-pink-200 text-xs font-semibold text-[#7A4961]">
+                    `<span class="inline-flex items-center gap-1.5 pl-2.5 pr-1.5 py-1 rounded-full bg-[#16111B] border border-[#F2B5CE]/25 text-xs font-semibold text-[#F8F3F6]">
                         <span>${escapeHtml(catName)}</span>
                         <button
                             type="button"
                             onclick="deleteCustomCategory('${escapeHtml(mainCat)}', '${escapeHtml(activeSub)}', '${escapeHtml(catName)}')"
                             title="ลบหมวดย่อยนี้"
                             aria-label="ลบหมวดย่อย ${escapeHtml(catName)}"
-                            class="w-4 h-4 rounded-full bg-rose-50 hover:bg-rose-100 text-rose-500 inline-flex items-center justify-center text-[10px] font-bold leading-none cursor-pointer"
+                            class="w-4 h-4 rounded-full bg-rose-950/70 hover:bg-rose-900 text-rose-200 inline-flex items-center justify-center text-[10px] font-bold leading-none cursor-pointer"
                         >×</button>
                     </span>`
                 )).join('')
-                : `<span class="text-xs text-[#A5788E]">ยังไม่มีหมวดย่อยในหมวดนี้ครับ</span>`;
+                : `<span class="text-xs text-[#A896A4]">ยังไม่มีหมวดย่อยในหมวดนี้ครับ</span>`;
 
             const validPreviousChecks = previouslyChecked.filter((c) => availableCats.includes(c));
             const shouldCheckDefaultFirst = validPreviousChecks.length === 0 && availableCats.length > 0;
@@ -3021,12 +3155,12 @@
             checkboxesEl.innerHTML = availableCats.length > 0
                 ? availableCats.map((catName, idx) => {
                     const isChecked = validPreviousChecks.includes(catName) || (shouldCheckDefaultFirst && idx === 0);
-                    return `<label class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-[#FFF6F9] border border-pink-100 text-xs text-[#6B4257] cursor-pointer">
-                        <input type="checkbox" name="adminArtCat" value="${escapeHtml(catName)}" ${isChecked ? 'checked' : ''} class="rounded accent-[#EE7CA8]">
+                    return `<label class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-[#16111B] border border-white/10 text-xs text-[#E5D8E2] cursor-pointer">
+                        <input type="checkbox" name="adminArtCat" value="${escapeHtml(catName)}" ${isChecked ? 'checked' : ''} class="rounded accent-[#E68BB4]">
                         <span>${escapeHtml(catName)}</span>
                     </label>`;
                 }).join('')
-                : `<span class="text-xs text-[#A5788E]">ยังไม่มีหมวดย่อย กรุณาเพิ่มหมวดด้านบน</span>`;
+                : `<span class="text-xs text-[#A896A4]">ยังไม่มีหมวดย่อย กรุณาเพิ่มหมวดด้านบน</span>`;
         }
 
         function addCustomCategory() {
@@ -3137,7 +3271,7 @@
             infoEl.classList.remove('hidden');
 
             stripEl.innerHTML = batch.map((imgItem) => (
-                `<img src="${imgItem.dataUrl}" alt="${escapeHtml(imgItem.name)}" class="w-10 h-10 rounded-lg object-cover border border-pink-200 bg-[#FFF4F8]">`
+                `<img src="${imgItem.dataUrl}" alt="${escapeHtml(imgItem.name)}" class="w-10 h-10 rounded-lg object-cover border border-white/15 bg-[#16111B]">`
             )).join('');
             stripEl.classList.remove('hidden');
         }
@@ -3305,7 +3439,7 @@
             if (countEl) countEl.textContent = String(state.artworks.length);
 
             if (state.artworks.length === 0) {
-                listEl.innerHTML = `<div class="text-xs text-[#A5788E] py-4 text-center">ยังไม่มีรายการที่เผยแพร่</div>`;
+                listEl.innerHTML = `<div class="text-xs text-[#A896A4] py-4 text-center">ยังไม่มีรายการที่เผยแพร่</div>`;
                 return;
             }
 
@@ -3313,21 +3447,21 @@
                 const scopeLabel = item.mainCat === 'example'
                     ? `ตัวอย่างงาน / ${escapeHtml(item.subCat || '')}`
                     : 'ตัวอย่างกลุ่ม';
-                const safeImg = item.image || 'https://placehold.co/100x100/FFE6F0/A85A7E?text=Art';
+                const safeImg = item.image || 'https://placehold.co/100x100/2A2034/F4C2D7?text=Art';
                 const hasTitle = Boolean((item.title || '').trim());
                 const displayTitle = hasTitle ? escapeHtml(item.title.trim()) : '';
                 const priceBadge = item.price ? ` · ${escapeHtml(item.price)}` : '';
 
                 return `
-                    <div class="flex items-center justify-between gap-2.5 p-2 rounded-2xl bg-white border border-pink-100">
+                    <div class="flex items-center justify-between gap-2.5 p-2 rounded-2xl bg-[#16111B] border border-white/10">
                         <div class="flex items-center gap-2.5 min-w-0">
-                            <img src="${safeImg}" alt="${displayTitle || 'รูปภาพ'}" onerror="this.src='https://placehold.co/100x100/FFE6F0/A85A7E?text=Art'" class="w-11 h-11 rounded-xl object-cover bg-[#FFF4F8] shrink-0">
+                            <img src="${safeImg}" alt="${displayTitle || 'รูปภาพ'}" onerror="this.src='https://placehold.co/100x100/2A2034/F4C2D7?text=Art'" class="w-11 h-11 rounded-xl object-cover bg-[#241B2D] shrink-0">
                             <div class="min-w-0 space-y-0.5">
-                                ${displayTitle ? `<div class="font-bold text-xs text-[#6B4257] truncate">${displayTitle}</div>` : ''}
-                                <div class="text-[10px] text-[#A5788E] truncate">${scopeLabel}${priceBadge}${item.categories?.length ? ' · ' + escapeHtml(item.categories.join(', ')) : ''}</div>
+                                ${displayTitle ? `<div class="font-bold text-xs text-white truncate">${displayTitle}</div>` : ''}
+                                <div class="text-[10px] text-[#A896A4] truncate">${scopeLabel}${priceBadge}${item.categories?.length ? ' · ' + escapeHtml(item.categories.join(', ')) : ''}</div>
                             </div>
                         </div>
-                        <button type="button" onclick="deleteArtwork('${escapeHtml(item.id)}')" class="px-2.5 py-1 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-500 text-[11px] font-bold shrink-0 cursor-pointer">ลบ</button>
+                        <button type="button" onclick="deleteArtwork('${escapeHtml(item.id)}')" class="px-2.5 py-1 rounded-xl bg-rose-950/70 hover:bg-rose-900 text-rose-200 text-[11px] font-bold shrink-0 cursor-pointer">ลบ</button>
                     </div>
                 `;
             }).join('');
@@ -3405,7 +3539,9 @@
         function syncLoopButtonUi() {
             const btn = document.getElementById('musicLoopBtn');
             if (btn) {
-                btn.classList.toggle('is-active', isMusicLooping);
+                btn.classList.toggle('text-[#F4C2D7]', isMusicLooping);
+                btn.classList.toggle('bg-[#F2B5CE]/15', isMusicLooping);
+                btn.classList.toggle('text-[#B6A5B2]', !isMusicLooping);
             }
         }
 
@@ -3669,6 +3805,8 @@
         window.switchAdminTab = switchAdminTab;
         window.syncLiveProfilePreviewFromInputs = syncLiveProfilePreviewFromInputs;
         window.saveProfileCardFromAdmin = saveProfileCardFromAdmin;
+        window.handleLogoCardFileUpload = handleLogoCardFileUpload;
+        window.clearLogoCardImage = clearLogoCardImage;
         window.syncLiveShowcasePreviewFromInputs = syncLiveShowcasePreviewFromInputs;
         window.saveFeaturedShowcaseFromAdmin = saveFeaturedShowcaseFromAdmin;
         window.saveStoreDetailsFromAdmin = saveStoreDetailsFromAdmin;
